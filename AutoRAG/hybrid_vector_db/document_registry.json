@@ -1,0 +1,45 @@
+{
+  "global_collections": {
+    "pubmedbert_global": {
+      "model": "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract",
+      "documents": {},
+      "created_at": "2025-08-26T14:35:33.547557"
+    },
+    "bge_large_global": {
+      "model": "BAAI/bge-large-en-v1.5",
+      "documents": {},
+      "created_at": "2025-08-26T14:35:33.549363"
+    },
+    "gte_large_global": {
+      "model": "Alibaba-NLP/gte-large-en-v1.5",
+      "documents": {},
+      "created_at": "2025-08-26T14:35:33.550941"
+    }
+  },
+  "document_hashes": {},
+  "document_workflows": {},
+  "faiss_indexes": {
+    "pubmedbert_global": {
+      "model": "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract",
+      "dimension": 768,
+      "index_type": "HNSW32",
+      "created_at": "2025-08-26T14:35:33.547567",
+      "total_vectors": 0
+    },
+    "bge_large_global": {
+      "model": "BAAI/bge-large-en-v1.5",
+      "dimension": 1024,
+      "index_type": "HNSW32",
+      "created_at": "2025-08-26T14:35:33.549370",
+      "total_vectors": 0
+    },
+    "gte_large_global": {
+      "model": "Alibaba-NLP/gte-large-en-v1.5",
+      "dimension": 1024,
+      "index_type": "HNSW32",
+      "created_at": "2025-08-26T14:35:33.550950",
+      "total_vectors": 0
+    }
+  },
+  "last_updated": "2025-08-26T14:53:36.846152"
+}

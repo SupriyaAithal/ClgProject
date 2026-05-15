@@ -1,0 +1,20 @@
+{
+  "technology": "qdrant",
+  "distance_metric": "cosine",
+  "technology_params": {
+    "collection_name": "production_vectors",
+    "host": "localhost",
+    "port": 6333,
+    "hnsw_config": {
+      "m": 32,
+      "ef_construct": 200
+    }
+  },
+  "enable_parallel_indexing": true,
+  "index_batch_size": 1500,
+  "search_timeout_seconds": 30,
+  "enable_quality_monitoring": true,
+  "auto_rebuild_threshold": 0.1,
+  "enable_backup": true,
+  "backup_frequency_hours": 12
+}

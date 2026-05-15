@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<smile version="1.0" id="N-Stage-Eenas" numsamples="10000" discsamples="10000">
+  <nodes>
+    <cpt id="N_State_1">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Sonographie_7">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="CT_8">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="MRT_9">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="PET_10">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Examination_11">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Pathologie_12">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Imaging_Results_13">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Biopsie_14">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Location_of_Lymph_Nodes_3">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>N_State_1 Sonographie_7 CT_8 MRT_9 PET_10 Examination_11</parents>
+      <probabilities>0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Number_of_Lymph_Nodes_5">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>N_State_1 Pathologie_12</parents>
+      <probabilities>0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Size_of_Lymph_Nodes_6">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>N_State_1 Imaging_Results_13</parents>
+      <probabilities>0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Histological_Grade_of_Tumor_4">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>N_State_1 Biopsie_14</parents>
+      <probabilities>0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+  </nodes>
+  <extensions>
+    <genie version="1.0" app="GeNIe" name="N-Stage-Eenas">
+      <node id="N_State_1">
+        <name>N_State</name>
+        <interior color="bf2d13"/>
+        <outline color="bf2d13"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>128 -32 213 103</position>
+      </node>
+      <node id="Sonographie_7">
+        <name>Sonographie</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>307 58 412 213</position>
+      </node>
+      <node id="CT_8">
+        <name>CT</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>211 106 271 216</position>
+      </node>
+      <node id="MRT_9">
+        <name>MRT</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>262 91 327 206</position>
+      </node>
+      <node id="PET_10">
+        <name>PET</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>316 -28 381 87</position>
+      </node>
+      <node id="Examination_11">
+        <name>Examination</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>330 17 435 172</position>
+      </node>
+      <node id="Pathologie_12">
+        <name>Pathologie</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>104 126 204 276</position>
+      </node>
+      <node id="Imaging_Results_13">
+        <name>Imaging_Results</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-27 31 98 206</position>
+      </node>
+      <node id="Biopsie_14">
+        <name>Biopsie</name>
+        <interior color="FFFFFF"/>
+        <outline color="FFFFFF"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>25 107 110 242</position>
+      </node>
+      <node id="Location_of_Lymph_Nodes_3">
+        <name>Location_of_Lymph_Nodes</name>
+        <interior color="FFFFFF"/>
+        <outline color="FFFFFF"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>185 18 350 233</position>
+      </node>
+      <node id="Number_of_Lymph_Nodes_5">
+        <name>Number_of_Lymph_Nodes</name>
+        <interior color="FFFFFF"/>
+        <outline color="FFFFFF"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>130 48 285 253</position>
+      </node>
+      <node id="Size_of_Lymph_Nodes_6">
+        <name>Size_of_Lymph_Nodes</name>
+        <interior color="FFFFFF"/>
+        <outline color="FFFFFF"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>34 -17 179 178</position>
+      </node>
+      <node id="Histological_Grade_of_Tumor_4">
+        <name>Histological_Grade_of_Tumor</name>
+        <interior color="FFFFFF"/>
+        <outline color="FFFFFF"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>66 36 251 271</position>
+      </node>
+    </genie>
+  </extensions>
+</smile>

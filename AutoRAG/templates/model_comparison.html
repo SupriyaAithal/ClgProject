@@ -1,0 +1,571 @@
+{% extends "base.html" %}
+
+{% block title %}{% if is_clinician_interface %}Clinician Interface{% else %}Model Comparison{% endif %} - Start Workflow{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Hero Section -->
+    <section class="hero is-small has-background-primary-light">
+        <div class="hero-body">
+            <div class="container has-text-centered">
+                <div class="columns is-centered">
+                    <div class="column is-8">
+                        <div class="icon is-large mb-3">
+                            <i class="fas {% if is_clinician_interface %}fa-user-md has-text-success{% else %}fa-microchip has-text-primary{% endif %}" style="font-size: 3rem;"></i>
+                        </div>
+                        <h1 class="title is-2 {% if is_clinician_interface %}has-text-success{% else %}has-text-primary{% endif %} has-text-weight-bold">
+                            {% if is_clinician_interface %}
+                                <span class="icon">
+                                    <i class="fas fa-user-md"></i>
+                                </span>
+                                Clinician Interface
+                            {% else %}
+                                <span class="icon">
+                                    <i class="fas fa-microchip"></i>
+                                </span>
+                                AutoRAG
+                            {% endif %}
+                        </h1>
+                        <h2 class="subtitle is-5 has-text-grey-dark">
+                            {% if is_clinician_interface %}
+                                Streamlined document processing for healthcare professionals
+                            {% else %}
+                                Advanced RAG workflow system for comparing embedding models and chunking methods
+                            {% endif %}
+                        </h2>
+                        <div class="tags is-centered">
+                            <span class="tag is-primary is-medium">
+                                <span class="icon">
+                                    <i class="fas fa-bolt"></i>
+                                </span>
+                                <span>Fast Processing</span>
+                            </span>
+                            <span class="tag is-success is-medium">
+                                <span class="icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </span>
+                                <span>Reliable Results</span>
+                            </span>
+                            <span class="tag is-info is-medium">
+                                <span class="icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </span>
+                                <span>Advanced Analytics</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <form id="workflowForm" method="POST" action="{{ url_for('upload_files') }}" enctype="multipart/form-data" data-validate>
+        <!-- File Upload Section -->
+        <div class="columns is-centered mt-5">
+            <div class="column is-10">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-title">
+                            <div class="is-flex is-align-items-center">
+                                <span class="icon is-medium mr-3">
+                                    <i class="fas fa-cloud-upload-alt has-text-primary"></i>
+                                </span>
+                                <div>
+                                    <p class="title is-5">Document Upload</p>
+                                    <p class="subtitle is-6 has-text-grey">Upload your documents for analysis</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="box has-text-centered" id="dropZone" style="border: 2px dashed #e5e7eb; background-color: #f8fafc;">
+                            <div class="icon is-large mb-3">
+                                <i class="fas fa-cloud-upload-alt has-text-primary" style="font-size: 2.5rem;"></i>
+                            </div>
+                            <h5 class="title is-6 mb-2">Drag & drop files here</h5>
+                            <p class="subtitle is-7 has-text-grey mb-3">or click to browse your computer</p>
+                            <div class="tags is-centered">
+                                <span class="tag is-light">PDF</span>
+                                <span class="tag is-light">TXT</span>
+                                <span class="tag is-light">DOCX</span>
+                            </div>
+                            <input type="file" id="fileInput" name="files" multiple required style="display: none;" accept=".pdf,.txt,.docx">
+                        </div>
+                        <div class="file-list mt-4" id="fileList" style="display: none;">
+                            <h6 class="title is-7 mb-3">
+                                <span class="icon">
+                                    <i class="fas fa-files"></i>
+                                </span>
+                                <span>Selected Files</span>
+                            </h6>
+                            <div id="fileItems"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PubMed Integration Section -->
+        <div class="columns is-centered mt-4">
+            <div class="column is-10">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-title">
+                            <div class="is-flex is-align-items-center">
+                                <span class="icon is-medium mr-3">
+                                    <i class="fas fa-journal-whills has-text-success"></i>
+                                </span>
+                                <div>
+                                    <p class="title is-6">PubMed Integration</p>
+                                    <p class="subtitle is-7 has-text-grey">Supplement with medical literature</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-header-icon">
+                            <div class="field">
+                                <input type="checkbox" id="enable_pubmed" name="enable_pubmed" class="switch is-success">
+                                <label for="enable_pubmed">Enable PubMed</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <!-- PubMed Status Notification -->
+                        <div id="pubmed_status_notification" class="notification is-warning is-light" style="display: none;">
+                            <div class="is-flex is-align-items-center">
+                                <span class="icon mr-2">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </span>
+                                <div class="is-flex-grow-1">
+                                    <strong>PubMed API Status:</strong> 
+                                    <span id="pubmed_status_message">Checking status...</span>
+                                </div>
+                                <button type="button" class="button is-warning is-small" onclick="checkPubMedStatus()">
+                                    <span class="icon">
+                                        <i class="fas fa-redo"></i>
+                                    </span>
+                                    <span>Check Again</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="pubmed_section" style="display: none;">
+                            <div class="columns">
+                                <div class="column is-6">
+                                    <div class="field">
+                                        <label class="label">Search Query</label>
+                                        <div class="control">
+                                            <input type="text" class="input" id="pubmed_query" name="pubmed_query" 
+                                                   placeholder="Enter search terms">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="column is-3">
+                                    <div class="field">
+                                        <label class="label">Results Count</label>
+                                        <div class="control">
+                                            <input type="number" class="input" id="pubmed_count" name="pubmed_count" 
+                                                   value="10" min="1" max="100">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="column is-3">
+                                    <div class="field">
+                                        <label class="label">Search Field</label>
+                                        <div class="control">
+                                            <div class="select is-fullwidth">
+                                                <select id="pubmed_search_field" name="pubmed_search_field">
+                                                    <option value="TITLE_ABSTRACT">Title/Abstract</option>
+                                                    <option value="ALL_FIELDS">All Fields</option>
+                                                    <option value="TITLE">Title Only</option>
+                                                    <option value="MESH_TERMS">MeSH Terms</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="columns">
+                                <div class="column is-6">
+                                    <div class="field">
+                                        <label class="label">Date Range</label>
+                                        <div class="control">
+                                            <input type="text" class="input" id="pubmed_date_range" name="pubmed_date_range" 
+                                                   placeholder="YYYY:YYYY">
+                                        </div>
+                                        <p class="help">Example: 2020:2024</p>
+                                    </div>
+                                </div>
+                                <div class="column is-6">
+                                    <div class="field">
+                                        <label class="label">&nbsp;</label>
+                                        <div class="control">
+                                            <button type="button" class="button is-primary is-fullwidth" id="preview_pubmed">
+                                                <span class="icon">
+                                                    <i class="fas fa-search"></i>
+                                                </span>
+                                                <span>Preview Results</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Preview Results -->
+                            <div id="pubmed_loading" class="has-text-centered py-4" style="display: none;">
+                                <div class="icon is-large">
+                                    <i class="fas fa-spinner fa-spin has-text-primary"></i>
+                                </div>
+                                <p class="has-text-grey mt-2">Searching PubMed...</p>
+                            </div>
+                            
+                            <div id="pubmed_preview" class="box" style="max-height: 400px; overflow-y: auto;">
+                                <p class="has-text-grey has-text-centered">
+                                    <span class="icon">
+                                        <i class="fas fa-info-circle"></i>
+                                    </span>
+                                    Enable PubMed and click "Preview Results" to see documents
+                                </p>
+                            </div>
+                            
+                            <!-- Selected Documents Summary -->
+                            <div id="pubmed_selected_summary" class="mt-3" style="display: none;">
+                                <div class="notification is-info is-light">
+                                    <h6 class="title is-6">
+                                        <span class="icon">
+                                            <i class="fas fa-check-circle"></i>
+                                        </span>
+                                        <span>Selected Documents</span>
+                                    </h6>
+                                    <div id="selected_docs_list"></div>
+                                    <button type="button" class="button is-small is-light mt-2" onclick="clearSelectedDocuments()">
+                                        <span class="icon">
+                                            <i class="fas fa-trash"></i>
+                                        </span>
+                                        <span>Clear Selection</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chunking Methods Section -->
+        <div class="columns is-centered mt-4">
+            <div class="column is-10">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-title">
+                            <div class="is-flex is-align-items-center">
+                                <span class="icon is-medium mr-3">
+                                    <i class="fas fa-cut has-text-warning"></i>
+                                </span>
+                                <div>
+                                    <p class="title is-6">Chunking Methods</p>
+                                    <p class="subtitle is-7 has-text-grey">Choose how to split your documents</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="columns is-multiline" data-require-one>
+                            {% for method_id, method_info in chunking_methods.items() %}
+                            <div class="column is-4">
+                                <div class="field">
+                                    <input type="checkbox" name="chunking_methods" 
+                                           value="{{ method_id }}" id="chunking_{{ method_id }}" class="is-hidden">
+                                    <label for="chunking_{{ method_id }}" class="chunking-method-label">
+                                        <div class="card chunking-method">
+                                            <div class="card-content has-text-centered">
+                                                <div class="icon is-large mb-3">
+                                                    <i class="fas fa-{% if method_id == 'recursive' %}layer-group{% elif method_id == 'semantic' %}project-diagram{% else %}puzzle-piece{% endif %} has-text-primary" style="font-size: 2rem;"></i>
+                                                </div>
+                                                <h6 class="title is-6 has-text-weight-bold">{{ method_info.name }}</h6>
+                                                <p class="subtitle is-7 has-text-grey mb-3">
+                                                    {{ method_info.description or 'Advanced text segmentation method' }}
+                                                </p>
+                                                <div class="columns is-mobile is-centered">
+                                                    <div class="column is-6">
+                                                        <small class="has-text-grey">Chunk Size</small>
+                                                        <p class="has-text-weight-bold has-text-primary">{{ method_info.chunk_size }}</p>
+                                                    </div>
+                                                    <div class="column is-6">
+                                                        <small class="has-text-grey">Overlap</small>
+                                                        <p class="has-text-weight-bold has-text-primary">{{ method_info.chunk_overlap }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Embedding Models Section -->
+        <div class="columns is-centered mt-4">
+            <div class="column is-10">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-title">
+                            <div class="is-flex is-align-items-center">
+                                <span class="icon is-medium mr-3">
+                                    <i class="fas fa-microchip has-text-info"></i>
+                                </span>
+                                <div>
+                                    <p class="title is-6">Embedding Models</p>
+                                    <p class="subtitle is-7 has-text-grey">Select AI models for text vectorization</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="columns is-multiline" data-require-one>
+                            {% for model_id, model_info in embedding_models.items() %}
+                            <div class="column is-4">
+                                <div class="field">
+                                    <input type="checkbox" name="embedding_models" 
+                                           value="{{ model_id }}" id="model_{{ model_id }}" class="is-hidden">
+                                    <label for="model_{{ model_id }}" class="embedding-model-label">
+                                        <div class="card embedding-model">
+                                            <div class="card-content has-text-centered">
+                                                <div class="icon is-large mb-3">
+                                                    <i class="fas fa-{% if 'bert' in model_id.lower() %}robot{% elif 'bge' in model_id.lower() %}globe{% else %}microchip{% endif %} has-text-info" style="font-size: 2rem;"></i>
+                                                </div>
+                                                <h6 class="title is-6 has-text-weight-bold">{{ model_info.name }}</h6>
+                                                <p class="subtitle is-7 has-text-grey mb-3">
+                                                    {{ model_info.description or 'Advanced embedding model for text vectorization' }}
+                                                </p>
+                                                <div class="columns is-mobile is-centered">
+                                                    <div class="column is-6">
+                                                        <small class="has-text-grey">Type</small>
+                                                        <p class="has-text-weight-bold has-text-info">{{ model_info.type }}</p>
+                                                    </div>
+                                                    <div class="column is-6">
+                                                        <small class="has-text-grey">Dimensions</small>
+                                                        <p class="has-text-weight-bold has-text-info">{{ model_info.dimension }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Options Section -->
+        <div class="columns is-centered mt-4">
+            <div class="column is-10">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-title">
+                            <div class="is-flex is-align-items-center">
+                                <span class="icon is-medium mr-3">
+                                    <i class="fas fa-cogs has-text-grey"></i>
+                                </span>
+                                <div>
+                                    <p class="title is-6">Advanced Options</p>
+                                    <p class="subtitle is-7 has-text-grey">Configure additional features</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="columns is-vcentered">
+                            <div class="column is-8">
+                                <div class="field">
+                                    <div class="switch is-success">
+                                        <input type="checkbox" name="generate_synthetic_dataset" 
+                                               id="generate_synthetic_dataset">
+                                        <label for="generate_synthetic_dataset">
+                                            <div class="is-flex is-align-items-center">
+                                                <div class="icon mr-2">
+                                                    <i class="fas fa-robot has-text-success"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="has-text-weight-bold">Generate Synthetic Dataset</h6>
+                                                    <small class="has-text-grey">
+                                                        Creates question-answer pairs from text chunks using GPT-4o-mini for evaluation
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="column is-4" id="synthetic_dataset_options">
+                                <div class="has-text-right">
+                                    <div class="has-text-grey">
+                                        <span class="icon">
+                                            <i class="fas fa-info-circle"></i>
+                                        </span>
+                                        <span>Requires OpenAI API key</span>
+                                    </div>
+                                    <div id="synthetic_dataset_status" class="mt-2" style="display: none;">
+                                        <span class="tag is-success">
+                                            <span class="icon">
+                                                <i class="fas fa-check-circle"></i>
+                                            </span>
+                                            <span>Enabled</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="columns is-centered mt-5">
+            <div class="column is-10">
+                <div class="has-text-centered">
+                    <div class="box">
+                        <h5 class="title is-6 has-text-weight-bold mb-3">Ready to Start?</h5>
+                        <p class="subtitle is-7 has-text-grey mb-4">Your workflow will process documents and generate embeddings for comparison</p>
+                        <button type="submit" class="button is-primary is-large" id="startButton">
+                            <span class="icon">
+                                <i class="fas fa-play-circle"></i>
+                            </span>
+                            <span>Start Workflow</span>
+                        </button>
+                        <div class="mt-3">
+                            <small class="has-text-grey">
+                                <span class="icon">
+                                    <i class="fas fa-clock"></i>
+                                </span>
+                                <span>Processing time varies based on document size and selected models</span>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize form validation and PubMed integration
+    initializeFormValidation();
+    initializePubMedIntegration();
+    
+    // Handle form submission
+    const workflowForm = document.getElementById('workflowForm');
+    const startButton = document.getElementById('startButton');
+    
+    workflowForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        // Validate form
+        if (!validateForm(workflowForm)) {
+            return;
+        }
+        
+        // Disable button and show loading state
+        startButton.disabled = true;
+        startButton.innerHTML = '<i class="bi bi-hourglass"></i> Starting...';
+        
+        try {
+            const formData = new FormData(this);
+            
+            // Add selected PubMed documents to form data
+            const selectedPubmedDocs = document.querySelectorAll('.pubmed-doc-checkbox:checked');
+            selectedPubmedDocs.forEach(checkbox => {
+                formData.append('selected_pubmed_docs', checkbox.value);
+            });
+            
+            const response = await fetch(this.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const result = await response.json();
+            
+            if (result.error) {
+                throw new Error(result.error);
+            }
+            
+            if (result.workflow_id) {
+                // Redirect to workflow status page
+                window.location.href = '/status/' + result.workflow_id;
+            } else {
+                throw new Error('No workflow ID received');
+            }
+            
+        } catch (error) {
+            console.error('Error:', error);
+            showAlert('Error starting workflow: ' + error.message, 'danger');
+            startButton.disabled = false;
+            startButton.innerHTML = '<i class="bi bi-play"></i> Start Workflow';
+        }
+    });
+    
+    // Handle chunking method selection
+    document.querySelectorAll('input[name="chunking_methods"]').forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            const card = this.closest('.chunking-method');
+            if (this.checked) {
+                card.classList.add('selected');
+            } else {
+                card.classList.remove('selected');
+            }
+        });
+    });
+    
+    // Handle embedding model selection
+    document.querySelectorAll('input[name="embedding_models"]').forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            const card = this.closest('.embedding-model');
+            if (this.checked) {
+                card.classList.add('selected');
+            } else {
+                card.classList.remove('selected');
+            }
+        });
+    });
+    
+    // Handle synthetic dataset toggle
+    const generateSyntheticDataset = document.getElementById('generate_synthetic_dataset');
+    const syntheticDatasetStatus = document.getElementById('synthetic_dataset_status');
+    
+    generateSyntheticDataset.addEventListener('change', function() {
+        syntheticDatasetStatus.style.display = this.checked ? 'block' : 'none';
+    });
+});
+
+// PubMed integration functions
+function checkPubMedStatus() {
+    if (window.ModelComparisonLab) {
+        window.ModelComparisonLab.checkPubMedStatus();
+    }
+}
+
+function clearSelectedDocuments() {
+    if (window.ModelComparisonLab) {
+        window.ModelComparisonLab.clearPubMedSelection();
+    }
+}
+</script>
+{% endblock %}

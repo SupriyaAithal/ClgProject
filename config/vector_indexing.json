@@ -1,0 +1,6 @@
+{
+  "technology": "chromadb",
+  "technology_params": {},
+  "index_batch_size": 1000,
+  "enable_quality_monitoring": true
+}

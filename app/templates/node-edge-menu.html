@@ -1,0 +1,594 @@
+
+<div id="node-menu" class="draggable" style="display:none;">
+    <div id="node-menu-header" class="menu-header">
+        <h3 id="node-menu-title"></h3>
+        <span id="node-edge-menu-close-popup" class="close" onclick="closeNodeMenu()">&times;</span>
+    </div>
+    <div id="node-menu-content">
+        <span>Description:</span>
+        <p id="node-description"></p>
+        <span>States:</span>
+        <p id="node-states"></p>
+        <hr>
+        <button class="menu-item" id="edit-node" onclick="showEditNodeMenu()"><i class="fa-solid fa-pen-to-square"></i>  Edit Node</button>
+        <button class="menu-item" id="expand-node" onclick="openExpandNodePopup()"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>  Add Parents / Childrens</button>
+        <button class="menu-item" id="elicit-state" onclick="openElicitNodeStatePopup()"><i class="fa-solid fa-bars-progress"></i>  Add States</button>
+        <button class="menu-item" id="add-edge" onclick="openAddEdgeMenu()"><i class="fa-solid fa-bezier-curve"></i>  Add Edges</button>
+        <button class="menu-item" id="remove-node" onclick="removeNode()"><i class="fa-solid fa-trash"></i>  Remove Node</button>
+        <!-- <div class="menu-item" id="investigate-deeper" onclick="openInvestigateDeeperPopup()">Breakdown Node State</div> -->
+        <!-- <div class="menu-item" id="elicit-diagnostic" onclick="openElicitDiagnosticPopup()">Elicit Diagnostic Node</div> -->
+        <!-- <div class="menu-item" id="general-llm-query-node" onclick="openGeneralLLMQueryPopup()">General LLM Query</div> -->
+    </div>
+</div>
+
+<div id="edge-menu" class="draggable" style="display:none;width: 200px;">
+    <div id="edge-menu-content">
+        <div id="node-menu-header" class="menu-header">
+            <p class="close" onclick="closeEdgeMenu()">&times;</p>
+            <h3>Remove edge</h3>
+        </div>
+        <br>
+        <button class="menu-item" id="remove-edge" onclick="removeEdge()">Remove</button>
+    </div>
+</div>
+
+<script>
+    
+function closeNodeMenu() {
+    var menu = document.getElementById("node-menu");
+    menu.style.display = "none";
+}
+
+function displayCPD(){
+    fetch('/node_info', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ node_id: nodeId })
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert('CPD of ' + nodeId + ': ' + JSON.stringify(data.node_info));
+    });
+}
+
+
+function removeNode(){
+    if (confirm('Are you sure you want to delete this node?')) {
+        fetch('/remove_node', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ node_id: nodeId })
+        })
+        .then(response => response.json())
+        .then(data => {
+            location.reload();
+        });
+    }
+}
+
+function showEditNodeMenu() {
+    // closeNodeFloatingMenu();
+    fetch('nodes?id=' +nodeId)
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('edit-node-id').value = data.node.id;
+            document.getElementById('edit-node-name').value = data.node.name;
+            document.getElementById('edit-node-description').value = data.node.description;
+            document.getElementById('edit-node-state-labels').value = data.node.cpd.state_labels.join(', ') || '';
+            document.getElementById('edit-node-parents').value = data.node.cpd.parents.join(', ') || '';
+            document.getElementById('edit-node-parents-state-amount').value = data.node.cpd.parents_state_amount.join(', ') || '';
+            document.getElementById('edit-node-probabilities-values').value = data.node.cpd.probabilities_values.join(', ') || '';
+            document.getElementById('edit-node-position-x').value = data.node.x || '';
+            document.getElementById('edit-node-position-y').value = data.node.y || '';
+
+            let editPopup = document.getElementById('edit-node-popup');
+            editPopup.style.display = 'flex';
+            makeDraggable(editPopup);
+        });
+
+    fetch('/get_node_information')
+        .then(response => response.json())
+        .then(data => {
+            const nodeTypeSelect = document.getElementById('edit-node-type');
+            nodeTypeSelect.innerHTML = '';
+            // Iterate over the first-level keys of the JSON object
+            Object.keys(data).forEach(key => {
+                const node = key;
+                const option = document.createElement('option');
+                option.value = node;
+                option.textContent = node;
+                if(node === nodeType){
+                    option.selected = true;
+                }
+                nodeTypeSelect.appendChild(option);
+            });
+        })
+        .catch(error => console.error('Error fetching node types:', error));
+}
+
+
+// Function to open the Add Edge popup and load available nodes
+function openAddEdgeMenu() {
+    // 1. Show the popup
+    // closeNodeFloatingMenu();
+    let popup = document.getElementById('add-edge-popup');
+    popup.style.display = 'flex';
+
+    makeDraggable(popup);    
+
+    expandNode = document.querySelector('#add-edge-popup .extracted-container');
+    if(expandNode){
+        expandNode.innerHTML = '';
+    }
+    // 2. Make the title and description
+    changeNodeTitle();
+
+    // Fetch available nodes and populate the dropdown
+    fetch('nodes')
+        .then(response => response.json())
+        .then(data => {
+            const targetNodeSelect = document.getElementById('add-edge-target-node-id');
+            targetNodeSelect.innerHTML = ''; // Clear existing options
+            data.nodes.forEach(node => {
+                const option = document.createElement('option');
+                option.value = node.id || 'none';
+                
+                const displayText = (node.id && node.name && node.node_type) ? `${node.id} - ${node.name} [${node.node_type}]` :
+                                    node.id && node.name ? `${node.id} - ${node.name}` :
+                                    node.id && node.node_type ? `${node.id} [${node.node_type}]` :
+                                    node.name && node.node_type ? `${node.name} [${node.node_type}]` :
+                                    node.id ? node.id :
+                                    node.name ? node.name :
+                                    node.node_type ? `[${node.node_type}]` :
+                                    'None';
+                                    
+                option.textContent = displayText;
+                targetNodeSelect.appendChild(option);
+            });
+            
+        });
+
+    
+    // Fetch prompts for causal extraction
+    // fetch('/prompts')
+    //     .then(response => response.json())
+    //     .then(data => {
+    //         const select = document.getElementById('add-edge-prompt-select');
+    //         select.innerHTML = '';
+    //         data.prompts.forEach(prompt => {
+    //             if (prompt.type === "Relationship Extraction") {
+    //                 var option = document.createElement('option');
+    //                 option.value = JSON.stringify(prompt); // Store prompt data as JSON string in option value
+    //                 option.text = prompt.name;
+    //                 select.add(option);
+    //                 var selectedOption = select.options[select.selectedIndex].value;
+    //                 var promptDetailsTextarea = document.getElementById('add-edge-prompt-details');
+    //                 if (selectedOption) {
+    //                     var selectedPrompt = JSON.parse(selectedOption);  // Parse the selected option's value back to JSON
+    //                     promptDetailsTextarea.value = selectedPrompt.prompt;  // Update the textarea with the prompt text
+    //                 } else {
+    //                     promptDetailsTextarea.value = '';  // Clear the textarea if no prompt is selected
+    //                 }
+    //             }                 
+    //         });
+    //     })
+    //     .catch(error => console.error('Error fetching prompts:', error));
+}
+
+
+function fetchAvailableNodes() {
+    
+}
+
+function closeAddEdgeMenu() {
+    document.getElementById('add-edge-popup').style.display = 'none';
+}
+
+// Function to close the edge menu
+function closeEdgeMenu() {
+    document.getElementById("edge-menu").style.display = "none";
+}
+
+
+// Open the Expand Node popup
+function openExpandNodePopup() {
+    // closeNodeFloatingMenu();
+    changeNodeTitle();
+    let expandNodePopup = document.getElementById("expand-node-popup"); 
+    expandNodePopup.style.display = "flex";
+    makeDraggable(expandNodePopup);
+
+    promptContainer = document.getElementById("expand-node-prompt-box-container");
+    if(promptContainer){
+        promptContainer.innerHTML = '';
+    }
+    newBoxButton = document.getElementById('new-box-button');
+    confirmVariablesButton = document.getElementById('confirm-variables-button');
+    if(newBoxButton){
+        newBoxButton.remove()
+        confirmVariablesButton.remove();
+    }
+
+    // fetch('/prompts')
+    //     .then(response => response.json())
+    //     .then(data => {
+    //         var select = document.getElementById('expand-node-prompt-select');
+    //         select.innerHTML = '';
+    //         data.prompts.forEach(prompt => {
+    //             if (prompt.type === "Variable Extraction") {
+    //                 var option = document.createElement('option');
+    //                 option.value = JSON.stringify(prompt); // Store prompt data as JSON string in option value
+    //                 option.text = prompt.name;
+    //                 select.add(option);
+    //             }
+    //         });
+    //         var selectedPromptData = JSON.parse(select.value);
+    //         document.getElementById('expand-node-prompt-details').value = selectedPromptData.prompt;
+    //     })
+    //     .catch(error => console.error('Error fetching prompts:', error));
+
+    fetch('/get-node-relations')
+        .then(response => response.json())
+        .then(data => {
+            const relationType = document.getElementById('relation-type').value;
+            const relatedNodeTypeSelect = document.getElementById('related-node-type');
+            // Clear existing options
+            nodeTypeRelations = data;
+            relatedNodeTypeSelect.innerHTML = '';
+            let relations = nodeTypeRelations[nodeType] ? nodeTypeRelations[nodeType][relationType + 's'] : [];
+
+            if (relations.length === 0) {
+                relatedNodeTypeSelect.innerHTML = '<option value="">No related node types available</option>';
+            } else {
+                relations.forEach((relation, index) => {
+                    if(index == 0){
+                        document.getElementById("expand-node-prompt-details").value = 'Extract ' + relation + ' associated for ' + nodeName + " which described as " + nodeDescription;
+                    }
+                    const option = document.createElement('option');
+                    option.value = relation;
+                    option.text = relation;
+                    relatedNodeTypeSelect.add(option);
+                });
+            }
+            relatedNodeTypeSelect.addEventListener('change', function() {
+                // Update the textarea based on the selected relation
+                document.getElementById("expand-node-prompt-details").value = 'Extract ' + this.value + ' associated for ' + nodeName + " which described as " + nodeDescription;
+            });
+        })
+        .catch(error => console.error('Error fetching node relations:', error));
+
+}
+
+function closeNodeFloatingMenu(){
+    var menu = document.getElementById("node-menu");
+    menu.style.display = "none";
+}
+
+
+function openElicitNodeStatePopup(){
+    // Open the Expand Node popup
+    closeNodeFloatingMenu();
+    changeNodeTitle();
+    promptContainer = document.getElementById("elicit-state-prompt-box-container");
+    if(promptContainer){
+        promptContainer.innerHTML = '';
+        document.getElementById('elicit-state-prompt-details-container').style.display = 'none';
+        // document.getElementById('new-box-button').remove();
+        // document.getElementById('confirm-variables-button').remove();
+    }
+
+    let elicitStatePopup = document.getElementById("elicit-state-node-popup");
+    elicitStatePopup.style.display = "flex";
+    makeDraggable(elicitStatePopup);
+    
+    document.getElementById("elicit-state-prompt-details").value = 'Extract meaningful bayesian network states classification for ' + nodeName + " which described as " + nodeDescription;
+
+    fetch('nodes?id=' + nodeId)
+        .then(response => response.json())
+        .then(data => {
+            console.log(data)
+            let stateLabels =  data.node.cpd.state_labels;
+            let stateLabelsDescription = data.node.cpd.state_labels_description;
+            let currentStateContainer = document.getElementById('current-state-container');
+            currentStateContainer.innerHTML = '';
+
+            if(!stateLabelsDescription){
+                stateLabelsDescription = stateLabels;
+            }
+
+            // Construct the JSON object from state_labels and state_labels_description
+            let reconstructedJson = {};
+            stateLabels.forEach((label, index) => {
+                createBoxContainer(label, stateLabelsDescription[index], currentStateContainer)
+            });
+            createActionBoxContainer(currentStateContainer);
+        });
+}
+
+function createActionBoxContainer(container){
+    let newStateButton = document.createElement("button");
+    newStateButton.textContent = "New State";
+    newStateButton.classList.add("icon-button");
+    newStateButton.classList.add("elicit-state-new-state");
+    newStateButton.style.backgroundColor = '#FFC107'
+    newStateButton.addEventListener('click', function(){
+        createBoxContainer('','', container);
+    });
+
+    let extractStatesButton = document.createElement("button");
+    extractStatesButton.textContent = "Extract States";
+    extractStatesButton.style.backgroundColor = '#45a049'
+    extractStatesButton.classList.add("icon-button");
+    extractStatesButton.classList.add("elicit-state-extract-states");
+    extractStatesButton.addEventListener('click', elicitStateQueryLLM);
+    
+    let confirmStatesButton = document.createElement("button");
+    confirmStatesButton.textContent = "Confirm States";
+    confirmStatesButton.style.float = 'right';
+    confirmStatesButton.classList.add("icon-button");
+    confirmStatesButton.classList.add("elicit-state-confirm-states");
+    confirmStatesButton.addEventListener('click', addStateToNode);
+
+    container.appendChild(newStateButton);
+    container.appendChild(extractStatesButton);
+    container.appendChild(confirmStatesButton);
+}
+
+function createBoxContainer(key, description, extractedContainer){
+    // Create a box container for each extracted object
+    let boxContainer = document.createElement("div");
+    boxContainer.classList.add("box-container");
+    boxContainer.classList.add("elicit-state-box-container");
+
+    // Create a textarea for the title (so it can be edited later)
+    let titleElement = document.createElement("textarea");
+    titleElement.classList.add("box-title");
+    titleElement.classList.add("elicit-state-box-title");
+    titleElement.disabled = true;
+    if(key == ''){
+        titleElement.disabled = false;
+    }
+    titleElement.value = key; // Set initial title value
+
+    // Create a textarea for the description
+    let descriptionElement = document.createElement("textarea");
+    descriptionElement.disabled = true;
+    if(key == ''){
+        descriptionElement.disabled = false;
+    }
+    descriptionElement.classList.add("box-description");
+    descriptionElement.classList.add("elicit-state-box-description");
+    descriptionElement.value = description; // Set initial description value
+
+    // Create the action buttons: Confirm, Edit, Delete
+    let actionContainer = document.createElement("div");
+    actionContainer.classList.add("action-container");
+
+    let editButton = document.createElement("button");
+    editButton.textContent = "Edit State";
+    if(key == ''){
+        editButton.textContent = 'Confirm';
+    }
+    editButton.classList.add("edit-button");
+    editButton.classList.add("elicit-state-edit-button");
+    editButton.addEventListener('click', function(){
+        if(titleElement.disabled){
+            editButton.textContent = 'Confirm State'
+            deleteButton.style.display = 'block';
+            titleElement.disabled = false;
+            descriptionElement.disabled = false;
+        }else{
+            editButton.textContent = 'Edit State'
+            deleteButton.style.display = 'none';
+            titleElement.disabled = true;
+            descriptionElement.disabled = true;
+        }
+    })
+
+    let deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete State";
+    deleteButton.classList.add("delete-button");
+    deleteButton.classList.add("elicit-state-delete-button");
+    deleteButton.style.display = 'none';
+    if(key == ''){
+        deleteButton.style.display = 'block';
+    }
+
+    deleteButton.addEventListener('click', function(){
+        boxContainer.remove();
+    });
+    
+    // Append buttons to the action container
+    actionContainer.appendChild(editButton);
+    actionContainer.appendChild(deleteButton);
+
+    // Append the number, title, description, and action buttons to the box container
+    boxContainer.appendChild(titleElement);
+    boxContainer.appendChild(descriptionElement);
+    boxContainer.appendChild(actionContainer);
+
+    // Append the box container to the extracted container
+    if(key == ''){
+        // this triggered when the newstate button clicked
+        extractedContainer.prepend(boxContainer);
+    }else{
+        extractedContainer.appendChild(boxContainer);
+    }
+}
+
+function changeNodeTitle(){
+    var elements = document.getElementsByClassName('node-title');
+
+    // Loop through the elements and update their text content
+    for (var i = 0; i < elements.length; i++) {
+      elements[i].textContent = "Selected Node: " +nodeId + " - " + nodeName + " (" + nodeType + ")";
+    }
+
+    var elements = document.getElementsByClassName('node-description');
+
+    // Loop through the elements and update their text content
+    for (var i = 0; i < elements.length; i++) {
+      elements[i].textContent = "Node description: " + nodeDescription; 
+    }
+}
+
+function openElicitDiagnosticPopup(){
+    // Open the Expand Node popup
+    closeNodeFloatingMenu();
+    changeNodeTitle();
+    document.getElementById("elicit-diagnostic-node-popup").style.display = "flex";
+    // Fetch prompts for causal extraction
+    fetch('/prompts')
+        .then(response => response.json())
+        .then(data => {
+            const select = document.getElementById('elicit-diagnostic-prompt-select');
+            select.innerHTML = '';
+            data.prompts.forEach(prompt => {
+                if (prompt.type === "Diagnostic Extraction") {
+                    var option = document.createElement('option');
+                    option.value = JSON.stringify(prompt); // Store prompt data as JSON string in option value
+                    option.text = prompt.name;
+                    select.add(option);
+                    var selectedOption = select.options[select.selectedIndex].value;
+                    var promptDetailsTextarea = document.getElementById('elicit-diagnostic-prompt-details');
+                    if (selectedOption) {
+                        var selectedPrompt = JSON.parse(selectedOption);  // Parse the selected option's value back to JSON
+                        promptDetailsTextarea.value = selectedPrompt.prompt;  // Update the textarea with the prompt text
+                    } else {
+                        promptDetailsTextarea.value = '';  // Clear the textarea if no prompt is selected
+                    }
+                }                 
+            });
+        })
+        .catch(error => console.error('Error fetching prompts:', error));
+}
+
+
+function openInvestigateDeeperPopup(){
+    // Open the Expand Node popup
+    closeNodeFloatingMenu();
+    changeNodeTitle();
+    document.getElementById("investigate-deeper-node-popup").style.display = "flex";
+    // Fetch prompts for causal extraction
+    fetch('/prompts')
+        .then(response => response.json())
+        .then(data => {
+            const select = document.getElementById('investigate-deeper-prompt-select');
+            select.innerHTML = '';
+            data.prompts.forEach(prompt => {
+                if (prompt.type === "Breakdown Extraction") {
+                    var option = document.createElement('option');
+                    option.value = JSON.stringify(prompt); // Store prompt data as JSON string in option value
+                    option.text = prompt.name;
+                    select.add(option);
+                    var selectedOption = select.options[select.selectedIndex].value;
+                    var promptDetailsTextarea = document.getElementById('investigate-deeper-prompt-details');
+                    if (selectedOption) {
+                        var selectedPrompt = JSON.parse(selectedOption);  // Parse the selected option's value back to JSON
+                        promptDetailsTextarea.value = selectedPrompt.prompt;  // Update the textarea with the prompt text
+                    } else {
+                        promptDetailsTextarea.value = '';  // Clear the textarea if no prompt is selected
+                    }
+                }                 
+            });
+        })
+        .catch(error => console.error('Error fetching prompts:', error));
+
+    fetch('nodes?id=' + nodeId)
+        .then(response => response.json())
+        .then(data => {
+            const stateSelect = document.getElementById('investigate-deeper-state-select');
+            stateSelect.innerHTML = ''; // Clear any existing options
+            const stateLabels = data.node.cpd.state_labels;
+            const stateDescriptions = data.node.cpd.state_labels_description;
+
+            stateLabels.forEach((label, index) => {
+                const option = document.createElement('option');
+                option.value = `${label}: ${stateDescriptions[index]}`;
+                option.textContent = `${label}: ${stateDescriptions[index]}`;
+                stateSelect.appendChild(option);
+            });
+        });
+}
+
+function openGeneralLLMQueryPopup(){
+    // Open the Expand Node popup
+    closeNodeFloatingMenu();
+    changeNodeTitle();
+    document.getElementById("general-llm-query-popup").style.display = "flex";
+
+    fetch('/prompts')
+        .then(response => response.json())
+        .then(data => {
+            const select = document.getElementById('general-llm-query-prompt-select');
+            select.innerHTML = '';
+            data.prompts.forEach(prompt => {
+                var option = document.createElement('option');
+                option.value = JSON.stringify(prompt); // Store prompt data as JSON string in option value
+                option.text = prompt.name;
+                select.add(option);
+                var selectedOption = select.options[select.selectedIndex].value;
+                var promptDetailsTextarea = document.getElementById('general-llm-query-prompt-details');
+                if (selectedOption) {
+                    var selectedPrompt = JSON.parse(selectedOption);  // Parse the selected option's value back to JSON
+                    promptDetailsTextarea.value = selectedPrompt.prompt;  // Update the textarea with the prompt text
+                } else {
+                    promptDetailsTextarea.value = '';  // Clear the textarea if no prompt is selected
+                }
+            });
+        })
+        .catch(error => console.error('Error fetching prompts:', error));
+
+    fetch('/get_node_information')
+        .then(response => response.json())
+        .then(data => {
+            const nodeTypeSelect = document.getElementById('general-llm-query-related-node-type');
+            nodeTypeSelect.innerHTML = '';
+            currentNodeType = document.getElementById('general-llm-query-related-node-type').value;
+            data.forEach(nodeType => {
+                const option = document.createElement('option');
+                option.value = nodeType.name;
+                option.textContent = nodeType.name;
+                nodeTypeSelect.appendChild(option);
+            });
+        })
+        .catch(error => console.error('Error fetching node types:', error));
+}
+
+function removeEdge(){
+    
+    if (selectedEdge && confirm('Are you sure want to remove this edge?')) {
+        // Remove the edge from the network
+        // network.edges.remove(selectedEdge.id);
+        
+        // Send a request to the server to remove the edge from the backend data
+        fetch('/delete_edge', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ source_node: selectedEdge.from, target_node: selectedEdge.to })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload(); // Optionally reload the page to reflect changes
+            } else {
+                alert('Error removing edge: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred while removing the edge.');
+        });
+        
+        // Hide the edge menu after removal
+        document.getElementById("edge-menu").style.display = "none";
+    }
+}
+
+</script>

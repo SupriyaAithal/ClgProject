@@ -1,0 +1,172 @@
+{
+  "analysis": {
+    "summary": {
+      "total_evaluations": 3,
+      "technologies_tested": [
+        "chromadb"
+      ],
+      "evaluation_timestamp": "2025-08-17T12:37:49.925205",
+      "configuration": {
+        "technologies_to_evaluate": [
+          "chromadb"
+        ],
+        "evaluation_metrics": [
+          "indexing_speed",
+          "search_latency",
+          "search_accuracy",
+          "memory_usage",
+          "throughput",
+          "scalability_score"
+        ],
+        "test_vector_counts": [
+          1000,
+          5000,
+          10000
+        ],
+        "test_dimensions": [
+          512,
+          1024
+        ],
+        "search_k_values": [
+          5,
+          10,
+          20
+        ],
+        "num_evaluation_runs": 3,
+        "evaluation_timeout_minutes": 30,
+        "results_dir": "./vector_indexing_evaluation",
+        "generate_reports": true,
+        "save_detailed_results": true
+      }
+    },
+    "performance_comparison": {
+      "chromadb": {
+        "avg_indexing_time": 1.0040284792582195,
+        "avg_search_latency": 26.038182026487608,
+        "avg_throughput": 38.77728396965565,
+        "avg_memory_usage": 13.541666666666666
+      }
+    },
+    "quality_comparison": {
+      "chromadb": {
+        "avg_accuracy": 0.9149256456185264,
+        "avg_consistency": 0.8969509468042433,
+        "avg_recall_at_5": 0.9181338701081025,
+        "avg_recall_at_10": 0.893575180457836
+      }
+    },
+    "scalability_comparison": {
+      "chromadb": {
+        "avg_scalability_score": 0.4443837570355953,
+        "performance_degradation": 0.0
+      }
+    },
+    "recommendations": {
+      "chromadb": "Ideal for memory-constrained environments"
+    },
+    "best_performers": {
+      "overall": {
+        "technology": "chromadb",
+        "score": 0.8443068751960773
+      }
+    }
+  },
+  "detailed_benchmarks": [
+    {
+      "technology": "chromadb",
+      "configuration": {
+        "technology": "chromadb",
+        "vector_count": 1000,
+        "dimension": 512,
+        "run_number": 0
+      },
+      "test_parameters": {
+        "vector_count": 1000,
+        "dimension": 512,
+        "num_runs": 3
+      },
+      "indexing_time_seconds": 1.0050454139709473,
+      "search_latency_ms": 23.978453480566724,
+      "throughput_ops_per_second": 42.12269998549885,
+      "memory_usage_mb": 2.5390625,
+      "search_accuracy": 0.9059144678559209,
+      "consistency_score": 0.8876364491977742,
+      "recall_at_k": {
+        "5": 0.9087054192244169,
+        "10": 0.8856881653502903,
+        "20": 0.8612302043985
+      },
+      "scalability_score": 0.27420805956342464,
+      "performance_degradation": 0.0,
+      "overall_score": 0.8236557282415152,
+      "timestamp": 1755427061.7762449,
+      "test_duration_seconds": 1.0052025318145752,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "technology": "chromadb",
+      "configuration": {
+        "technology": "chromadb",
+        "vector_count": 5000,
+        "dimension": 512,
+        "run_number": 0
+      },
+      "test_parameters": {
+        "vector_count": 5000,
+        "dimension": 512,
+        "num_runs": 3
+      },
+      "indexing_time_seconds": 1.0047338008880615,
+      "search_latency_ms": 26.573138024088994,
+      "throughput_ops_per_second": 37.862947746898804,
+      "memory_usage_mb": 12.6953125,
+      "search_accuracy": 0.9113583336051826,
+      "consistency_score": 0.8947285898750676,
+      "recall_at_k": {
+        "5": 0.9143653817615714,
+        "10": 0.8944739107860354,
+        "20": 0.8683465813642366
+      },
+      "scalability_score": 0.5126973960912811,
+      "performance_degradation": 0.0,
+      "overall_score": 0.8403391816987891,
+      "timestamp": 1755427064.838447,
+      "test_duration_seconds": 1.0049881140391033,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "technology": "chromadb",
+      "configuration": {
+        "technology": "chromadb",
+        "vector_count": 10000,
+        "dimension": 512,
+        "run_number": 0
+      },
+      "test_parameters": {
+        "vector_count": 10000,
+        "dimension": 512,
+        "num_runs": 3
+      },
+      "indexing_time_seconds": 1.0023062229156494,
+      "search_latency_ms": 27.56295457480711,
+      "throughput_ops_per_second": 36.34620417656928,
+      "memory_usage_mb": 25.390625,
+      "search_accuracy": 0.9275041353944756,
+      "consistency_score": 0.9084878013398877,
+      "recall_at_k": {
+        "5": 0.9313308093383191,
+        "10": 0.9005634652371824,
+        "20": 0.8888821144810218
+      },
+      "scalability_score": 0.5462458154520803,
+      "performance_degradation": 0.0,
+      "overall_score": 0.8443068751960773,
+      "timestamp": 1755427067.891619,
+      "test_duration_seconds": 1.0026876131693523,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

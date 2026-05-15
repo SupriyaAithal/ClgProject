@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 1000px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"all_labels": "present, absent", "color": "#bf2d13", "description": "N-Stages", "font": {"color": "white"}, "id": "1", "label": "1 - N-Stage", "name": "N-Stage", "shape": "dot", "type": "Staging", "x": 464, "y": -299}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "The number and size of lymph nodes affected and their location can impact the stage and prognosis.", "font": {"color": "white"}, "id": "2", "label": "2 - Lymph Node Involvement", "name": "Lymph Node Involvement", "shape": "dot", "type": "Diagnostics", "x": 266, "y": -247}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "This variable represents the number of lymph nodes that contain cancer. It can provide additional information about the extent of the disease and help inform treatment decisions.", "font": {"color": "white"}, "id": "3", "label": "3 - Number of Positive Lymph Nodes", "name": "Number of Positive Lymph Nodes", "shape": "dot", "type": "Staging", "x": 604, "y": -251}, {"all_labels": "N0, N1, N2, N3a, N3b, N3c, Large Positive Lymph Nodes, Small Positive Lymph Nodes, present, absent", "color": "#bf2d13", "description": "The size of the positive lymph nodes can indicate the aggressiveness of the cancer and help determine the appropriate treatment. Larger nodes may be more likely to contain more aggressive or advanced cancers.", "font": {"color": "white"}, "id": "4", "label": "4 - Size of Positive Lymph Nodes", "name": "Size of Positive Lymph Nodes", "shape": "dot", "type": "Staging", "x": 523, "y": -232}, {"all_labels": "TNM Klassifikation 2017 - Lateralit\u00e4t einseitig (unilateral), TNM Klassifikation 2017 - Lateralit\u00e4t beidseitig (bilateral), TNM Klassifikation 2017 - Effekt auf n-Stage, present, absent", "color": "#bf2d13", "description": "The location of the positive lymph nodes can provide information about the likely origin of the cancer and help guide treatment decisions. For example, positive nodes in the neck may indicate a head or neck cancer, while positive nodes in the groin may indicate a lower extremity cancer.", "font": {"color": "white"}, "id": "5", "label": "5 - Location of Positive Lymph Nodes", "name": "Location of Positive Lymph Nodes", "shape": "dot", "type": "Staging", "x": 420, "y": -233}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "The number of positive lymph nodes is a crucial variable in determining the N-stage in clinical decision-making for cancer. In the TNM staging system, N-stage refers to the spread of cancer to the lymph nodes. The size of positive lymph nodes, along with the number, helps assess the extent of lymph node involvement.", "font": {"color": "white"}, "id": "6", "label": "6 - Number of Positive Lymph Nodes", "name": "Number of Positive Lymph Nodes", "shape": "dot", "type": "Diagnostics", "x": 352, "y": -126}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "The laterality (unilateral or bilateral) of the positive lymph nodes can provide information on the spread of the disease and potential treatment strategies.", "font": {"color": "white"}, "id": "7", "label": "7 - Laterality of Lymph Nodes", "name": "Laterality of Lymph Nodes", "shape": "dot", "type": "Diagnostics", "x": 527, "y": -119}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "A non-invasive imaging technology that uses magnetic fields and radio waves to create detailed images of the organs and tissues within the body. Often used to diagnose injuries, diseases, and other conditions.", "font": {"color": "white"}, "id": "8", "label": "8 - MRI (Magnetic Resonance Imaging)", "name": "MRI (Magnetic Resonance Imaging)", "shape": "dot", "type": "Diagnostics", "x": 260, "y": -122}, {"all_labels": "No Lymph Node Involvement, Unilateral Lymph Node Involvement, Bilateral Lymph Node Involvement, N1 Lymph Node Involvement, N2 Lymph Node Involvement, N3 Lymph Node Involvement, present, absent", "color": "#F6FF00", "description": "A diagnostic imaging method that uses X-rays to create cross-sectional images of the body. Provides detailed views of internal organs and tissues, helping to identify a variety of medical conditions.", "font": {"color": "white"}, "id": "9", "label": "9 - CT Scan (Computed Tomography)", "name": "CT Scan (Computed Tomography)", "shape": "dot", "type": "Diagnostics", "x": 430, "y": -80}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "1", "to": "2"}, {"arrows": "to", "from": "1", "to": "3"}, {"arrows": "to", "from": "1", "to": "4"}, {"arrows": "to", "from": "1", "to": "5"}, {"arrows": "to", "from": "5", "to": "6"}, {"arrows": "to", "from": "4", "to": "7"}, {"arrows": "to", "from": "5", "to": "8"}, {"arrows": "to", "from": "5", "to": "9"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": false, "solver": "barnesHut", "stabilization": {"enabled": true, "fit": true}}, "interaction": {"multiselect": true, "selectable": true, "dragNodes": true, "dragView": true, "zoomView": true, "navigationButtons": true}, "edges": {"color": {"inherit": true}, "smooth": {"type": "continuous"}}, "nodes": {"fixed": {"x": false, "y": false}, "shape": "dot", "size": 10, "borderWidth": 0, "font": {"size": 6, "align": "middle"}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AutoRAG{% endblock %}</title>
+    
+    <!-- Bulma CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        html {
+            overflow-y: auto;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            padding-top: 3.25rem;
+        }
+
+        .main-content {
+            min-height: calc(100vh - 250px);
+            padding-bottom: 2rem;
+        }
+
+        /* Navbar styling */
+        .navbar.is-primary {
+            background: linear-gradient(135deg, #00d1b2 0%, #00947e 100%);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar.is-fixed-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 30;
+        }
+
+        .navbar-item, .navbar-link {
+            color: white;
+            transition: background-color 0.2s ease;
+        }
+
+        .navbar-item:hover, .navbar-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .navbar-burger {
+            color: white;
+        }
+
+        .navbar-burger span {
+            background-color: white;
+        }
+
+        .navbar-dropdown {
+            border-top: 2px solid #00d1b2;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-dropdown .navbar-item {
+            color: #4a4a4a;
+        }
+
+        .navbar-dropdown .navbar-item:hover {
+            background-color: #f5f5f5;
+            color: #00d1b2;
+        }
+
+        /* Persistent role/mode badge (set via sessionStorage) */
+        .mode-indicator {
+            pointer-events: none;
+        }
+
+        .mode-indicator .tag {
+            border-radius: 999px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            padding: 0.4rem 0.75rem;
+        }
+
+        .mode-indicator .icon {
+            margin-right: 0.35rem;
+        }
+
+        .scientist-mode-tag {
+            background-color: #e6fffa;
+            color: #006e62;
+            border: 1px solid #7fe9dc;
+        }
+
+        .clinician-mode-tag {
+            background-color: #e8fff4;
+            color: #1f7a58;
+            border: 1px solid #8de0bd;
+        }
+
+        /* Footer styling */
+        .footer {
+            margin-top: 3rem;
+            padding: 2rem 1.5rem;
+            border-top: 1px solid #dbdbdb;
+        }
+
+        /* Tab content styles */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.is-active {
+            display: block;
+        }
+
+        /* Smooth transitions */
+        .notification {
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Card hover effects */
+        .box:hover, .card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        /* Container spacing */
+        .container {
+            max-width: 1344px;
+        }
+
+        /* Ensure icons display properly */
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Button hover effects */
+        .button {
+            transition: all 0.2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-1px);
+        }
+
+        /* Fix for mobile menu */
+        @media screen and (max-width: 1023px) {
+            .navbar-menu {
+                background-color: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            }
+
+            .navbar-menu .navbar-item {
+                color: #4a4a4a;
+            }
+
+            .navbar-menu .navbar-item:hover {
+                background-color: #f5f5f5;
+                color: #00d1b2;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary is-fixed-top" role="navigation" aria-label="main navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item has-text-weight-bold" href="{{ url_for('index') }}">
+                    <span class="icon is-medium mr-2">
+                        <i class="fas fa-microchip"></i>
+                    </span>
+                    <span>AutoRAG</span>
+                </a>
+
+                <!-- Role label (populated by JS on every page) -->
+                <div class="navbar-item mode-indicator" id="mode-indicator" style="display: none;">
+                    <span class="tag" id="mode-indicator-tag">
+                        <span class="icon is-small" id="mode-indicator-icon">
+                            <i class="fas fa-user"></i>
+                        </span>
+                        <span id="mode-indicator-text">Mode</span>
+                    </span>
+                </div>
+
+                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+
+            <div id="navbarMenu" class="navbar-menu">
+                <div class="navbar-start">
+                    <a class="navbar-item" href="{{ url_for('scientist_interface') }}">
+                        <span class="icon">
+                            <i class="fas fa-play-circle"></i>
+                        </span>
+                        <span>Start Workflow</span>
+                    </a>
+                    <a class="navbar-item" href="{{ url_for('list_workflows') }}">
+                        <span class="icon">
+                            <i class="fas fa-list-check"></i>
+                        </span>
+                        <span>Workflows</span>
+                    </a>
+                    <a class="navbar-item" href="{{ url_for('visualizations_page') }}">
+                        <span class="icon">
+                            <i class="fas fa-cube"></i>
+                        </span>
+                        <span>3D Visualizations</span>
+                    </a>
+                    <a class="navbar-item" href="{{ url_for('vector_db_management') }}">
+                        <span class="icon">
+                            <i class="fas fa-database"></i>
+                        </span>
+                        <span>Vector DB</span>
+                    </a>
+                    <a class="navbar-item" href="{{ url_for('document_management') }}">
+                        <span class="icon">
+                            <i class="fas fa-file-alt"></i>
+                        </span>
+                        <span>Documents</span>
+                    </a>
+                </div>
+
+                <div class="navbar-end">
+                    <div class="navbar-item has-dropdown is-hoverable">
+                        <a class="navbar-link">
+                            <span class="icon">
+                                <i class="fas fa-tools"></i>
+                            </span>
+                            <span>Advanced</span>
+                        </a>
+                        <div class="navbar-dropdown">
+                            <a class="navbar-item" href="{{ url_for('evaluation_page') }}">
+                                <span class="icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </span>
+                                <span>Evaluation</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="container mt-4">
+                    {% for category, message in messages %}
+                        <div class="notification is-{{ 'danger' if category == 'error' else category }} is-light">
+                            <button class="delete" onclick="this.parentElement.style.display='none'"></button>
+                            <div class="is-flex is-align-items-center">
+                                <span class="icon mr-2">
+                                    <i class="fas fa-{% if category == 'success' %}check-circle{% elif category == 'danger' %}exclamation-triangle{% elif category == 'warning' %}exclamation-triangle{% else %}info-circle{% endif %}"></i>
+                                </span>
+                                <span>{{ message }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Page Content -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer has-background-white-bis">
+        <div class="container">
+            <div class="columns is-vcentered">
+                <div class="column">
+                    <p class="has-text-grey">
+                        <span class="icon">
+                            <i class="fas fa-microchip"></i>
+                        </span>
+                        AutoRAG - Advanced RAG Workflow System
+                    </p>
+                </div>
+                <div class="column has-text-right">
+                    <small class="has-text-grey">
+                        Powered by Bulma & Flask
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bulma JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Persist and display role badge (Scientist/Clinician) across pages
+            const modeContainer = document.getElementById('mode-indicator');
+            const modeTag = document.getElementById('mode-indicator-tag');
+            const modeText = document.getElementById('mode-indicator-text');
+            const modeIcon = document.getElementById('mode-indicator-icon');
+
+            function inferRoleFromPathname(pathname) {
+                const p = (pathname || '').toLowerCase();
+                if (p.includes('clinician')) return 'clinician';
+                if (p.includes('scientist')) return 'scientist';
+                return null;
+            }
+
+            function renderRoleBadge(role) {
+                if (!modeContainer || !modeTag || !modeText || !modeIcon) return;
+
+                if (!role) {
+                    modeContainer.style.display = 'none';
+                    return;
+                }
+
+                modeContainer.style.display = '';
+                modeTag.classList.remove('scientist-mode-tag', 'clinician-mode-tag');
+
+                if (role === 'clinician') {
+                    modeTag.classList.add('clinician-mode-tag');
+                    modeText.textContent = 'Clinician mode';
+                    modeIcon.innerHTML = '<i class="fas fa-user-md"></i>';
+                } else if (role === 'scientist') {
+                    modeTag.classList.add('scientist-mode-tag');
+                    modeText.textContent = 'Scientist mode';
+                    modeIcon.innerHTML = '<i class="fas fa-microscope"></i>';
+                } else {
+                    // Unknown value: hide rather than showing misleading state
+                    modeContainer.style.display = 'none';
+                }
+            }
+
+            const storedRole = sessionStorage.getItem('selectedRole');
+            const inferredRole = inferRoleFromPathname(window.location.pathname);
+            renderRoleBadge(storedRole || inferredRole);
+
+            // Get all "navbar-burger" elements
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+
+            // Check if there are any navbar burgers
+            if ($navbarBurgers.length > 0) {
+                // Add a click event on each of them
+                $navbarBurgers.forEach(el => {
+                    el.addEventListener('click', () => {
+                        // Get the target from the "data-target" attribute
+                        const target = el.dataset.target;
+                        const $target = document.getElementById(target);
+
+                        // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
+                        el.classList.toggle('is-active');
+                        $target.classList.toggle('is-active');
+                    });
+                });
+            }
+
+            // Modal functionality
+            const $modals = Array.prototype.slice.call(document.querySelectorAll('.modal'), 0);
+            const $modalButtons = Array.prototype.slice.call(document.querySelectorAll('.modal-button'), 0);
+            const $modalCloses = Array.prototype.slice.call(document.querySelectorAll('.modal-background, .modal-close, .modal-card-head .delete, .modal-card-foot .button'), 0);
+
+            if ($modalButtons.length > 0) {
+                $modalButtons.forEach(($el) => {
+                    $el.addEventListener('click', () => {
+                        const target = $el.dataset.target;
+                        const $target = document.getElementById(target);
+                        $target.classList.add('is-active');
+                    });
+                });
+            }
+
+            if ($modalCloses.length > 0) {
+                $modalCloses.forEach(($el) => {
+                    $el.addEventListener('click', () => {
+                        closeModals();
+                    });
+                });
+            }
+
+            function closeModals() {
+                $modals.forEach(($el) => {
+                    $el.classList.remove('is-active');
+                });
+            }
+
+            // Tab functionality for Bulma tabs
+            const $tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs li'), 0);
+            if ($tabs.length > 0) {
+                $tabs.forEach(($el) => {
+                    $el.addEventListener('click', () => {
+                        const target = $el.querySelector('a').dataset.target;
+                        
+                        // Remove active class from all tabs
+                        $tabs.forEach(($tab) => {
+                            $tab.classList.remove('is-active');
+                        });
+                        
+                        // Add active class to clicked tab
+                        $el.classList.add('is-active');
+                        
+                        // Hide all tab content
+                        const $tabContents = Array.prototype.slice.call(document.querySelectorAll('.tab-content'), 0);
+                        $tabContents.forEach(($content) => {
+                            $content.classList.remove('is-active');
+                        });
+                        
+                        // Show target tab content
+                        if (target) {
+                            const $target = document.getElementById(target);
+                            if ($target) {
+                                $target.classList.add('is-active');
+                            }
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

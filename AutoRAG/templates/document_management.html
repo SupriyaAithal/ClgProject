@@ -1,0 +1,1921 @@
+{% extends "base.html" %}
+
+{% block title %}Document Management - AutoRAG{% endblock %}
+
+{% block extra_css %}
+<style>
+.workflow-card {
+    transition: box-shadow 0.3s ease;
+}
+
+.workflow-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.workflow-header {
+    padding: 0.5rem;
+    border-radius: 6px;
+}
+
+.doc-card {
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+    height: 100%;
+}
+
+.doc-card-uploaded {
+    border-left-color: #00d1b2; /* Bulma primary */
+}
+
+.doc-card-pubmed {
+    border-left-color: #3e8ed0; /* Bulma info */
+}
+
+.doc-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.doc-card .card-header-title {
+    min-width: 0; /* allow flex children to shrink/wrap */
+}
+
+.doc-card-header-left {
+    min-width: 0; /* critical for long text in flex layouts */
+    flex: 1 1 auto;
+    flex-wrap: wrap; /* allow "File missing" tag to wrap too */
+    gap: 0.25rem 0.5rem;
+}
+
+.doc-name {
+    min-width: 0;
+    flex: 1 1 auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.stat-box {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #00d1b2;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-top: 0.5rem;
+}
+
+.processing-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: #dbdbdb;
+    margin-bottom: 1rem;
+}
+
+/* Progress modal styles */
+.progress-bar-container {
+    height: 24px;
+    background: #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+    border-radius: 12px;
+    transition: width 0.5s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar-fill.processing::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.stage-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.stage-check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.stage-check-item.active {
+    background-color: #eff6ff;
+}
+
+.stage-check-item.completed {
+    background-color: #f0fdf4;
+}
+
+.stage-check-item .stage-check-icon {
+    color: #d1d5db;
+    transition: color 0.3s ease;
+}
+
+.stage-check-item.active .stage-check-icon {
+    color: #3b82f6;
+}
+
+.stage-check-item.active .stage-check-icon i {
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.stage-check-item.completed .stage-check-icon {
+    color: #10b981;
+}
+
+.stage-check-item.completed .stage-check-icon i::before {
+    content: "\f058"; /* fa-check-circle */
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Fix for orphan warning banner layout */
+#orphan-warning-banner .level {
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+#orphan-warning-banner .level-left {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#orphan-warning-banner .level-right {
+    flex: 0 0 auto;
+    margin-top: 0;
+    margin-left: 0;
+}
+
+@media screen and (max-width: 768px) {
+    #orphan-warning-banner .level-left,
+    #orphan-warning-banner .level-right {
+        flex-basis: 100%;
+    }
+
+    #orphan-warning-banner .level-right {
+        justify-content: flex-start;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="columns is-centered">
+        <div class="column is-11">
+            <!-- Header -->
+            <div class="level mb-5">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div>
+                            <h1 class="title is-3">
+                                <span class="icon has-text-primary">
+                                    <i class="fas fa-folder-open"></i>
+                                </span>
+                                Document Management
+                            </h1>
+                            <p class="subtitle is-6 has-text-grey">View and manage all processed documents</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons">
+                            <button class="button is-danger is-light" onclick="confirmDeleteAllDocuments()" id="delete-all-btn" style="display: none;">
+                                <span class="icon">
+                                    <i class="fas fa-trash-alt"></i>
+                                </span>
+                                <span>Delete All Documents</span>
+                            </button>
+                            <button class="button is-primary" onclick="refreshDocuments()">
+                                <span class="icon">
+                                    <i class="fas fa-sync"></i>
+                                </span>
+                                <span>Refresh</span>
+                            </button>
+                            <button class="button is-warning is-light" onclick="cleanupOrphans()">
+                                <span class="icon">
+                                    <i class="fas fa-broom"></i>
+                                </span>
+                                <span>Cleanup Orphans</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orphan Warning Banner -->
+            <div id="orphan-warning-banner" class="notification is-warning is-light" style="display: none;">
+                <button class="delete" onclick="hideOrphanWarning()"></button>
+                <div class="level">
+                    <div class="level-left">
+                        <div class="level-item">
+                            <span class="icon is-large has-text-warning">
+                                <i class="fas fa-exclamation-triangle fa-2x"></i>
+                            </span>
+                        </div>
+                        <div class="level-item">
+                            <div>
+                                <p class="has-text-weight-bold is-size-5">
+                                    <span id="orphan-count">0</span> Orphaned Chunks Detected
+                                </p>
+                                <p class="is-size-6 mt-1">
+                                    Found <strong id="orphan-embeddings">0</strong> embeddings from 
+                                    <strong id="orphan-documents">0</strong> unregistered document(s). 
+                                    These chunks exist in the vector database but are not linked to any registered document.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="level-right">
+                        <div class="level-item">
+                            <div class="buttons">
+                                <button class="button is-success" onclick="registerOrphans()">
+                                    <span class="icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </span>
+                                    <span>Register as Documents</span>
+                                </button>
+                                <button class="button is-danger" onclick="cleanupOrphans()">
+                                    <span class="icon">
+                                        <i class="fas fa-trash"></i>
+                                    </span>
+                                    <span>Delete Orphans</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Dashboard -->
+            <div class="box mb-5">
+                <h2 class="title is-5 mb-4">
+                    <span class="icon has-text-info">
+                        <i class="fas fa-chart-bar"></i>
+                    </span>
+                    <span>Statistics</span>
+                </h2>
+                <div id="stats-container" class="columns">
+                    <div class="column has-text-centered">
+                        <div class="icon is-large">
+                            <i class="fas fa-spinner fa-pulse has-text-primary"></i>
+                        </div>
+                        <p class="mt-2 has-text-grey">Loading statistics...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Container -->
+            <div id="documents-container">
+                <div class="has-text-centered py-6">
+                    <div class="icon is-large">
+                        <i class="fas fa-spinner fa-pulse has-text-primary"></i>
+                    </div>
+                    <p class="mt-2 has-text-grey">Loading documents...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal" id="deleteDocModal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head has-background-danger">
+            <p class="modal-card-title has-text-white">
+                <span class="icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </span>
+                <span>Delete Document</span>
+            </p>
+            <button class="delete" aria-label="close" onclick="closeDeleteDocModal()"></button>
+        </header>
+        <section class="modal-card-body">
+            <input type="hidden" id="delete-doc-id">
+
+            <div class="notification is-danger is-light">
+                <p class="has-text-weight-bold mb-3">⚠️ Warning: This action cannot be undone!</p>
+                <p>Deleting this document will permanently remove:</p>
+                <ul class="ml-4 mt-2">
+                    <li>✗ The document from vector database (ChromaDB)</li>
+                    <li>✗ All generated chunks</li>
+                    <li>✗ All embeddings across all models</li>
+                    <li>✗ The original uploaded file</li>
+                </ul>
+            </div>
+
+            <div class="notification is-info is-light mt-4">
+                <p><strong>Affected Workflows:</strong></p>
+                <p class="mt-2" id="affected-workflows-list">
+                    <span class="icon"><i class="fas fa-spinner fa-pulse"></i></span>
+                    Loading...
+                </p>
+            </div>
+
+            <div class="box mt-4">
+                <p class="has-text-grey">
+                    <strong>Document:</strong> <span id="delete-doc-name" class="has-text-dark"></span><br>
+                    <strong>Document ID:</strong> <code id="delete-doc-id-display"></code>
+                </p>
+            </div>
+        </section>
+        <footer class="modal-card-foot is-justify-content-flex-end">
+            <button class="button" onclick="closeDeleteDocModal()">Cancel</button>
+            <button class="button is-danger" onclick="executeDeleteDocument()">
+                <span class="icon">
+                    <i class="fas fa-trash"></i>
+                </span>
+                <span>Delete Permanently</span>
+            </button>
+        </footer>
+    </div>
+</div>
+
+<!-- Replace Document Modal -->
+<div class="modal" id="replaceModal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">
+                <span class="icon has-text-warning">
+                    <i class="fas fa-sync"></i>
+                </span>
+                <span>Replace Document</span>
+            </p>
+            <button class="delete" aria-label="close" onclick="closeReplaceModal()"></button>
+        </header>
+        <section class="modal-card-body">
+            <input type="hidden" id="replace-doc-id">
+
+            <!-- File Upload -->
+            <div class="field">
+                <label class="label">New File</label>
+                <div class="file has-name is-fullwidth">
+                    <label class="file-label">
+                        <input class="file-input" type="file" id="replace-file" accept=".pdf,.txt,.docx" onchange="updateReplaceFileName()">
+                        <span class="file-cta">
+                            <span class="file-icon"><i class="fas fa-upload"></i></span>
+                            <span class="file-label">Choose a file…</span>
+                        </span>
+                        <span class="file-name" id="replace-file-name">No file selected</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Chunking Method Selection -->
+            <div class="field">
+                <label class="label">Chunking Method</label>
+                <div class="control">
+                    <div class="select is-fullwidth">
+                        <select id="replace-chunking-method">
+                            <option value="recursive">Recursive (Character-based)</option>
+                            <option value="semantic">Semantic (Sentence-based)</option>
+                            <option value="propositional">Propositional (Fact-based)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Embedding Models Selection -->
+            <div class="field">
+                <label class="label">Embedding Models</label>
+                <div class="control">
+                    <label class="checkbox is-block mb-2">
+                        <input type="checkbox" name="replace-embedding-models" value="pubmedbert">
+                        PubMed-BERT (Medical domain)
+                    </label>
+                    <label class="checkbox is-block mb-2">
+                        <input type="checkbox" name="replace-embedding-models" value="bge-large" checked>
+                        BGE-Large (General purpose)
+                    </label>
+                    <label class="checkbox is-block mb-2">
+                        <input type="checkbox" name="replace-embedding-models" value="gte-large">
+                        GTE-Large (Efficient)
+                    </label>
+                    <label class="checkbox is-block">
+                        <input type="checkbox" name="replace-embedding-models" value="med-gte-hybrid">
+                        Med-GTE Hybrid (Clinical domain)
+                    </label>
+                </div>
+            </div>
+
+            <!-- Warning -->
+            <div class="notification is-warning mt-4">
+                <p class="has-text-weight-bold mb-2">⚠️ Important:</p>
+                <ul class="ml-4">
+                    <li>Old document will be completely deleted from vector database</li>
+                    <li>New document will be processed with selected parameters</li>
+                    <li>Workflows that used this document will remain unaffected</li>
+                </ul>
+            </div>
+        </section>
+        <footer class="modal-card-foot is-justify-content-flex-end">
+            <button class="button" onclick="closeReplaceModal()">Cancel</button>
+            <button class="button is-warning" onclick="handleReplaceDocument()">
+                <span class="icon">
+                    <i class="fas fa-sync"></i>
+                </span>
+                <span>Replace</span>
+            </button>
+        </footer>
+    </div>
+</div>
+
+<!-- Delete All Documents Modal -->
+<div class="modal" id="deleteAllModal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head has-background-danger">
+            <p class="modal-card-title has-text-white">
+                <span class="icon">
+                    <i class="fas fa-bomb"></i>
+                </span>
+                <span>Delete ALL Documents</span>
+            </p>
+            <button class="delete" aria-label="close" onclick="closeDeleteAllModal()"></button>
+        </header>
+        <section class="modal-card-body">
+            <div class="notification is-danger is-light">
+                <p class="has-text-weight-bold mb-3">🚨 CRITICAL WARNING: THIS WILL DELETE EVERYTHING!</p>
+                <p class="mb-3">This action will permanently delete <strong>ALL documents</strong> and:</p>
+                <ul class="ml-4 mt-2">
+                    <li>✗ All documents from vector database (ChromaDB)</li>
+                    <li>✗ All generated chunks across all workflows</li>
+                    <li>✗ All embeddings from all models</li>
+                    <li>✗ All document metadata</li>
+                    <li>✗ Mark all workflows as having deleted documents</li>
+                </ul>
+            </div>
+
+            <div class="notification is-info is-light mt-4">
+                <p class="has-text-weight-bold mb-2">📊 Current Statistics:</p>
+                <div class="content">
+                    <p><strong>Total Documents:</strong> <span id="delete-all-total-docs">-</span></p>
+                    <p><strong>Total Embeddings:</strong> <span id="delete-all-total-embeddings">-</span></p>
+                    <p><strong>Affected Workflows:</strong> <span id="delete-all-workflows">-</span></p>
+                </div>
+            </div>
+
+            <div class="notification is-warning is-light mt-4">
+                <p><strong>Type "DELETE ALL DOCUMENTS" to confirm:</strong></p>
+                <input type="text" class="input mt-2" id="deleteAllConfirmInput" placeholder="Type DELETE ALL DOCUMENTS">
+            </div>
+        </section>
+        <footer class="modal-card-foot is-justify-content-flex-end">
+            <button class="button" onclick="closeDeleteAllModal()">Cancel</button>
+            <button class="button is-danger" id="deleteAllButton" disabled onclick="executeDeleteAllDocuments()">
+                <span class="icon">
+                    <i class="fas fa-bomb"></i>
+                </span>
+                <span>Delete All Permanently</span>
+            </button>
+        </footer>
+    </div>
+</div>
+
+<!-- Add Document Modal -->
+<div class="modal" id="addDocumentModal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">
+                <span class="icon has-text-primary">
+                    <i class="fas fa-file-circle-plus"></i>
+                </span>
+                <span>Add Document to Workflow</span>
+            </p>
+            <button class="delete" aria-label="close" onclick="closeAddDocumentModal()"></button>
+        </header>
+        <section class="modal-card-body">
+            <input type="hidden" id="addDocumentWorkflowId">
+            <div class="notification is-info is-light">
+                <p class="mb-1 has-text-weight-semibold">Existing configuration will be reused.</p>
+                <p class="is-size-7">
+                    Chunking methods, embedding models, and synthetic dataset settings from the workflow
+                    will be applied automatically. Upload a single PDF to append it to this workflow.
+                </p>
+            </div>
+            <div class="field mt-4">
+                <label class="label">PDF Document</label>
+                <div class="file has-name is-fullwidth">
+                    <label class="file-label">
+                        <input class="file-input" type="file" id="addDocumentFile" accept=".pdf" onchange="updateAddDocumentFileName()">
+                        <span class="file-cta">
+                            <span class="file-icon"><i class="fas fa-upload"></i></span>
+                            <span class="file-label">Choose a file…</span>
+                        </span>
+                        <span class="file-name" id="addDocumentFileName">No file selected</span>
+                    </label>
+                </div>
+                <p class="help">Only PDF files are supported for incremental uploads.</p>
+            </div>
+            <div class="notification is-warning is-light" id="addDocumentError" style="display: none;"></div>
+        </section>
+        <footer class="modal-card-foot is-justify-content-flex-end">
+            <button class="button" onclick="closeAddDocumentModal()">Cancel</button>
+            <button class="button is-primary" id="addDocumentSubmit" onclick="submitAddDocument()">
+                <span class="icon"><i class="fas fa-paper-plane"></i></span>
+                <span>Process Document</span>
+            </button>
+        </footer>
+    </div>
+</div>
+
+<!-- Document Upload Progress Modal -->
+<div class="modal" id="uploadProgressModal">
+    <div class="modal-background"></div>
+    <div class="modal-card" style="width: 600px;">
+        <header class="modal-card-head" style="background: linear-gradient(135deg, #00d1b2 0%, #00947e 100%);">
+            <p class="modal-card-title has-text-white">
+                <span class="icon"><i class="fas fa-file-upload"></i></span>
+                <span>Processing Document</span>
+            </p>
+            <!-- NO close button - must wait for completion -->
+        </header>
+        <section class="modal-card-body">
+            <!-- Document info -->
+            <div class="notification is-info is-light mb-4">
+                <p><strong id="uploadProgressFileName">document.pdf</strong></p>
+                <p class="is-size-7 has-text-grey mt-1">
+                    Adding to workflow: <code id="uploadProgressWorkflowId">xxx</code>
+                </p>
+            </div>
+
+            <!-- Overall progress bar -->
+            <div class="mb-4">
+                <div class="is-flex is-justify-content-space-between mb-2">
+                    <span class="has-text-weight-semibold">Overall Progress</span>
+                    <span id="uploadProgressPercent" class="has-text-weight-semibold has-text-primary">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill processing" id="uploadProgressBar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Current stage indicator -->
+            <div class="box has-background-light">
+                <div class="is-flex is-align-items-center">
+                    <span class="icon is-large has-text-primary mr-3" id="uploadProgressIcon">
+                        <i class="fas fa-spinner fa-pulse fa-2x"></i>
+                    </span>
+                    <div>
+                        <p class="has-text-weight-semibold mb-1" id="uploadProgressStage">Initializing...</p>
+                        <p class="is-size-7 has-text-grey" id="uploadProgressMessage">Starting document processing</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage checklist -->
+            <div class="mt-4">
+                <p class="has-text-weight-semibold mb-2 is-size-7 has-text-grey">Processing Stages:</p>
+                <div class="stage-checklist">
+                    <div class="stage-check-item" data-stage="processing">
+                        <span class="icon is-small stage-check-icon"><i class="fas fa-circle"></i></span>
+                        <span class="is-size-7">Processing document</span>
+                    </div>
+                    <div class="stage-check-item" data-stage="chunking">
+                        <span class="icon is-small stage-check-icon"><i class="fas fa-circle"></i></span>
+                        <span class="is-size-7">Chunking text</span>
+                    </div>
+                    <div class="stage-check-item" data-stage="embedding">
+                        <span class="icon is-small stage-check-icon"><i class="fas fa-circle"></i></span>
+                        <span class="is-size-7">Generating embeddings</span>
+                    </div>
+                    <div class="stage-check-item" data-stage="storing">
+                        <span class="icon is-small stage-check-icon"><i class="fas fa-circle"></i></span>
+                        <span class="is-size-7">Storing in vector database</span>
+                    </div>
+                    <div class="stage-check-item" data-stage="finalizing">
+                        <span class="icon is-small stage-check-icon"><i class="fas fa-circle"></i></span>
+                        <span class="is-size-7">Finalizing registration</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error display (hidden by default) -->
+            <div class="notification is-danger is-light mt-4" id="uploadProgressError" style="display: none;">
+                <p class="has-text-weight-semibold">Error</p>
+                <p id="uploadProgressErrorMessage"></p>
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- Document Upload Results Modal -->
+<div class="modal" id="uploadResultsModal">
+    <div class="modal-background"></div>
+    <div class="modal-card" style="width: 600px;">
+        <header class="modal-card-head has-background-success">
+            <p class="modal-card-title has-text-white">
+                <span class="icon"><i class="fas fa-check-circle"></i></span>
+                <span>Document Added Successfully</span>
+            </p>
+            <button class="delete has-background-white" onclick="closeUploadResultsModal()"></button>
+        </header>
+        <section class="modal-card-body">
+            <!-- Success message -->
+            <div class="notification is-success is-light mb-4">
+                <p class="has-text-weight-semibold mb-2">
+                    <i class="fas fa-check-circle"></i> Document processed and added to workflow
+                </p>
+                <p class="is-size-7" id="resultsDocumentName"></p>
+            </div>
+
+            <!-- Processing stats -->
+            <div class="box">
+                <p class="has-text-weight-semibold mb-3">Processing Summary</p>
+                <div class="columns is-mobile is-multiline">
+                    <div class="column is-6">
+                        <div class="has-text-centered p-3">
+                            <p class="title is-4 has-text-info" id="resultsChunkCount">-</p>
+                            <p class="is-size-7 has-text-grey">Chunks Created</p>
+                        </div>
+                    </div>
+                    <div class="column is-6">
+                        <div class="has-text-centered p-3">
+                            <p class="title is-4 has-text-success" id="resultsEmbeddingCount">-</p>
+                            <p class="is-size-7 has-text-grey">Embeddings Generated</p>
+                        </div>
+                    </div>
+                    <div class="column is-12">
+                        <div class="has-text-centered p-3 has-background-light">
+                            <p class="has-text-weight-semibold mb-2">Processing Time</p>
+                            <p class="title is-5 has-text-primary" id="resultsDuration">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuration used -->
+            <div class="box has-background-light">
+                <p class="has-text-weight-semibold mb-2 is-size-7">Configuration Used:</p>
+                <div class="tags" id="resultsChunkingMethods"></div>
+                <div class="tags mt-2" id="resultsEmbeddingModels"></div>
+            </div>
+        </section>
+        <footer class="modal-card-foot is-justify-content-flex-end">
+            <button class="button" onclick="closeUploadResultsModal()">Close</button>
+            <button class="button is-primary" onclick="refreshDocumentsAfterUpload()">
+                <span class="icon"><i class="fas fa-sync"></i></span>
+                <span>Refresh Documents</span>
+            </button>
+        </footer>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    loadDocumentStats();
+    loadWorkflows();
+    checkForOrphans();  // Check for orphaned chunks on page load
+});
+
+// Load Statistics
+async function loadDocumentStats() {
+    console.log('loadDocumentStats() called');
+    try {
+        console.log('Fetching /api/documents/stats...');
+        const response = await fetch('/api/documents/stats');
+        if (!response.ok) throw new Error('Failed to load statistics');
+
+        const stats = await response.json();
+        console.log('Stats received from API:', stats);
+        displayStats(stats);
+    } catch (error) {
+        console.error('Error loading stats:', error);
+        document.getElementById('stats-container').innerHTML = `
+            <div class="column">
+                <div class="notification is-danger is-light">
+                    <p>Error loading statistics: ${error.message}</p>
+                </div>
+            </div>
+        `;
+    }
+}
+
+function displayStats(stats) {
+    console.log('displayStats called with:', stats);
+    console.log('  total_chunks:', stats.total_chunks);
+    console.log('  total_embeddings:', stats.total_embeddings);
+    
+    const html = `
+        <div class="column">
+            <div class="stat-box">
+                <div class="stat-number">${stats.total_documents || 0}</div>
+                <div class="stat-label">Total Documents</div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="stat-box">
+                <div class="stat-number has-text-primary">${stats.uploaded_documents || 0}</div>
+                <div class="stat-label">Uploaded</div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="stat-box">
+                <div class="stat-number has-text-info">${stats.pubmed_documents || 0}</div>
+                <div class="stat-label">PubMed</div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="stat-box">
+                <div class="stat-number has-text-success">${stats.total_chunks || 0}</div>
+                <div class="stat-label">Total Chunks</div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="stat-box">
+                <div class="stat-number has-text-warning">${stats.total_embeddings || 0}</div>
+                <div class="stat-label">Total Embeddings</div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="stat-box">
+                <div class="stat-number has-text-link">${stats.total_size || '0 MB'}</div>
+                <div class="stat-label">Total Size</div>
+            </div>
+        </div>
+    `;
+    console.log('Setting stats-container innerHTML');
+    document.getElementById('stats-container').innerHTML = html;
+    console.log('Stats container updated');
+}
+
+// Load Workflows with Documents
+async function loadWorkflows() {
+    try {
+        const response = await fetch('/api/workflows-with-documents');
+        if (!response.ok) throw new Error('Failed to load workflows');
+        
+        const data = await response.json();
+        displayWorkflows(data.workflows);
+    } catch (error) {
+        console.error('Error loading workflows:', error);
+        // Fallback to document-only view
+        loadDocuments();
+    }
+}
+
+// Load Documents (fallback)
+async function loadDocuments() {
+    try {
+        const response = await fetch('/api/documents');
+        if (!response.ok) throw new Error('Failed to load documents');
+
+        const data = await response.json();
+        displayDocuments(data.documents);
+    } catch (error) {
+        console.error('Error loading documents:', error);
+        document.getElementById('documents-container').innerHTML = `
+            <div class="notification is-danger is-light">
+                <p>Error loading documents: ${error.message}</p>
+            </div>
+        `;
+    }
+}
+
+// Display Workflows
+function displayWorkflows(workflows) {
+    const container = document.getElementById('documents-container');
+    
+    if (!workflows || workflows.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h2 class="title is-4 has-text-grey-light">No Workflows Found</h2>
+                <p class="subtitle is-6 has-text-grey">Start a workflow to see it here</p>
+                <a href="/model_comparison" class="button is-primary is-medium mt-4">
+                    <span>Start Workflow</span>
+                </a>
+            </div>
+        `;
+        return;
+    }
+    
+    const html = workflows.map(workflow => createWorkflowCard(workflow)).join('');
+    container.innerHTML = html;
+}
+
+// Create Workflow Card
+function createWorkflowCard(workflow) {
+    const statusColor = workflow.status === 'completed' ? 'success' : 
+                       workflow.status === 'failed' ? 'danger' : 'warning';
+    
+    // Helper function to create chunking method tags
+    const chunkingTags = workflow.chunking_methods.map(method => {
+        const colorMap = {
+            'recursive': 'info',
+            'semantic': 'link', 
+            'propositional': 'primary'
+        };
+        const iconMap = {
+            'recursive': 'fa-layer-group',
+            'semantic': 'fa-brain',
+            'propositional': 'fa-lightbulb'
+        };
+        return `<span class="tag is-${colorMap[method] || 'info'} is-light mr-1 mb-1">
+            <span class="icon is-small"><i class="fas ${iconMap[method] || 'fa-cube'}"></i></span>
+            <span>${method}</span>
+        </span>`;
+    }).join('');
+    
+    // Helper function to create embedding model tags
+    const embeddingTags = workflow.embedding_models.map(model => {
+        const displayNames = {
+            'pubmed-bert': 'PubMed-BERT',
+            'bge-large': 'BGE-Large',
+            'gte-large': 'GTE-Large',
+            'med-gte-hybrid': 'Med-GTE Hybrid'
+        };
+        return `<span class="tag is-success is-light mr-1 mb-1">
+            <span class="icon is-small"><i class="fas fa-vector-square"></i></span>
+            <span>${displayNames[model] || model}</span>
+        </span>`;
+    }).join('');
+    
+    return `
+        <div class="box mb-4 workflow-card">
+            <div class="workflow-header" style="cursor: pointer; transition: background-color 0.2s;" 
+                 onclick="toggleWorkflow('${workflow.workflow_id}')"
+                 onmouseenter="this.style.backgroundColor='#f5f5f5'"
+                 onmouseleave="this.style.backgroundColor='transparent'">
+                
+                <!-- Header Row -->
+                <div class="level is-mobile mb-3">
+                    <div class="level-left">
+                        <div class="level-item">
+                            <span class="icon has-text-${statusColor} mr-2">
+                                <i class="fas fa-project-diagram fa-lg"></i>
+                            </span>
+                            <div>
+                                <p class="has-text-weight-bold is-size-5">
+                                    ${workflow.workflow_id_short}...
+                                    <span class="tag is-${statusColor} ml-2">${workflow.status}</span>
+                                    ${workflow.has_missing_documents ? `
+                                      <span class="tag is-warning ml-2" title="One or more uploaded documents are missing from disk">
+                                        <span class="icon is-small"><i class="fas fa-exclamation-triangle"></i></span>
+                                        <span>Missing Documents</span>
+                                      </span>` : ``}
+                                </p>
+                                <p class="is-size-7 has-text-grey mt-1">
+                                    <span class="icon is-small"><i class="far fa-clock"></i></span>
+                                    ${formatDate(workflow.started_at)}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="level-right">
+                        <div class="level-item">
+                            <button class="button is-small is-primary is-light mr-3"
+                                    onclick="openAddDocumentModal(event, '${workflow.workflow_id}')">
+                                <span class="icon is-small">
+                                    <i class="fas fa-file-circle-plus"></i>
+                                </span>
+                                <span>Add Document</span>
+                            </button>
+                            <div class="is-flex is-align-items-center">
+                                <div class="tags has-addons mb-0">
+                                    <span class="tag is-dark" title="Total documents">
+                                        <span class="icon is-small"><i class="fas fa-file-alt"></i></span>
+                                    </span>
+                                    <span class="tag is-${statusColor}">${workflow.document_count || 0}</span>
+                                </div>
+                                <div class="tags has-addons mb-0 ml-2">
+                                    <span class="tag is-info is-light" title="Uploaded documents">
+                                        <span class="icon is-small"><i class="fas fa-file-upload"></i></span>
+                                    </span>
+                                    <span class="tag is-info">${workflow.uploaded_count || 0}</span>
+                                </div>
+                                <div class="tags has-addons mb-0 ml-2">
+                                    <span class="tag is-link is-light" title="PubMed documents">
+                                        <span class="icon is-small"><i class="fas fa-book-medical"></i></span>
+                                    </span>
+                                    <span class="tag is-link">${workflow.pubmed_count || 0}</span>
+                                </div>
+                                <div class="tags has-addons mb-0 ml-2">
+                                    <span class="tag is-warning is-light" title="Total chunks">
+                                        <span class="icon is-small"><i class="fas fa-puzzle-piece"></i></span>
+                                    </span>
+                                    <span class="tag is-warning">${workflow.total_chunks || 0}</span>
+                                </div>
+                                <div class="tags has-addons mb-0 ml-2">
+                                    <span class="tag is-success is-light" title="Total embeddings">
+                                        <span class="icon is-small"><i class="fas fa-brain"></i></span>
+                                    </span>
+                                    <span class="tag is-success">${workflow.total_embeddings || 0}</span>
+                                </div>
+                            </div>
+                            <span class="icon ml-3" id="toggle-icon-${workflow.workflow_id}">
+                                <i class="fas fa-chevron-down"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats Row -->
+                <div class="columns is-mobile is-multiline">
+                    <div class="column is-12-mobile is-6-tablet">
+                        <p class="heading mb-2">
+                            <span class="icon is-small"><i class="fas fa-cut"></i></span>
+                            Chunking Methods
+                        </p>
+                        <div class="tags">
+                            ${chunkingTags}
+                        </div>
+                    </div>
+                    <div class="column is-12-mobile is-6-tablet">
+                        <p class="heading mb-2">
+                            <span class="icon is-small"><i class="fas fa-brain"></i></span>
+                            Embedding Models
+                        </p>
+                        <div class="tags">
+                            ${embeddingTags}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="workflow-docs-${workflow.workflow_id}" class="workflow-documents" style="display: none;">
+                <hr>
+                ${workflow.documents && workflow.documents.length > 0 ? 
+                    `<div class="columns is-multiline pl-4">
+                        ${workflow.documents.map(doc => createDocumentCard(doc)).join('')}
+                    </div>` :
+                    `<div class="notification is-light">
+                        <p class="has-text-grey">No documents registered for this workflow</p>
+                    </div>`
+                }
+            </div>
+        </div>
+    `;
+}
+
+// Toggle Workflow Expansion
+function toggleWorkflow(workflowId) {
+    const docsContainer = document.getElementById(`workflow-docs-${workflowId}`);
+    const toggleIcon = document.getElementById(`toggle-icon-${workflowId}`);
+    
+    if (docsContainer.style.display === 'none') {
+        docsContainer.style.display = 'block';
+        toggleIcon.innerHTML = '<i class="fas fa-chevron-up"></i>';
+    } else {
+        docsContainer.style.display = 'none';
+        toggleIcon.innerHTML = '<i class="fas fa-chevron-down"></i>';
+    }
+}
+
+function displayDocuments(documents) {
+    const container = document.getElementById('documents-container');
+
+    // Show/hide Delete All button based on whether there are documents
+    const deleteAllBtn = document.getElementById('delete-all-btn');
+    if (documents && documents.length > 0) {
+        deleteAllBtn.style.display = 'inline-flex';
+    } else {
+        deleteAllBtn.style.display = 'none';
+    }
+
+    if (!documents || documents.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h2 class="title is-4 has-text-grey-light">No Documents Found</h2>
+                <p class="subtitle is-6 has-text-grey">Process documents through workflows to see them here</p>
+                <a href="/model_comparison" class="button is-primary is-medium mt-4">
+                    <span>Start Workflow</span>
+                </a>
+            </div>
+        `;
+        return;
+    }
+
+    const html = `
+        <div class="columns is-multiline">
+            ${documents.map(doc => createDocumentCard(doc)).join('')}
+        </div>
+    `;
+    container.innerHTML = html;
+}
+
+function createDocumentCard(doc) {
+    const isUpload = doc.source === 'upload';
+    const isPubmed = doc.source === 'pubmed';
+    const displayName = isPubmed ? (doc.title || doc.document_name) : doc.document_name;
+
+    return `
+        <div class="column is-6">
+            <div class="card doc-card doc-card-${isUpload ? 'uploaded' : 'pubmed'}">
+                <div class="card-header">
+                    <div class="card-header-title is-block">
+                        <div class="is-flex is-align-items-center is-justify-content-space-between mb-2">
+                            <div class="is-flex is-align-items-center doc-card-header-left">
+                                <span class="icon has-text-${isUpload ? 'primary' : 'info'} mr-2">
+                                    <i class="fas fa-${isUpload ? 'file-upload' : 'book-medical'}"></i>
+                                </span>
+                                <span class="has-text-weight-semibold doc-name">${displayName}</span>
+                                ${isUpload && doc.file_missing ? `
+                                  <span class="tag is-warning is-light ml-2" title="Original uploaded file is missing from disk">
+                                    <span class="icon is-small"><i class="fas fa-exclamation-circle"></i></span>
+                                    <span>File missing</span>
+                                  </span>` : ``}
+                            </div>
+                            <span class="tag is-${isUpload ? 'primary' : 'info'}">
+                                ${isUpload ? 'Uploaded' : 'PubMed'}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <!-- Document Info -->
+                    <div class="content mb-4">
+                        <div class="info-item">
+                            <span class="has-text-grey">Document ID:</span>
+                            <code>${doc.id}</code>
+                        </div>
+                        <div class="info-item">
+                            <span class="has-text-grey">Processed:</span>
+                            <span>${formatDate(doc.processed_at)}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="has-text-grey">Workflow:</span>
+                            <a href="/results/${doc.workflow_id}" class="has-text-link">
+                                ${doc.workflow_id_short}...
+                            </a>
+                        </div>
+                        ${isPubmed ? `
+                        <div class="info-item">
+                            <span class="has-text-grey">PMID:</span>
+                            <span>${doc.pmid || 'N/A'}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="has-text-grey">Journal:</span>
+                            <span>${doc.journal || 'N/A'}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- Processing Details -->
+                    <div class="box has-background-light">
+                        <p class="has-text-weight-bold mb-3">Processing Details</p>
+
+                        <!-- Chunking Methods -->
+                        <div class="field is-grouped is-grouped-multiline mb-3">
+                            <div class="control">
+                                <span class="has-text-grey-dark has-text-weight-semibold">Chunking:</span>
+                            </div>
+                            ${doc.chunking_methods.map(method => `
+                            <div class="control">
+                                <div class="tags has-addons mb-0">
+                                    <span class="tag is-info">${method}</span>
+                                </div>
+                            </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Embedding Models -->
+                        <div class="field is-grouped is-grouped-multiline mb-3">
+                            <div class="control">
+                                <span class="has-text-grey-dark has-text-weight-semibold">Embeddings:</span>
+                            </div>
+                            ${doc.embedding_models.map(model => `
+                            <div class="control">
+                                <div class="tags has-addons mb-0">
+                                    <span class="tag is-success">${model}</span>
+                                </div>
+                            </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Metrics -->
+                        <div class="level is-mobile mt-4">
+                            <div class="level-item has-text-centered">
+                                <div>
+                                    <p class="heading">Chunks</p>
+                                    <p class="title is-5 has-text-info">${doc.total_chunks || 0}</p>
+                                </div>
+                            </div>
+                            <div class="level-item has-text-centered">
+                                <div>
+                                    <p class="heading">Embeddings</p>
+                                    <p class="title is-5 has-text-success">${doc.total_embeddings || 0}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <footer class="card-footer">
+                    ${isUpload ? `
+                    <a class="card-footer-item has-text-warning" onclick="showReplaceModal('${doc.id}', '${displayName.replace(/'/g, "\\'")}')">
+                        <span class="icon"><i class="fas fa-sync"></i></span>
+                        <span>Replace</span>
+                    </a>
+                    ` : ''}
+                    <a class="card-footer-item has-text-danger" onclick="confirmDeleteDocument('${doc.id}', '${displayName.replace(/'/g, "\\'")}')">
+                        <span class="icon"><i class="fas fa-trash"></i></span>
+                        <span>Delete</span>
+                    </a>
+                </footer>
+            </div>
+        </div>
+    `;
+}
+
+function openAddDocumentModal(event, workflowId) {
+    if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+    }
+    const modal = document.getElementById('addDocumentModal');
+    document.getElementById('addDocumentWorkflowId').value = workflowId;
+    document.getElementById('addDocumentFile').value = '';
+    document.getElementById('addDocumentFileName').textContent = 'No file selected';
+    setAddDocumentError('');
+    modal.classList.add('is-active');
+}
+
+function closeAddDocumentModal() {
+    const modal = document.getElementById('addDocumentModal');
+    if (modal) {
+        modal.classList.remove('is-active');
+    }
+    document.getElementById('addDocumentWorkflowId').value = '';
+    document.getElementById('addDocumentFile').value = '';
+    document.getElementById('addDocumentFileName').textContent = 'No file selected';
+    setAddDocumentError('');
+}
+
+function updateAddDocumentFileName() {
+    const input = document.getElementById('addDocumentFile');
+    const fileName = document.getElementById('addDocumentFileName');
+    if (input.files && input.files.length > 0) {
+        fileName.textContent = input.files[0].name;
+    } else {
+        fileName.textContent = 'No file selected';
+    }
+}
+
+function setAddDocumentError(message) {
+    const errorBox = document.getElementById('addDocumentError');
+    if (!errorBox) return;
+    if (!message) {
+        errorBox.style.display = 'none';
+        errorBox.textContent = '';
+        return;
+    }
+    errorBox.textContent = message;
+    errorBox.style.display = 'block';
+}
+
+async function submitAddDocument() {
+    setAddDocumentError('');
+    const workflowId = document.getElementById('addDocumentWorkflowId').value;
+    const fileInput = document.getElementById('addDocumentFile');
+    if (!workflowId) {
+        setAddDocumentError('Missing workflow identifier.');
+        return;
+    }
+    if (!fileInput.files || fileInput.files.length === 0) {
+        setAddDocumentError('Please choose a PDF file to upload.');
+        return;
+    }
+    const file = fileInput.files[0];
+    const extension = file.name.split('.').pop().toLowerCase();
+    if (extension !== 'pdf') {
+        setAddDocumentError('Only PDF documents are supported.');
+        return;
+    }
+
+    const button = document.getElementById('addDocumentSubmit');
+    button.classList.add('is-loading');
+    button.disabled = true;
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    try {
+        const response = await fetch(`/api/workflows/${workflowId}/documents`, {
+            method: 'POST',
+            body: formData
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || 'Failed to start document processing');
+        }
+
+        // Close upload modal and show progress modal
+        closeAddDocumentModal();
+        showUploadProgressModal(file.name, workflowId, data.ingestion_id);
+
+        // Start polling for progress
+        startProgressPolling(data.ingestion_id);
+
+    } catch (error) {
+        console.error('Add document error:', error);
+        setAddDocumentError(error.message);
+        showNotification('Error: ' + error.message, 'danger');
+    } finally {
+        button.classList.remove('is-loading');
+        button.disabled = false;
+    }
+}
+
+function formatDate(dateStr) {
+    if (!dateStr) return 'N/A';
+    const date = new Date(dateStr);
+    return date.toLocaleString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
+
+// Upload Progress Modal Functions
+let progressPollingInterval = null;
+let currentIngestionId = null;
+
+function showUploadProgressModal(fileName, workflowId, ingestionId) {
+    currentIngestionId = ingestionId;
+    document.getElementById('uploadProgressFileName').textContent = fileName;
+    document.getElementById('uploadProgressWorkflowId').textContent = workflowId.substring(0, 16) + '...';
+    document.getElementById('uploadProgressPercent').textContent = '0%';
+    document.getElementById('uploadProgressBar').style.width = '0%';
+    document.getElementById('uploadProgressStage').textContent = 'Initializing...';
+    document.getElementById('uploadProgressMessage').textContent = 'Starting document processing';
+    document.getElementById('uploadProgressError').style.display = 'none';
+
+    // Reset stage checklist
+    document.querySelectorAll('.stage-check-item').forEach(item => {
+        item.classList.remove('active', 'completed');
+    });
+
+    document.getElementById('uploadProgressModal').classList.add('is-active');
+}
+
+function closeUploadProgressModal() {
+    if (progressPollingInterval) {
+        clearInterval(progressPollingInterval);
+        progressPollingInterval = null;
+    }
+    document.getElementById('uploadProgressModal').classList.remove('is-active');
+    currentIngestionId = null;
+}
+
+async function startProgressPolling(ingestionId) {
+    // Clear any existing interval
+    if (progressPollingInterval) {
+        clearInterval(progressPollingInterval);
+    }
+
+    // Poll every second
+    progressPollingInterval = setInterval(async () => {
+        try {
+            const response = await fetch(`/api/workflow-progress/${ingestionId}`);
+            if (!response.ok) {
+                console.error('Failed to fetch progress');
+                return;
+            }
+
+            const progress = await response.json();
+            updateProgressModal(progress);
+
+            // Check if completed or failed
+            if (progress.status === 'completed') {
+                clearInterval(progressPollingInterval);
+                progressPollingInterval = null;
+
+                // Show completion animation
+                setTimeout(() => {
+                    closeUploadProgressModal();
+                    showUploadResultsModal(progress);
+                }, 1000);
+            } else if (progress.status === 'failed') {
+                clearInterval(progressPollingInterval);
+                progressPollingInterval = null;
+
+                // Show error
+                document.getElementById('uploadProgressError').style.display = 'block';
+                document.getElementById('uploadProgressErrorMessage').textContent = progress.error || 'Unknown error occurred';
+            }
+        } catch (error) {
+            console.error('Progress polling error:', error);
+        }
+    }, 1000);
+}
+
+function updateProgressModal(progress) {
+    // Update progress bar
+    const percent = progress.overall_progress || 0;
+    document.getElementById('uploadProgressPercent').textContent = `${percent}%`;
+    document.getElementById('uploadProgressBar').style.width = `${percent}%`;
+
+    // Update stage and message
+    document.getElementById('uploadProgressStage').textContent = progress.current_stage || 'Processing...';
+    document.getElementById('uploadProgressMessage').textContent = progress.message || '';
+
+    // Update stage checklist based on current stage
+    const stageMap = {
+        'Processing documents': 'processing',
+        'Chunking documents': 'chunking',
+        'Generating embeddings': 'embedding',
+        'Storing vectors': 'storing',
+        'Finalizing results': 'finalizing'
+    };
+
+    const currentStageKey = stageMap[progress.current_stage];
+    const stageOrder = ['processing', 'chunking', 'embedding', 'storing', 'finalizing'];
+    const currentIndex = stageOrder.indexOf(currentStageKey);
+
+    document.querySelectorAll('.stage-check-item').forEach(item => {
+        const itemStage = item.dataset.stage;
+        const itemIndex = stageOrder.indexOf(itemStage);
+
+        item.classList.remove('active', 'completed');
+
+        if (itemIndex < currentIndex) {
+            item.classList.add('completed');
+        } else if (itemStage === currentStageKey) {
+            item.classList.add('active');
+        }
+    });
+
+    // Update icon based on status
+    const iconElement = document.getElementById('uploadProgressIcon');
+    if (progress.status === 'completed') {
+        iconElement.innerHTML = '<i class="fas fa-check-circle fa-2x has-text-success"></i>';
+    } else if (progress.status === 'failed') {
+        iconElement.innerHTML = '<i class="fas fa-times-circle fa-2x has-text-danger"></i>';
+    } else {
+        iconElement.innerHTML = '<i class="fas fa-spinner fa-pulse fa-2x"></i>';
+    }
+}
+
+function showUploadResultsModal(progress) {
+    // Populate results
+    document.getElementById('resultsDocumentName').textContent =
+        progress.uploaded_files?.[0] || 'Document processed successfully';
+
+    // Get stats from workflow result - need to calculate from progress data
+    const chunks = progress.total_chunks || 0;
+    const embeddings = progress.total_embeddings || 0;
+    const duration = progress.duration ? `${progress.duration.toFixed(1)}s` : 'N/A';
+
+    document.getElementById('resultsChunkCount').textContent = chunks;
+    document.getElementById('resultsEmbeddingCount').textContent = embeddings;
+    document.getElementById('resultsDuration').textContent = duration;
+
+    // Show chunking methods
+    const chunkingContainer = document.getElementById('resultsChunkingMethods');
+    chunkingContainer.innerHTML = '';
+    (progress.chunking_methods || []).forEach(method => {
+        const tag = document.createElement('span');
+        tag.className = 'tag is-info is-light';
+        tag.innerHTML = `<span class="icon"><i class="fas fa-cut"></i></span><span>${method}</span>`;
+        chunkingContainer.appendChild(tag);
+    });
+
+    // Show embedding models
+    const embeddingContainer = document.getElementById('resultsEmbeddingModels');
+    embeddingContainer.innerHTML = '';
+    (progress.embedding_models || []).forEach(model => {
+        const tag = document.createElement('span');
+        tag.className = 'tag is-success is-light';
+        tag.innerHTML = `<span class="icon"><i class="fas fa-brain"></i></span><span>${model}</span>`;
+        embeddingContainer.appendChild(tag);
+    });
+
+    // Show modal
+    document.getElementById('uploadResultsModal').classList.add('is-active');
+}
+
+function closeUploadResultsModal() {
+    document.getElementById('uploadResultsModal').classList.remove('is-active');
+}
+
+async function refreshDocumentsAfterUpload() {
+    closeUploadResultsModal();
+    await loadWorkflows();
+    await loadDocumentStats();
+    showNotification('Documents refreshed successfully', 'success');
+}
+
+// Delete Document Functions
+async function confirmDeleteDocument(docId, docName) {
+    document.getElementById('delete-doc-id').value = docId;
+    document.getElementById('delete-doc-name').textContent = docName;
+    document.getElementById('delete-doc-id-display').textContent = docId;
+
+    // Load affected workflows
+    try {
+        const response = await fetch(`/api/documents/${docId}/workflows`);
+        if (response.ok) {
+            const data = await response.json();
+            const workflowsList = document.getElementById('affected-workflows-list');
+            if (data.workflows && data.workflows.length > 0) {
+                workflowsList.innerHTML = data.workflows
+                    .map(w => `<span class="tag is-light mr-2 mb-2">${w.substring(0, 16)}...</span>`)
+                    .join('');
+            } else {
+                workflowsList.innerHTML = '<span class="has-text-grey">No workflows affected</span>';
+            }
+        }
+    } catch (error) {
+        console.error('Error loading workflows:', error);
+        document.getElementById('affected-workflows-list').innerHTML =
+            '<span class="has-text-danger">Error loading workflows</span>';
+    }
+
+    document.getElementById('deleteDocModal').classList.add('is-active');
+}
+
+function closeDeleteDocModal() {
+    document.getElementById('deleteDocModal').classList.remove('is-active');
+}
+
+async function executeDeleteDocument() {
+    const docId = document.getElementById('delete-doc-id').value;
+    const button = event.target.closest('button');
+    button.classList.add('is-loading');
+
+    try {
+        const response = await fetch(`/api/documents/${docId}`, {
+            method: 'DELETE'
+        });
+
+        if (response.ok) {
+            const result = await response.json();
+
+            // Show notification for document deletion
+            showNotification('Document deleted successfully', 'success');
+
+            // Show notification for workflow auto-deletion
+            if (result.workflows_marked_for_deletion && result.workflows_marked_for_deletion.length > 0) {
+                const workflowIds = result.workflows_marked_for_deletion.join(', ');
+                showNotification(
+                    `Workflow(s) ${workflowIds} will be auto-deleted (no documents remaining)`,
+                    'info'
+                );
+            }
+
+            closeDeleteDocModal();
+            loadDocuments();
+            loadDocumentStats();
+
+            // Wait a moment for async cleanup to complete, then refresh workflows
+            setTimeout(() => {
+                loadWorkflows();
+            }, 2000);
+        } else {
+            const error = await response.json();
+            throw new Error(error.error || 'Delete failed');
+        }
+    } catch (error) {
+        showNotification('Error: ' + error.message, 'danger');
+    } finally {
+        button.classList.remove('is-loading');
+    }
+}
+
+// Replace Document Functions
+function showReplaceModal(docId, docName) {
+    document.getElementById('replace-doc-id').value = docId;
+    document.getElementById('replace-file-name').textContent = 'No file selected';
+    document.getElementById('replaceModal').classList.add('is-active');
+}
+
+function closeReplaceModal() {
+    document.getElementById('replaceModal').classList.remove('is-active');
+    document.getElementById('replace-file').value = '';
+    document.getElementById('replace-file-name').textContent = 'No file selected';
+}
+
+function updateReplaceFileName() {
+    const fileInput = document.getElementById('replace-file');
+    const fileName = document.getElementById('replace-file-name');
+    if (fileInput.files && fileInput.files.length > 0) {
+        fileName.textContent = fileInput.files[0].name;
+    } else {
+        fileName.textContent = 'No file selected';
+    }
+}
+
+async function handleReplaceDocument() {
+    const docId = document.getElementById('replace-doc-id').value;
+    const fileInput = document.getElementById('replace-file');
+    const chunkingMethod = document.getElementById('replace-chunking-method').value;
+    const embeddingCheckboxes = document.querySelectorAll('input[name="replace-embedding-models"]:checked');
+
+    if (!fileInput.files || fileInput.files.length === 0) {
+        showNotification('Please select a file', 'warning');
+        return;
+    }
+
+    const embeddingModels = Array.from(embeddingCheckboxes).map(cb => cb.value);
+
+    if (embeddingModels.length === 0) {
+        showNotification('Please select at least one embedding model', 'warning');
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('file', fileInput.files[0]);
+    formData.append('chunking_method', chunkingMethod);
+    formData.append('embedding_models', JSON.stringify(embeddingModels));
+
+    const button = event.target.closest('button');
+    button.classList.add('is-loading');
+
+    try {
+        const response = await fetch(`/api/documents/${docId}/replace`, {
+            method: 'POST',
+            body: formData
+        });
+
+        if (response.ok) {
+            showNotification('Document replaced successfully', 'success');
+            closeReplaceModal();
+            loadDocuments();
+            loadDocumentStats();
+        } else {
+            const error = await response.json();
+            throw new Error(error.error || 'Replace failed');
+        }
+    } catch (error) {
+        showNotification('Error: ' + error.message, 'danger');
+    } finally {
+        button.classList.remove('is-loading');
+    }
+}
+
+// Refresh Documents
+async function refreshDocuments() {
+    showNotification('Refreshing documents...', 'info');
+    await loadWorkflows();
+    await loadDocumentStats();
+    showNotification('Documents refreshed', 'success');
+}
+
+// Cleanup Orphaned Chunks
+async function cleanupOrphans() {
+    console.log('cleanupOrphans() called');
+    
+    // First scan for orphans
+    try {
+        showNotification('Scanning for orphaned chunks...', 'info');
+        
+        const scanResponse = await fetch('/api/orphan-cleanup/scan');
+        if (!scanResponse.ok) throw new Error('Failed to scan for orphans');
+        
+        const scanData = await scanResponse.json();
+        const report = scanData.data;
+        
+        console.log('Orphan scan results:', report);
+        
+        const orphanCount = report.summary.orphaned_chunks;
+        const orphanEmbeddings = report.summary.orphaned_embeddings;
+        const orphanDocs = report.summary.orphaned_documents;
+        
+        if (orphanCount === 0) {
+            showNotification('No orphaned chunks found - database is clean!', 'success');
+            return;
+        }
+        
+        // Confirm cleanup
+        const confirmed = confirm(
+            `Found ${orphanCount} orphaned chunks (${orphanEmbeddings} embeddings) from ${orphanDocs} deleted documents.\n\n` +
+            `Do you want to remove them?`
+        );
+        
+        if (!confirmed) {
+            showNotification('Cleanup cancelled', 'info');
+            return;
+        }
+        
+        // Perform cleanup
+        showNotification('Cleaning up orphaned data...', 'warning');
+        
+        const cleanupResponse = await fetch('/api/orphan-cleanup/cleanup', {
+            method: 'POST'
+        });
+        
+        if (!cleanupResponse.ok) throw new Error('Cleanup failed');
+        
+        const cleanupData = await cleanupResponse.json();
+        const result = cleanupData.data;
+        
+        console.log('Cleanup results:', result);
+        
+        showNotification(
+            `Cleanup complete! Removed ${result.orphaned_chunks_deleted} chunks and ${result.orphaned_embeddings_deleted} embeddings.`,
+            'success'
+        );
+        
+        // Refresh stats and documents
+        await loadWorkflows();
+        await loadDocumentStats();
+        
+        // Hide warning banner and refresh orphan check
+        hideOrphanWarning();
+        await checkForOrphans();
+        
+    } catch (error) {
+        console.error('Error during orphan cleanup:', error);
+        showNotification('Error during cleanup: ' + error.message, 'danger');
+    }
+}
+
+// Check for Orphans
+async function checkForOrphans() {
+    try {
+        const response = await fetch('/api/orphan-cleanup/status');
+        if (!response.ok) {
+            console.warn('Could not check for orphans');
+            return;
+        }
+        
+        const data = await response.json();
+        const orphanCount = data.orphan_count || 0;
+        const orphanEmbeddings = data.orphaned_embeddings || 0;
+        const orphanDocs = data.orphaned_documents || 0;
+        
+        if (orphanCount > 0) {
+            // Update banner with counts
+            document.getElementById('orphan-count').textContent = orphanCount;
+            document.getElementById('orphan-embeddings').textContent = orphanEmbeddings;
+            document.getElementById('orphan-documents').textContent = orphanDocs;
+            
+            // Show warning banner
+            document.getElementById('orphan-warning-banner').style.display = 'block';
+            console.log(`Orphan warning displayed: ${orphanCount} chunks, ${orphanEmbeddings} embeddings, ${orphanDocs} documents`);
+        } else {
+            // Hide warning banner if no orphans
+            hideOrphanWarning();
+        }
+        
+    } catch (error) {
+        console.error('Error checking for orphans:', error);
+    }
+}
+
+// Hide Orphan Warning
+function hideOrphanWarning() {
+    document.getElementById('orphan-warning-banner').style.display = 'none';
+}
+
+// Register Orphans
+async function registerOrphans() {
+    console.log('registerOrphans() called');
+    
+    try {
+        showNotification('Scanning for orphaned chunks...', 'info');
+        
+        // First scan for orphans
+        const scanResponse = await fetch('/api/orphan-cleanup/scan');
+        if (!scanResponse.ok) throw new Error('Failed to scan for orphans');
+        
+        const scanData = await scanResponse.json();
+        const report = scanData.data;
+        
+        const orphanCount = report.summary.orphaned_chunks;
+        const orphanEmbeddings = report.summary.orphaned_embeddings;
+        const orphanDocs = report.summary.orphaned_documents;
+        
+        if (orphanCount === 0) {
+            showNotification('No orphaned chunks found - database is clean!', 'success');
+            hideOrphanWarning();
+            return;
+        }
+        
+        // Confirm registration
+        const confirmed = confirm(
+            `Found ${orphanCount} orphaned chunks (${orphanEmbeddings} embeddings) from ${orphanDocs} unregistered document(s).\n\n` +
+            `Do you want to register them as documents?\n\n` +
+            `This will create document registry entries for these orphaned chunks, making them visible in the document management system.`
+        );
+        
+        if (!confirmed) {
+            showNotification('Registration cancelled', 'info');
+            return;
+        }
+        
+        // Perform registration
+        showNotification('Registering orphaned chunks as documents...', 'warning');
+        
+        const registerResponse = await fetch('/api/orphan-cleanup/register', {
+            method: 'POST'
+        });
+        
+        if (!registerResponse.ok) throw new Error('Registration failed');
+        
+        const registerData = await registerResponse.json();
+        const result = registerData.data;
+        
+        console.log('Registration results:', result);
+        
+        showNotification(
+            `Registration complete! Registered ${result.registered_count} out of ${result.total_orphaned_documents} documents (${result.total_chunks} chunks, ${result.total_embeddings} embeddings).`,
+            'success'
+        );
+        
+        // Hide warning banner and refresh documents
+        hideOrphanWarning();
+        await loadWorkflows();
+        await loadDocumentStats();
+        
+    } catch (error) {
+        console.error('Error during orphan registration:', error);
+        showNotification('Error during registration: ' + error.message, 'danger');
+    }
+}
+
+// Notification Helper
+function showNotification(message, type) {
+    const notification = document.createElement('div');
+    notification.className = `notification is-${type} is-light`;
+    notification.style.position = 'fixed';
+    notification.style.top = '20px';
+    notification.style.right = '20px';
+    notification.style.zIndex = '9999';
+    notification.style.minWidth = '300px';
+    notification.innerHTML = `
+        <button class="delete" onclick="this.parentElement.remove()"></button>
+        ${message}
+    `;
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+        notification.remove();
+    }, 5000);
+}
+
+// Delete All Documents Functions
+async function confirmDeleteAllDocuments() {
+    // Load current statistics
+    try {
+        const statsResponse = await fetch('/api/documents/stats');
+        if (statsResponse.ok) {
+            const stats = await statsResponse.json();
+            document.getElementById('delete-all-total-docs').textContent = stats.total_documents || 0;
+            document.getElementById('delete-all-total-embeddings').textContent = stats.total_embeddings || 0;
+        }
+
+        const docsResponse = await fetch('/api/documents');
+        if (docsResponse.ok) {
+            const data = await docsResponse.json();
+            // Count unique workflows
+            const uniqueWorkflows = new Set(data.documents.map(doc => doc.workflow_id));
+            document.getElementById('delete-all-workflows').textContent = uniqueWorkflows.size;
+        }
+    } catch (error) {
+        console.error('Error loading statistics:', error);
+    }
+
+    // Reset confirmation input
+    document.getElementById('deleteAllConfirmInput').value = '';
+    document.getElementById('deleteAllButton').disabled = true;
+
+    // Show modal
+    document.getElementById('deleteAllModal').classList.add('is-active');
+}
+
+function closeDeleteAllModal() {
+    document.getElementById('deleteAllModal').classList.remove('is-active');
+    document.getElementById('deleteAllConfirmInput').value = '';
+    document.getElementById('deleteAllButton').disabled = true;
+}
+
+async function executeDeleteAllDocuments() {
+    const button = document.getElementById('deleteAllButton');
+    button.classList.add('is-loading');
+
+    try {
+        const response = await fetch('/api/documents/delete-all', {
+            method: 'DELETE'
+        });
+
+        if (response.ok) {
+            const result = await response.json();
+            showNotification(
+                `Successfully deleted ${result.deleted_documents_count} documents and ${result.deleted_embeddings_count} embeddings from ${result.affected_workflows_count} workflows`,
+                'success'
+            );
+
+            // Show workflow auto-deletion notification
+            if (result.workflows_marked_for_deletion && result.workflows_marked_for_deletion.length > 0) {
+                showNotification(
+                    `${result.workflows_marked_for_deletion.length} workflow(s) will be auto-deleted (no documents remaining)`,
+                    'info'
+                );
+            }
+
+            closeDeleteAllModal();
+
+            // Refresh UI with delay for async cleanup
+            setTimeout(() => {
+                loadDocuments();
+                loadDocumentStats();
+                loadWorkflows();
+            }, 2000);
+        } else {
+            const error = await response.json();
+            throw new Error(error.error || 'Delete all failed');
+        }
+    } catch (error) {
+        showNotification('Error: ' + error.message, 'danger');
+    } finally {
+        button.classList.remove('is-loading');
+    }
+}
+
+// Close modals when clicking background
+document.addEventListener('DOMContentLoaded', function() {
+    const deleteModal = document.getElementById('deleteDocModal');
+    const deleteModalBg = deleteModal.querySelector('.modal-background');
+    deleteModalBg.addEventListener('click', closeDeleteDocModal);
+
+    const replaceModal = document.getElementById('replaceModal');
+    const replaceModalBg = replaceModal.querySelector('.modal-background');
+    replaceModalBg.addEventListener('click', closeReplaceModal);
+
+    const deleteAllModal = document.getElementById('deleteAllModal');
+    const deleteAllModalBg = deleteAllModal.querySelector('.modal-background');
+    deleteAllModalBg.addEventListener('click', closeDeleteAllModal);
+
+    const addDocModal = document.getElementById('addDocumentModal');
+    const addDocModalBg = addDocModal.querySelector('.modal-background');
+    addDocModalBg.addEventListener('click', closeAddDocumentModal);
+
+    // Enable delete all button when "DELETE ALL DOCUMENTS" is typed
+    const deleteAllConfirmInput = document.getElementById('deleteAllConfirmInput');
+    deleteAllConfirmInput.addEventListener('input', function(e) {
+        const deleteButton = document.getElementById('deleteAllButton');
+        if (e.target.value === 'DELETE ALL DOCUMENTS') {
+            deleteButton.disabled = false;
+        } else {
+            deleteButton.disabled = true;
+        }
+    });
+});
+</script>
+{% endblock %}

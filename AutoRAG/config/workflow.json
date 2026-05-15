@@ -1,0 +1,26 @@
+{
+  "default_embedding_model": "BAAI/bge-large-en-v1.5",
+  "available_embedding_models": [
+    "neuml/pubmedbert-base-embeddings",
+    "BAAI/bge-large-en-v1.5",
+    "Alibaba-NLP/gte-large-en-v1.5",
+    "MedAI-HS/med-gte-hybrid"
+  ],
+  "default_chunking_method": "recursive",
+  "available_chunking_methods": [
+    "recursive",
+    "semantic",
+    "propositional"
+  ],
+  "chunk_size": 512,
+  "chunk_overlap": 100,
+  "default_rag_features": [
+    "reranker"
+  ],
+  "available_rag_features": [
+    "q_expansion",
+    "q_hyde",
+    "reranker"
+  ],
+  "default_llm_model": "gpt-4o-mini"
+}

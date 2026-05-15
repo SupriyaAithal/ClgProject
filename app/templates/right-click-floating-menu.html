@@ -1,0 +1,225 @@
+<div id="floating-header" style="display: none;">
+    <!-- <div class="menu-header">
+        <button id="minimize-header" onclick="toggleHeader()" style="flex-grow: 1;background-color: #4bd25d;margin-top: 0px;">LLM-RAG-BN Menu</button>
+    </div> -->
+    <button onclick="openModelListPopup()"><i class="fa-solid fa-folder-open"></i>  New / Open Model</button>
+    <button onclick="showAddNodeMenu()"><i class="fa-solid fa-circle-plus"></i>  Add Node</button>
+    <button onclick="searchNode()"><i class="fa-solid fa-magnifying-glass"></i>  Search Node</button>
+    <button onclick="howToUse()"><i class="fa-solid fa-circle-question"></i>  How to use?</button>
+    <button onclick="feedbackForm()"><i class="fa-solid fa-comment-dots"></i>  Feedback Form</button>
+    <!-- <button onclick="openEditPromptPopup()">Add / Edit Prompt</button> -->
+    <!-- <button onclick="validateCPD()">Validate Parents/Child & CPD</button>  -->
+    <!-- <button onclick="showServerLog()" style="background-color: gray;cursor: not-allowed;" disabled>Network Validation</button>  -->
+    <button onclick="downloadCurrentNetwork()" style="background-color: #a2a02c;" >Convert to Genie</button>
+    <button onclick="logout()" style="background-color: #d26b4b;"><i class="fa-solid fa-arrow-right-from-bracket"></i>  Logout</button>
+    <!-- <button onclick="showServerLog()">Show Log Output</button> -->
+</div>
+
+<script>
+
+// Toggle header visibility
+function toggleHeader() {
+    const header = document.getElementById('floating-header');
+    const minimizeButton = document.getElementById('minimize-header');
+
+    if (header.style.height === '70px') {
+        header.style.height = 'auto';
+        header.style.overflow = 'visible';
+        minimizeButton.textContent = 'LLM-RAG-BN Menu';
+    } else {
+        header.style.height = '70px';
+        header.style.overflow = 'hidden';
+        minimizeButton.textContent = 'Expand Menu';
+    }
+}
+
+// Make the floating header draggable
+let isDragging = false;
+let startX, startY, initialLeft, initialTop;
+
+const header = document.getElementById('floating-header');
+header.addEventListener('mousedown', function(e) {
+    isDragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    initialLeft = header.offsetLeft;
+    initialTop = header.offsetTop;
+
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mouseup', onMouseUp);
+});
+
+function onMouseMove(e) {
+    if (isDragging) {
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        header.style.left = `${initialLeft + dx}px`;
+        header.style.top = `${initialTop + dy}px`;
+    }
+}
+
+function onMouseUp() {
+    isDragging = false;
+    document.removeEventListener('mousemove', onMouseMove);
+    document.removeEventListener('mouseup', onMouseUp);
+}
+
+
+// Function to open the model list popup
+function openModelListPopup() {
+    fetch('/get_available_models')
+        .then(response => response.json())
+        .then(data => {
+            const modelListContainer = document.getElementById('model-list');
+            modelListContainer.innerHTML = ''; // Clear the current list
+
+            data.models.forEach(model => {
+                const modelItem = document.createElement('div');
+                modelItem.className = 'model-item';
+                if (model.endsWith(".json")) {
+                    model = model.slice(0, -5); // Remove the last 5 characters (".json")
+                }
+                // Create a span to hold the model name
+                const modelNameSpan = document.createElement('span');
+                modelNameSpan.textContent = model;
+                modelItem.appendChild(modelNameSpan);
+
+                // Create the "load" button
+                const loadButton = document.createElement('button');
+                loadButton.textContent = 'Load Model';
+                loadButton.className = 'load-model-button';
+                loadButton.onclick = () => loadModel(model); // Call edit function
+                modelItem.appendChild(loadButton);
+
+                // Create the "Edit" button
+                const editButton = document.createElement('button');
+                editButton.textContent = 'Edit';
+                editButton.className = 'edit-button';
+                editButton.onclick = () => openEditModelPopup(model); // Call edit function
+                modelItem.appendChild(editButton);
+
+                // Create the "Delete" button
+                const deleteButton = document.createElement('button');
+                deleteButton.textContent = 'Delete';
+                deleteButton.className = 'delete-button';
+                deleteButton.onclick = () => deleteModel(model); // Call delete function
+                modelItem.appendChild(deleteButton);
+
+                // Append the full model item (with buttons) to the container
+                modelListContainer.appendChild(modelItem);
+            });
+        });
+
+    var popup = document.getElementById('model-list-popup'); 
+    popup.style.display = 'block';
+    makeDraggable(popup);
+}
+
+function showAddNodeMenu() {
+    fetch('/get-latest-node-ids')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("add-node-id").value = parseInt(data['id']) + 1;
+        })
+        .catch(error => console.error('Error fetching latest node IDs:', error));
+    
+    fetch('/get_node_information')
+        .then(response => response.json())
+        .then(data => {
+            const nodeTypeSelect = document.getElementById('add-node-type');
+            nodeTypeSelect.innerHTML = '';
+            // Iterate over the first-level keys of the JSON object
+            Object.keys(data).forEach(key => {
+                const node = key;
+                const option = document.createElement('option');
+                option.value = node;
+                option.textContent = node;
+                nodeTypeSelect.appendChild(option);
+            });
+        })
+        .catch(error => console.error('Error fetching node types:', error));
+
+    var popup = document.getElementById('add-node-popup');
+    popup.style.display = 'flex';
+    makeDraggable(popup);
+}
+
+
+function openEditPromptPopup() {
+    loadPromptList();
+    document.getElementById('edit-prompt-popup').style.display = 'block';
+}
+
+
+function downloadCurrentNetwork() {
+    // Redirect the browser to the download URL
+    window.location.href = '/download_current_network';
+}
+
+
+function showServerLog(){
+    document.getElementById('adjustable-box-server-log').style.display = 'block';
+}
+
+
+function validateCPD(){
+    // fetch('/correct_json_structure')
+    // fetch('/empty_cpd_fields')
+    // fetch('/update_parents_from_edges')
+    fetch('/recompute_cpd')
+        .then(response => response.json())
+        .then(data => {
+            console.log(data)
+        })
+        .catch(error => console.error('Error fetching latest node IDs:', error));
+}
+
+function logout(){
+    window.location.href= '/auth/logout';
+}
+
+function howToUse(){
+    var popup = document.getElementById('how-to-use-popup'); 
+    popup.style.display = 'block';
+    makeDraggable(popup);
+}
+
+function searchNode(){
+    popupSearchNode = document.getElementById('search-node-menu');
+    popupSearchNode.style.display = 'block';
+    popupSearchNode.style.left = canvasPosition.x + 200 + "px";
+    popupSearchNode.style.top = canvasPosition.y  + "px";
+    makeDraggable(popupSearchNode);
+
+    // Fetch available nodes and populate the dropdown
+    fetch('nodes')
+        .then(response => response.json())
+        .then(data => {
+            const targetNodeSelect = document.getElementById('target-node-id');
+            targetNodeSelect.innerHTML = ''; // Clear existing options
+            data.nodes.forEach(node => {
+                const option = document.createElement('option');
+                option.value = node.id || 'none';
+                
+                const displayText = (node.id && node.name && node.node_type) ? `${node.id} - ${node.name} [${node.node_type}]` :
+                                    node.id && node.name ? `${node.id} - ${node.name}` :
+                                    node.id && node.node_type ? `${node.id} [${node.node_type}]` :
+                                    node.name && node.node_type ? `${node.name} [${node.node_type}]` :
+                                    node.id ? node.id :
+                                    node.name ? node.name :
+                                    node.node_type ? `[${node.node_type}]` :
+                                    'None';
+                                    
+                option.textContent = displayText;
+                targetNodeSelect.appendChild(option);
+            });
+            
+        });
+}
+
+
+function feedbackForm(){
+    window.location.href = '/feedback-form';
+}
+</script>

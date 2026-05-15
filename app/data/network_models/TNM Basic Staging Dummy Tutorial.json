@@ -1,0 +1,578 @@
+{
+    "nodes": [
+        {
+            "id": "1",
+            "name": "Laryngeal Cancer",
+            "node_type": "Root Node",
+            "description": "Laryngeal Cancer",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "state_labels_description": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 0,
+            "y": 0,
+            "color": "#FFFFFF"
+        },
+        {
+            "id": "2",
+            "name": "M (Metastasis)",
+            "node_type": "Staging",
+            "description": "Indicates whether the cancer has spread (metastasized) to distant parts of the body. M0 indicates no distant metastasis, while M1 indicates the presence of distant metastasis.",
+            "cpd": {
+                "state_labels": [
+                    "M0",
+                    "M1"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [],
+                "state_labels_description": [
+                    "No distant metastasis, cancer has not spread to other parts of the body.",
+                    "Distant metastasis present, cancer has spread to other parts of the body."
+                ]
+            },
+            "x": 46,
+            "y": 158
+        },
+        {
+            "id": "3",
+            "name": "N (Node)",
+            "node_type": "Staging",
+            "description": "Refers to the spread of cancer to nearby lymph nodes. N0 indicates no cancer in nearby lymph nodes, while N1, N2, and N3 indicate increasing levels of cancer involvement in nearby lymph nodes.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -39,
+            "y": 158
+        },
+        {
+            "id": "4",
+            "name": "T (Tumor)",
+            "node_type": "Staging",
+            "description": "Describes the size and extent of the primary tumor. T1 tumors are limited to the vocal cord, while T2 tumors extend to the nearby tissues. T3 tumors involve the vocal cord and nearby structures, and T4 tumors extend to nearby structures such as the thyroid or trachea.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -112,
+            "y": 145
+        },
+        {
+            "id": "5",
+            "name": "M0",
+            "node_type": "Staging",
+            "description": "Indicates no metastasis to distant sites, such as distant lymph nodes or other organs.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 98,
+            "y": 254
+        },
+        {
+            "id": "6",
+            "name": "M1",
+            "node_type": "Staging",
+            "description": "Indicates the presence of metastasis to distant sites, such as distant lymph nodes or other organs.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 179,
+            "y": 230
+        },
+        {
+            "id": "7",
+            "name": "Biopsy",
+            "node_type": "Diagnostics",
+            "description": "Tissue sampling for histopathological examination to confirm M0 stage of laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 41,
+            "y": 409
+        },
+        {
+            "id": "8",
+            "name": "Imaging studies (CT, MRI)",
+            "node_type": "Diagnostics",
+            "description": "Imaging techniques to assess the local extent and potential spread of M0 stage laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 141,
+            "y": 408
+        },
+        {
+            "id": "9",
+            "name": "Laryngoscopy",
+            "node_type": "Diagnostics",
+            "description": "Direct visualization of the larynx to assess the M0 stage of laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 79,
+            "y": 401
+        },
+        {
+            "id": "10",
+            "name": "Distant Lymph Node Metastasis",
+            "node_type": "Staging",
+            "description": "Distant lymph node metastasis is another important criterion for M1 staging in laryngeal cancer. The involvement of lymph nodes outside of the neck region, such as those in the chest or abdomen, suggests that the cancer has spread beyond the primary site.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 255,
+            "y": 381
+        },
+        {
+            "id": "11",
+            "name": "Spread to Distant Organs",
+            "node_type": "Staging",
+            "description": "The spread of laryngeal cancer to distant organs, such as the lungs or bones, is a key criterion for M1 staging. The presence of cancer cells in these organs indicates advanced-stage disease.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 309,
+            "y": 343
+        },
+        {
+            "id": "12",
+            "name": "Tumor Size",
+            "node_type": "Staging",
+            "description": "Tumor size is a crucial criterion for classifying M1 staging in laryngeal cancer. A tumor of any size that has spread to distant organs or tissues, such as the lungs or bones, is classified as M1.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 355,
+            "y": 300
+        },
+        {
+            "id": "13",
+            "name": "Bone Metastasis",
+            "node_type": "Staging",
+            "description": "Presence of cancer cells in the bones, indicating advanced-stage laryngeal cancer (M1 staging).",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 467,
+            "y": 475
+        },
+        {
+            "id": "14",
+            "name": "Lung Metastasis",
+            "node_type": "Staging",
+            "description": "Presence of cancer cells in the lungs, indicating advanced-stage laryngeal cancer (M1 staging).",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 512,
+            "y": 427
+        },
+        {
+            "id": "15",
+            "name": "Bone Scan",
+            "node_type": "Diagnostics",
+            "description": "Bone scan is a diagnostic test used to detect bone metastasis in patients with advanced-stage cancer, including laryngeal cancer. It can help identify the presence of cancer cells in the bones by detecting areas of increased bone turnover.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 554,
+            "y": 599
+        },
+        {
+            "id": "16",
+            "name": "Computed Tomography (CT)",
+            "node_type": "Diagnostics",
+            "description": "CT scans can be used to diagnose bone metastasis by providing detailed images of the bones and surrounding tissues. It can help identify any abnormalities, such as bone destruction or new bone growth, that may be indicative of bone metastasis.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 399,
+            "y": 612
+        },
+        {
+            "id": "17",
+            "name": "Magnetic Resonance Imaging (MRI)",
+            "node_type": "Diagnostics",
+            "description": "MRI scans can be used to diagnose bone metastasis by providing detailed images of the bones and surrounding tissues. It can help identify any abnormalities, such as bone destruction or new bone growth, that may be indicative of bone metastasis.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 442,
+            "y": 567
+        },
+        {
+            "id": "18",
+            "name": "Positron Emission Tomography (PET)",
+            "node_type": "Diagnostics",
+            "description": "PET scans can be used to diagnose bone metastasis by detecting areas of increased metabolic activity in the bones. It can help identify the presence of cancer cells in the bones and determine the extent of bone metastasis.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 496,
+            "y": 545
+        },
+        {
+            "id": "19",
+            "name": "Epigenetic changes",
+            "node_type": "Pathogenesis",
+            "description": "Alterations in DNA methylation and histone modification patterns can result in the silencing of tumor suppressor genes and the activation of oncogenes, promoting the growth of laryngeal cancer cells.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 104,
+            "y": -83
+        },
+        {
+            "id": "20",
+            "name": "Angiogenesis",
+            "node_type": "Pathogenesis",
+            "description": "The formation of new blood vessels (angiogenesis) in the larynx provides nutrients and oxygen to cancer cells, facilitating their growth and proliferation during the early stages of laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 31,
+            "y": -120
+        },
+        {
+            "id": "21",
+            "name": "Age",
+            "node_type": "Risk Factor",
+            "description": "Epigenetic changes accumulate over time, making older individuals more susceptible to laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 310,
+            "y": -44
+        },
+        {
+            "id": "22",
+            "name": "Tobacco Use",
+            "node_type": "Risk Factor",
+            "description": "Tobacco smoke contains carcinogens that can induce epigenetic alterations, such as DNA methylation and histone modification, leading to the silencing of tumor suppressor genes and the activation of oncogenes in laryngeal cells.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 306,
+            "y": -77
+        },
+        {
+            "id": "23",
+            "name": "Alcohol Consumption",
+            "node_type": "Risk Factor",
+            "description": "Alcohol can enhance the penetration of tobacco carcinogens into the laryngeal mucosa, promoting epigenetic changes and increasing the risk of laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 293,
+            "y": -126
+        },
+        {
+            "id": "24",
+            "name": "Environmental Pollutants",
+            "node_type": "Risk Factor",
+            "description": "Exposure to certain environmental pollutants, such as airborne particulate matter and polycyclic aromatic hydrocarbons, can induce epigenetic alterations and contribute to laryngeal cancer risk.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 284,
+            "y": -173
+        },
+        {
+            "id": "25",
+            "name": "Poor Nutrition",
+            "node_type": "Risk Factor",
+            "description": "Deficiencies in essential nutrients, such as folate, vitamin B12, and vitamin B6, can affect DNA methylation patterns and increase the risk of laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 156,
+            "y": -266
+        },
+        {
+            "id": "26",
+            "name": "Occupational Exposures",
+            "node_type": "Risk Factor",
+            "description": "Prolonged exposure to occupational hazards, such as asbestos, coal dust, and diesel exhaust, can induce epigenetic alterations and increase the risk of laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 277,
+            "y": -223
+        },
+        {
+            "id": "27",
+            "name": "Genetic Predisposition",
+            "node_type": "Risk Factor",
+            "description": "Individuals with certain genetic polymorphisms may have an increased susceptibility to epigenetic alterations and, consequently, an elevated risk of laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 242,
+            "y": -259
+        }
+    ],
+    "edges": [
+        [
+            "1",
+            "2"
+        ],
+        [
+            "1",
+            "3"
+        ],
+        [
+            "1",
+            "4"
+        ],
+        [
+            "2",
+            "5"
+        ],
+        [
+            "2",
+            "6"
+        ],
+        [
+            "5",
+            "7"
+        ],
+        [
+            "5",
+            "8"
+        ],
+        [
+            "5",
+            "9"
+        ],
+        [
+            "6",
+            "10"
+        ],
+        [
+            "6",
+            "11"
+        ],
+        [
+            "6",
+            "12"
+        ],
+        [
+            "11",
+            "13"
+        ],
+        [
+            "11",
+            "14"
+        ],
+        [
+            "13",
+            "15"
+        ],
+        [
+            "13",
+            "16"
+        ],
+        [
+            "13",
+            "17"
+        ],
+        [
+            "13",
+            "18"
+        ],
+        [
+            "19",
+            "1"
+        ],
+        [
+            "20",
+            "1"
+        ],
+        [
+            "21",
+            "19"
+        ],
+        [
+            "22",
+            "19"
+        ],
+        [
+            "23",
+            "19"
+        ],
+        [
+            "24",
+            "19"
+        ],
+        [
+            "25",
+            "19"
+        ],
+        [
+            "26",
+            "19"
+        ],
+        [
+            "27",
+            "19"
+        ]
+    ]
+}

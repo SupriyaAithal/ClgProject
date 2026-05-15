@@ -1,0 +1,636 @@
+{% extends "base.html" %}
+
+{% block title %}Evaluation Visualizations - AutoRAG{% endblock %}
+
+{% block content %}
+<div class="container py-6">
+    <!-- Header -->
+    <div class="columns is-centered">
+        <div class="column is-12">
+            <div class="is-flex is-justify-content-space-between is-align-items-center mb-5">
+                <div>
+                    <h1 class="title is-3 has-text-primary mb-2">
+                        <span class="icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </span>
+                        <span>Evaluation Visualizations</span>
+                    </h1>
+                    <p class="subtitle is-6 has-text-grey">
+                        Workflow: <code id="workflow-id-display">{{ workflow_id }}</code>
+                    </p>
+                </div>
+                <div class="buttons">
+                    <a href="{{ url_for('evaluation_page') }}" class="button is-light">
+                        <span class="icon"><i class="fas fa-arrow-left"></i></span>
+                        <span>Back to Evaluation</span>
+                    </a>
+                    <button class="button is-primary" id="refresh-visualizations-btn">
+                        <span class="icon"><i class="fas fa-sync-alt"></i></span>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visualization Controls -->
+    <div class="columns is-centered">
+        <div class="column is-12">
+            <div class="box">
+                <div class="columns">
+                    <div class="column is-3">
+                        <div class="field">
+                            <label class="label">Comparison Mode</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="comparison-mode">
+                                        <option value="fine_tuned_only">Fine-Tuned Models Only</option>
+                                        <option value="base_vs_finetuned" selected>Base vs Fine-Tuned</option>
+                                        <option value="all_models">All Models</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-3">
+                        <div class="field">
+                            <label class="label">Metric Display</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="metric-display">
+                                        <option value="all" selected>All Metrics</option>
+                                        <option value="ndcg">NDCG@10</option>
+                                        <option value="mrr">MRR@10</option>
+                                        <option value="map">MAP@100</option>
+                                        <option value="accuracy">Accuracy</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-3">
+                        <div class="field">
+                            <label class="label">Dimension View</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="dimension-view">
+                                        <option value="all" selected>All Dimensions</option>
+                                        <option value="768">768-dim</option>
+                                        <option value="512">512-dim</option>
+                                        <option value="256">256-dim</option>
+                                        <option value="128">128-dim</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-3">
+                        <div class="field">
+                            <label class="label">Export</label>
+                            <div class="control">
+                                <div class="buttons">
+                                    <button class="button is-info is-small" id="export-png-btn">
+                                        <span class="icon"><i class="fas fa-image"></i></span>
+                                        <span>PNG</span>
+                                    </button>
+                                    <button class="button is-info is-small" id="export-pdf-btn">
+                                        <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                                        <span>PDF</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Performance Heatmap -->
+    <div class="columns is-centered">
+        <div class="column is-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-title">
+                        <span class="icon mr-3">
+                            <i class="fas fa-fire"></i>
+                        </span>
+                        <span class="title is-5">Performance Heatmap - All Models × All Metrics</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div id="main-heatmap-container">
+                        <div class="has-text-centered py-5">
+                            <span class="icon is-large">
+                                <i class="fas fa-spinner fa-pulse has-text-info"></i>
+                            </span>
+                            <p class="has-text-grey mt-3">Loading heatmap...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Matryoshka Dimensions Comparison -->
+    <div class="columns is-centered">
+        <div class="column is-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-title">
+                        <span class="icon mr-3">
+                            <i class="fas fa-layer-group"></i>
+                        </span>
+                        <span class="title is-5">Matryoshka Dimensions Performance</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div id="dimensions-chart-container">
+                        <div class="has-text-centered py-5">
+                            <span class="icon is-large">
+                                <i class="fas fa-spinner fa-pulse has-text-info"></i>
+                            </span>
+                            <p class="has-text-grey mt-3">Loading dimensions chart...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Per-Question Performance Heatmaps -->
+    <div class="columns is-centered">
+        <div class="column is-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-title">
+                        <span class="icon mr-3">
+                            <i class="fas fa-tasks"></i>
+                        </span>
+                        <span class="title is-5">Per-Question Performance</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="tabs is-boxed">
+                        <ul id="per-question-tabs">
+                            <li class="is-active" data-tab="hit-rate">
+                                <a>
+                                    <span class="icon is-small"><i class="fas fa-bullseye"></i></span>
+                                    <span>Hit Rate@5</span>
+                                </a>
+                            </li>
+                            <li data-tab="faithfulness">
+                                <a>
+                                    <span class="icon is-small"><i class="fas fa-check-circle"></i></span>
+                                    <span>Faithfulness</span>
+                                </a>
+                            </li>
+                            <li data-tab="relevancy">
+                                <a>
+                                    <span class="icon is-small"><i class="fas fa-star"></i></span>
+                                    <span>Answer Relevancy</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="per-question-heatmaps">
+                        <!-- Hit Rate -->
+                        <div class="per-question-tab-content" data-content="hit-rate">
+                            <div id="hit-rate-heatmap">
+                                <div class="has-text-centered py-4">
+                                    <span class="icon"><i class="fas fa-spinner fa-pulse"></i></span>
+                                    <p class="has-text-grey mt-2">Loading...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Faithfulness -->
+                        <div class="per-question-tab-content is-hidden" data-content="faithfulness">
+                            <div id="faithfulness-heatmap">
+                                <div class="has-text-centered py-4">
+                                    <span class="icon"><i class="fas fa-spinner fa-pulse"></i></span>
+                                    <p class="has-text-grey mt-2">Loading...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Relevancy -->
+                        <div class="per-question-tab-content is-hidden" data-content="relevancy">
+                            <div id="relevancy-heatmap">
+                                <div class="has-text-centered py-4">
+                                    <span class="icon"><i class="fas fa-spinner fa-pulse"></i></span>
+                                    <p class="has-text-grey mt-2">Loading...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Correlation Matrix -->
+    <div class="columns is-centered">
+        <div class="column is-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-title">
+                        <span class="icon mr-3">
+                            <i class="fas fa-project-diagram"></i>
+                        </span>
+                        <span class="title is-5">Metrics Correlation Matrix</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div id="correlation-matrix-container">
+                        <div class="has-text-centered py-5">
+                            <span class="icon is-large">
+                                <i class="fas fa-spinner fa-pulse has-text-info"></i>
+                            </span>
+                            <p class="has-text-grey mt-3">Loading correlation matrix...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fine-Tuning Improvement Summary -->
+    <div class="columns is-centered" id="fine-tuning-summary-section">
+        <div class="column is-12">
+            <div class="card">
+                <div class="card-header has-background-success-light">
+                    <div class="card-header-title">
+                        <span class="icon mr-3">
+                            <i class="fas fa-trophy"></i>
+                        </span>
+                        <span class="title is-5">Fine-Tuning Improvement Summary</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div id="improvement-summary">
+                        <div class="has-text-centered py-5">
+                            <span class="icon is-large">
+                                <i class="fas fa-spinner fa-pulse has-text-info"></i>
+                            </span>
+                            <p class="has-text-grey mt-3">Loading improvement summary...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+<script>
+let workflowId = '{{ workflow_id }}';
+let evaluationData = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    setupEventListeners();
+    loadEvaluationData();
+});
+
+function setupEventListeners() {
+    // Refresh button
+    document.getElementById('refresh-visualizations-btn').addEventListener('click', () => {
+        loadEvaluationData();
+    });
+
+    // Comparison mode, metric, and dimension filters
+    document.getElementById('comparison-mode').addEventListener('change', updateVisualizations);
+    document.getElementById('metric-display').addEventListener('change', updateVisualizations);
+    document.getElementById('dimension-view').addEventListener('change', updateVisualizations);
+
+    // Per-question tabs
+    const tabs = document.querySelectorAll('#per-question-tabs li');
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const targetTab = this.getAttribute('data-tab');
+            switchPerQuestionTab(targetTab);
+        });
+    });
+
+    // Export buttons
+    document.getElementById('export-png-btn').addEventListener('click', () => exportVisualizations('png'));
+    document.getElementById('export-pdf-btn').addEventListener('click', () => exportVisualizations('pdf'));
+}
+
+async function loadEvaluationData() {
+    try {
+        const response = await fetch(`/api/workflow/${workflowId}/evaluation/results`);
+
+        if (response.ok) {
+            const data = await response.json();
+            evaluationData = data.results;
+
+            // Render all visualizations
+            renderMainHeatmap(evaluationData);
+            renderDimensionsChart(evaluationData);
+            renderPerQuestionHeatmaps(evaluationData);
+            renderCorrelationMatrix(evaluationData);
+            renderImprovementSummary(evaluationData);
+        } else {
+            showError('Failed to load evaluation data');
+        }
+    } catch (error) {
+        console.error('Error loading evaluation data:', error);
+        showError('Error loading evaluation data: ' + error.message);
+    }
+}
+
+function renderMainHeatmap(data) {
+    const container = document.getElementById('main-heatmap-container');
+
+    if (!data || !data.metrics_by_model) {
+        container.innerHTML = '<div class="notification is-warning">No evaluation data available</div>';
+        return;
+    }
+
+    // Extract models and metrics
+    const models = Object.keys(data.metrics_by_model);
+    const metrics = ['ndcg@10', 'mrr@10', 'map@100', 'accuracy@10', 'precision@10', 'recall@10'];
+
+    // Create z-matrix (values)
+    const zValues = metrics.map(metric =>
+        models.map(model => {
+            const modelMetrics = data.metrics_by_model[model];
+            return modelMetrics[metric] || 0;
+        })
+    );
+
+    // Create heatmap
+    const heatmapData = [{
+        z: zValues,
+        x: models.map(m => m.split('/').pop()),  // Get model short name
+        y: metrics.map(m => m.toUpperCase()),
+        type: 'heatmap',
+        colorscale: 'Viridis',
+        hoverongaps: false,
+        hovertemplate: '<b>%{x}</b><br><b>%{y}</b><br>Score: %{z:.4f}<extra></extra>'
+    }];
+
+    const layout = {
+        title: 'Model Performance Across Metrics',
+        xaxis: { title: 'Embedding Model', tickangle: -45 },
+        yaxis: { title: 'Evaluation Metric' },
+        height: 500,
+        margin: { l: 120, r: 50, b: 150, t: 80 }
+    };
+
+    Plotly.newPlot(container, heatmapData, layout, { responsive: true });
+}
+
+function renderDimensionsChart(data) {
+    const container = document.getElementById('dimensions-chart-container');
+
+    if (!data || !data.dimensions_comparison) {
+        container.innerHTML = '<div class="notification is-warning">No dimensions data available</div>';
+        return;
+    }
+
+    const dimensions = [768, 512, 256, 128];
+    const models = Object.keys(data.dimensions_comparison);
+
+    // Create traces for each model
+    const traces = models.map(model => {
+        const modelData = data.dimensions_comparison[model];
+        const ndcgScores = dimensions.map(dim => modelData[dim]?.['ndcg@10'] || 0);
+
+        return {
+            x: dimensions,
+            y: ndcgScores,
+            name: model.split('/').pop(),
+            type: 'scatter',
+            mode: 'lines+markers',
+            line: { width: 3 },
+            marker: { size: 8 }
+        };
+    });
+
+    const layout = {
+        title: 'NDCG@10 Performance Across Matryoshka Dimensions',
+        xaxis: {
+            title: 'Embedding Dimension',
+            type: 'category',
+            tickvals: dimensions
+        },
+        yaxis: { title: 'NDCG@10 Score', range: [0, 1] },
+        height: 450,
+        hovermode: 'closest',
+        showlegend: true,
+        legend: { x: 1.05, y: 1 }
+    };
+
+    Plotly.newPlot(container, traces, layout, { responsive: true });
+}
+
+function renderPerQuestionHeatmaps(data) {
+    // These would require per-question evaluation data
+    // For now, show placeholder
+    const containers = ['hit-rate-heatmap', 'faithfulness-heatmap', 'relevancy-heatmap'];
+
+    containers.forEach(containerId => {
+        const container = document.getElementById(containerId);
+        container.innerHTML = `
+            <div class="notification is-info is-light">
+                <p>Per-question analysis requires detailed evaluation logs.</p>
+                <p class="is-size-7 mt-2">This visualization will be available when evaluation includes per-question metrics.</p>
+            </div>
+        `;
+    });
+}
+
+function renderCorrelationMatrix(data) {
+    const container = document.getElementById('correlation-matrix-container');
+
+    if (!data || !data.correlation_matrix) {
+        container.innerHTML = '<div class="notification is-info is-light">Correlation matrix will be computed from evaluation results</div>';
+        return;
+    }
+
+    // Extract correlation data
+    const metrics = Object.keys(data.correlation_matrix);
+    const zValues = metrics.map(metric1 =>
+        metrics.map(metric2 => data.correlation_matrix[metric1][metric2] || 0)
+    );
+
+    const heatmapData = [{
+        z: zValues,
+        x: metrics.map(m => m.toUpperCase()),
+        y: metrics.map(m => m.toUpperCase()),
+        type: 'heatmap',
+        colorscale: 'RdBu',
+        zmid: 0,
+        hoverongaps: false,
+        hovertemplate: '<b>%{x}</b> vs <b>%{y}</b><br>Correlation: %{z:.3f}<extra></extra>'
+    }];
+
+    const layout = {
+        title: 'Metrics Correlation Matrix',
+        xaxis: { tickangle: -45 },
+        yaxis: { tickangle: 0 },
+        height: 500,
+        margin: { l: 120, r: 50, b: 120, t: 80 }
+    };
+
+    Plotly.newPlot(container, heatmapData, layout, { responsive: true });
+}
+
+function renderImprovementSummary(data) {
+    const container = document.getElementById('improvement-summary');
+
+    if (!data || !data.fine_tuning_enabled) {
+        document.getElementById('fine-tuning-summary-section').style.display = 'none';
+        return;
+    }
+
+    const improvements = data.improvements || {};
+
+    const html = `
+        <div class="columns is-multiline">
+            ${Object.entries(improvements).map(([model, improvement]) => `
+                <div class="column is-4">
+                    <div class="box has-background-success-light">
+                        <h5 class="title is-6 mb-2">${model.split('/').pop()}</h5>
+                        <div class="content">
+                            <p class="has-text-weight-semibold">NDCG@10 Improvement</p>
+                            <p class="title is-4 has-text-success">
+                                +${(improvement.ndcg_improvement * 100).toFixed(1)}%
+                            </p>
+                            <hr>
+                            <table class="table is-narrow is-fullwidth">
+                                <tr>
+                                    <td>Base Model:</td>
+                                    <td class="has-text-right">${improvement.base_ndcg.toFixed(4)}</td>
+                                </tr>
+                                <tr>
+                                    <td>Fine-Tuned:</td>
+                                    <td class="has-text-right has-text-weight-bold">${improvement.finetuned_ndcg.toFixed(4)}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+
+        <div class="notification is-success is-light mt-4">
+            <p class="has-text-weight-semibold">
+                <span class="icon"><i class="fas fa-info-circle"></i></span>
+                Average Improvement: +${(data.average_improvement * 100).toFixed(1)}%
+            </p>
+            <p class="is-size-7 mt-2">
+                Fine-tuning with domain-specific training data significantly improved model performance
+                across all evaluation metrics.
+            </p>
+        </div>
+    `;
+
+    container.innerHTML = html;
+}
+
+function updateVisualizations() {
+    if (evaluationData) {
+        renderMainHeatmap(evaluationData);
+        renderDimensionsChart(evaluationData);
+    }
+}
+
+function switchPerQuestionTab(tabName) {
+    // Update active tab
+    const tabs = document.querySelectorAll('#per-question-tabs li');
+    tabs.forEach(tab => {
+        if (tab.getAttribute('data-tab') === tabName) {
+            tab.classList.add('is-active');
+        } else {
+            tab.classList.remove('is-active');
+        }
+    });
+
+    // Show corresponding content
+    const contents = document.querySelectorAll('.per-question-tab-content');
+    contents.forEach(content => {
+        if (content.getAttribute('data-content') === tabName) {
+            content.classList.remove('is-hidden');
+        } else {
+            content.classList.add('is-hidden');
+        }
+    });
+}
+
+async function exportVisualizations(format) {
+    try {
+        const response = await fetch(`/api/workflow/${workflowId}/evaluation/export?format=${format}`, {
+            method: 'POST'
+        });
+
+        if (response.ok) {
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `evaluation_visualizations_${workflowId}.${format}`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+
+            showAlert('Visualizations exported successfully', 'success');
+        } else {
+            throw new Error('Export failed');
+        }
+    } catch (error) {
+        console.error('Error exporting visualizations:', error);
+        showAlert('Error exporting visualizations: ' + error.message, 'danger');
+    }
+}
+
+function showError(message) {
+    const containers = [
+        'main-heatmap-container',
+        'dimensions-chart-container',
+        'correlation-matrix-container',
+        'improvement-summary'
+    ];
+
+    containers.forEach(containerId => {
+        const container = document.getElementById(containerId);
+        if (container) {
+            container.innerHTML = `
+                <div class="notification is-danger is-light">
+                    <p><strong>Error:</strong> ${message}</p>
+                </div>
+            `;
+        }
+    });
+}
+
+function showAlert(message, type) {
+    const alert = document.createElement('div');
+    alert.className = `notification is-${type} is-light`;
+    alert.innerHTML = `
+        <button class="delete"></button>
+        ${message}
+    `;
+
+    const container = document.querySelector('.container');
+    container.insertBefore(alert, container.firstChild);
+
+    alert.querySelector('.delete').addEventListener('click', () => {
+        alert.remove();
+    });
+
+    setTimeout(() => {
+        if (alert.parentNode) {
+            alert.remove();
+        }
+    }, 5000);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,73 @@
+{
+    "Root Node": {
+      "description": "Disease of Interest to get accurate diagnosis and treatment decision",
+      "parents": ["Risk Factor", "Comorbidities", "Pathogenesis", "Condition", "Quality of Life"],
+      "childs": ["Signs", "Symptoms", "Diagnostics", "Diseases Classification", "Staging", "Treatment", "Complications", "Prognosis", "Condition", "Pathogenesis"]
+    },
+    "Condition": {
+      "description": "Condition related with the diseases.",
+      "parents": ["Risk Factor", "Comorbidities", "Pathogenesis", "Condition", "Signs", "Symptoms", "Diagnostics", "Diseases Classification", "Staging", "Treatment", "Complications", "Prognosis"],
+      "childs": ["Risk Factor", "Comorbidities", "Pathogenesis", "Condition", "Signs", "Symptoms", "Diagnostics", "Diseases Classification", "Staging", "Treatment", "Complications", "Prognosis"]
+    },
+    "Quality of Life": {
+      "description": "General factors that influence overall health and susceptibility to diseases, such as Socioeconomic Status, Health Infrastructure Access, Education, Regulations, Cultural, and Environmental.",
+      "parents": ["Condition"],
+      "childs": ["Condition", "Treatment", "Prognosis"]
+    },
+    "Risk Factor": {
+      "description": "Condition, behaviors, or characteristics that increase the likelihood of developing a particular disease.",
+      "parents": ["Condition"],
+      "childs": ["Condition", "Treatment", "Prognosis"]
+    },
+    "Comorbidities": {
+      "description": "The presence of two or more chronic condition or diseases in the same individual. Example: A person with both diabetes and hypertension.",
+      "parents": ["Risk Factor", "Quality of Life", "Condition", "Staging", "Comorbidities", "Complications", "Diseases Classification",  "Pathogenesis"],
+      "childs": ["Diagnostics", "Condition", "Staging", "Comorbidities", "Complications", "Diseases Classification",  "Pathogenesis", "Treatment", "Prognosis"]
+    },
+    "Signs": {
+      "description": "Objective evidence of a disease or condition that can be observed or measured by a healthcare provider. Example: Fever, rash, abnormal heart sounds.",
+      "parents": ["Condition"],
+      "childs": ["Diagnostics", "Condition"]
+    },
+    "Symptoms": {
+      "description": "Subjective experiences reported by the patient, such as pain, fatigue, or nausea. Example: Headache, dizziness, abdominal discomfort.",
+      "parents": ["Condition"],
+      "childs": ["Diagnostics", "Condition"]
+    },
+    "Pathogenesis": {
+        "description": "Development or the chain of events leading to that disease.",
+        "parents": ["Risk Factor", "Quality of Life", "Condition", "Staging", "Comorbidities", "Complications", "Diseases Classification",  "Pathogenesis"],
+        "childs": ["Diagnostics", "Condition", "Staging", "Comorbidities", "Complications", "Diseases Classification",  "Pathogenesis", "Treatment", "Prognosis"]
+    },
+    "Complications": {
+        "description": "Unintended consequences or adverse outcomes resulting from a disease or its treatment. Example: Pneumonia as a complication of influenza.",
+        "parents": ["Risk Factor", "Quality of Life", "Condition", "Staging", "Comorbidities", "Complications", "Diseases Classification",  "Pathogenesis"],
+        "childs": ["Diagnostics", "Condition", "Staging", "Comorbidities", "Complications", "Diseases Classification",  "Pathogenesis", "Treatment", "Prognosis"]
+    },  
+    "Treatment": {
+        "description": "Interventions aimed at managing or curing a disease. Example: Medications, surgery, lifestyle changes.",
+        "parents": ["Patient Preferences, Comorbidities, Disease Classifications, Staging"],
+        "childs": ["Complications", "Condition", "Diagnostics"]
+    },
+    "Prognosis": {
+        "description":"Predicting the course and outcome of a disease.",
+        "parents": ["Condition", "Staging", "Comorbidities", "Complications", "Diseases Classification", "Pathogenesis"],
+        "childs": ["Treatment", "Condition", "Prognosis"]
+    },
+    "Diagnostics": {
+        "description": "Procedures to identify or confirm a disease. Example: Blood tests, imaging (X-rays, MRI).",
+        "parents": ["Condition"],
+        "childs": ["Condition"]
+    },
+    "Diseases Classification": {
+        "description": "Categorizing diseases based on common features.",
+        "parents": ["Risk Factor", "Quality of Life", "Condition", "Staging", "Comorbidities", "Complications", "Diseases Classification",  "Pathogenesis"],
+        "childs": ["Diagnostics", "Condition", "Staging", "Comorbidities", "Complications", "Diseases Classification",  "Pathogenesis", "Treatment", "Prognosis"]
+    },
+    "Staging": {
+        "description": "Classification system that uses diagnostic findings to group patients based on etiology, pathophysiology, and severity",
+        "parents": ["Risk Factor", "Quality of Life", "Condition", "Staging", "Comorbidities", "Complications", "Diseases Classification",  "Pathogenesis"],
+        "childs": ["Diagnostics", "Condition", "Staging", "Comorbidities", "Complications", "Diseases Classification",  "Pathogenesis", "Treatment", "Prognosis"] 
+    }
+}
+  

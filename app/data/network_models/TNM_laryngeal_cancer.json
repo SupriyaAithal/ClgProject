@@ -1,0 +1,123 @@
+{
+    "nodes": [
+        {
+            "id": "1",
+            "name": "T-state glottic cancer",
+            "node_type": "Staging",
+            "description": "T-state glottic cancer",
+            "cpd": {
+                "state_labels": [
+                    "Tis",
+                    "T1a",
+                    "T1b",
+                    "T2",
+                    "T3",
+                    "T4a",
+                    "T4b"
+                ],
+                "parents": [
+                    ""
+                ],
+                "parents_state_amount": [
+                    ""
+                ],
+                "probabilities_values": [
+                    ""
+                ]
+            },
+            "x": -53,
+            "y": -144
+        },
+        {
+            "id": "2",
+            "name": "T1b criteria",
+            "node_type": "Condition",
+            "description": "T1b glottic cancer is located on one vocal cord and does not extend beyond the anterior commissure. [1951]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    ""
+                ],
+                "parents_state_amount": [
+                    ""
+                ],
+                "probabilities_values": [
+                    ""
+                ]
+            },
+            "x": -59,
+            "y": -291
+        },
+        {
+            "id": "3",
+            "name": "Vocal Cord Infiltration",
+            "node_type": "Condition",
+            "description": "In T1b glottic cancer, the vocal cord(s) are primarily involved, with the tumor extending beyond the anterior or posterior commissure but not involving the opposite vocal cord. The supraglottic or infraglottic regions are not typically infiltrated at this stage. However, there can be invasion of the vocal cord musculature, which can affect voice quality and lead to other symptoms. [1951], [1882], [1949]",
+            "cpd": {
+                "state_labels": [
+                    "One Vocal Cord",
+                    "Both Vocal Cords",
+                    "Vocal Cord and Anterior Commissura",
+                    "Absent"
+                ],
+                "parents": [
+                    ""
+                ],
+                "parents_state_amount": [
+                    ""
+                ],
+                "probabilities_values": [
+                    ""
+                ],
+                "state_labels_description": [
+                    "Glottic cancer infiltration limited to one vocal cord, potentially indicating early-stage or superficial cancer",
+                    "Glottic cancer infiltration involving both vocal cords, suggesting more advanced or widespread cancer",
+                    "Glottic cancer infiltration affecting both the vocal cord and the anterior commissura, indicating a more complex or challenging treatment scenario",
+                    "No glottic cancer infiltration detected, suggesting a healthy or non-cancerous condition"
+                ]
+            },
+            "x": -207,
+            "y": -358
+        },
+        {
+            "id": "4",
+            "name": "Vocal Cord Mobility",
+            "node_type": "Condition",
+            "description": "The ability of the vocal cords to move and vibrate properly during speech and breathing. Impaired mobility can indicate vocal cord dysfunction or paralysis.",
+            "cpd": {
+                "state_labels": [
+                    "Normal",
+                    "Impaired",
+                    "Fixed"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [],
+                "state_labels_description": [
+                    "Refers to a state or condition that is typical, expected, or unaltered, often within a certain range of values or parameters.",
+                    "Refers to a state or condition that is weakened, damaged, or not functioning properly, typically as a result of injury, disease, or aging.",
+                    "Refers to a state or condition that is unchanging, stable, or not subject to variation or modification, often as a result of being permanently set or established."
+                ]
+            },
+            "x": 88,
+            "y": -342
+        }
+    ],
+    "edges": [
+        [
+            "2",
+            "1"
+        ],
+        [
+            "3",
+            "2"
+        ],
+        [
+            "4",
+            "2"
+        ]
+    ]
+}

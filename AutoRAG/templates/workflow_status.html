@@ -1,0 +1,1009 @@
+{% extends "base.html" %}
+
+{% block title %}Workflow Progress - AutoRAG{% endblock %}
+
+{% block styles %}
+<style>
+.progress-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+
+.progress-bar-container {
+    position: relative;
+    height: 24px;
+    background: #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+    border-radius: 12px;
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 0.5rem;
+    color: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar-fill.processing::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.config-section {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid #3b82f6;
+}
+
+.config-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #1f2937;
+    margin-bottom: 0.75rem;
+}
+
+.config-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.config-badge {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.document-list {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 0.5rem;
+}
+
+.document-item {
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    background: #f8fafc;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    transition: background 0.2s;
+}
+
+.document-item:hover {
+    background: #f0f0ff;
+}
+
+.document-icon {
+    margin-right: 0.75rem;
+    color: #3b82f6;
+}
+
+.spinner {
+    border: 3px solid #f3f4f6;
+    border-top: 3px solid #3b82f6;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.3); }
+}
+
+.heartbeat-active {
+    animation: heartbeat 1s ease-in-out;
+}
+
+/* Minimal styles for document-style stage checklist */
+.stage-checklist {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    gap: 1rem !important;
+    align-items: center;
+    justify-content: flex-start;
+}
+.stage-check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: 9999px;
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+    transition: all 0.2s ease;
+    flex: 0 0 auto;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    margin: 0 !important;
+}
+.stage-check-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+.stage-check-item .stage-check-icon {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.625rem;
+}
+.stage-check-item .stage-check-icon i {
+    color: #9ca3af;
+    font-size: 0.75rem;
+    transition: all 0.2s ease;
+}
+.stage-check-item span.label {
+    color: #6b7280;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+/* Active state */
+.stage-check-item.active {
+    background: #eff6ff;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1), 0 2px 4px rgba(0,0,0,0.08);
+}
+.stage-check-item.active .stage-check-icon i {
+    color: #3b82f6;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+.stage-check-item.active span.label {
+    color: #1e40af;
+    font-weight: 600;
+}
+
+/* Completed state */
+.stage-check-item.completed {
+    background: #ecfdf5;
+    border-color: #34d399;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.stage-check-item.completed .stage-check-icon i {
+    color: #10b981 !important;
+    font-size: 0.85rem;
+}
+.stage-check-item.completed span.label {
+    color: #047857;
+}
+
+/* Pulse animation for active stage */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.1);
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="columns is-centered">
+        <div class="column is-10">
+            <!-- Header -->
+            <div class="has-text-centered mb-5">
+                <h2 class="title is-2">
+                    <span class="icon">
+                        <i class="fas fa-tasks"></i>
+                    </span>
+                    Workflow Progress
+                </h2>
+                <p class="has-text-grey">
+                    Workflow ID: <code>{{ workflow_id }}</code>
+                    <span id="last-update" style="margin-left: 1rem; font-size: 0.85rem; color: #9ca3af;"></span>
+                    <span id="heartbeat" style="margin-left: 0.5rem; font-size: 0.85rem; color: #3b82f6; opacity: 0;">
+                        <i class="fas fa-circle"></i>
+                    </span>
+                    {% if workflow.parent_workflow_id %}
+                    <br>
+                    <span style="font-size: 0.85rem;">
+                        Incremental update for workflow
+                        <a href="{{ url_for('workflow_status_page', workflow_id=workflow.parent_workflow_id) }}">
+                            {{ workflow.parent_workflow_id }}
+                        </a>
+                        —
+                        <a href="/results/{{ workflow.parent_workflow_id }}">view results</a>
+                    </span>
+                    {% endif %}
+                </p>
+
+                {% if workflow.status == 'completed' %}
+                <div class="mt-4">
+                    <a href="/results/{{ workflow_id }}" class="button is-success is-large">
+                        <span class="icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </span>
+                        <span>View Results</span>
+                    </a>
+                    <p class="has-text-info mt-2" style="font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> Redirecting automatically in a moment...
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Overall Progress Card -->
+            <div class="progress-card">
+                <div class="progress-header">
+                    <div style="flex: 1;">
+                        <h3 class="title is-5 mb-1">
+                            Overall Progress
+                            <span id="overall-progress-percent" class="has-text-weight-semibold has-text-primary" style="margin-left: 0.5rem;">{{ workflow.overall_progress or 0 }}%</span>
+                            {% if workflow.status == 'running' %}
+                            <span class="tag is-info is-light">
+                                <span class="icon is-small">
+                                    <i class="fas fa-spinner fa-pulse"></i>
+                                </span>
+                                <span>Running</span>
+                            </span>
+                            {% elif workflow.status == 'completed' %}
+                            <span class="tag is-success is-light">
+                                <span class="icon is-small">
+                                    <i class="fas fa-check"></i>
+                                </span>
+                                <span>Completed</span>
+                            </span>
+                            {% elif workflow.status == 'failed' %}
+                            <span class="tag is-danger is-light">
+                                <span class="icon is-small">
+                                    <i class="fas fa-times"></i>
+                                </span>
+                                <span>Failed</span>
+                            </span>
+                            {% else %}
+                            <span class="tag is-warning is-light">
+                                <span class="icon is-small">
+                                    <i class="fas fa-hourglass-half"></i>
+                                </span>
+                                <span>Queued</span>
+                            </span>
+                            {% endif %}
+                        </h3>
+                        <p class="has-text-grey" id="progress-message" style="font-size: 0.95rem; margin-top: 0.5rem;">
+                            <span class="icon is-small">
+                                <i class="fas fa-info-circle"></i>
+                            </span>
+                            <span>{{ workflow.message or 'Processing...' }}</span>
+                        </p>
+                        {% if workflow.current_stage %}
+                        <p class="has-text-grey-light" style="font-size: 0.85rem; margin-top: 0.25rem;">
+                            <strong>Current Stage:</strong> {{ workflow.current_stage }}
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="progress-bar-container" style="margin-top: 1rem;">
+                    <div class="progress-bar-fill {% if workflow.status == 'running' %}processing{% endif %}" id="overall-progress-bar" style="width: {{ workflow.overall_progress or 0 }}%">
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 0.75rem; font-size: 0.85rem;">
+                    <div>
+                        {% if workflow.started_at %}
+                        <p class="has-text-grey" style="margin-bottom: 0.25rem;">
+                            <i class="fas fa-clock"></i> Started: <span id="start-time">{{ workflow.started_at[:19] }}</span>
+                        </p>
+                        {% endif %}
+                        {% if workflow.status == 'running' %}
+                        <p class="has-text-info" id="elapsed-time">
+                            <i class="fas fa-hourglass-half"></i> Time elapsed: <span id="elapsed-seconds">0</span>s
+                        </p>
+                        {% endif %}
+                    </div>
+                    <div>
+                        {% if workflow.duration %}
+                        <p class="has-text-grey">
+                            <i class="fas fa-stopwatch"></i> Duration: {{ "%.1f"|format(workflow.duration) }}s
+                        </p>
+                        {% endif %}
+                        {% if workflow.completed_at %}
+                        <p class="has-text-grey">
+                            <i class="fas fa-flag-checkered"></i> Completed: {{ workflow.completed_at[:19] }}
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current stage indicator (document-style) -->
+            <div class="box has-background-light">
+                <div class="is-flex is-align-items-center">
+                    <span class="icon is-large has-text-primary mr-3" id="pageProgressIcon">
+                        <i class="fas fa-spinner fa-pulse fa-2x"></i>
+                    </span>
+                    <div>
+                        <p class="has-text-weight-semibold mb-1" id="pageProgressStage">{{ workflow.current_stage or 'Processing...' }}</p>
+                        <p class="is-size-7 has-text-grey" id="pageProgressMessage">{{ workflow.message or '' }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage checklist (document-style) -->
+            <div class="box mt-4 mb-5">
+                <h3 class="title is-6 mb-3">
+                    <span class="icon has-text-info"><i class="fas fa-stream"></i></span>
+                    <span>Processing Stages</span>
+                </h3>
+                <div class="stage-checklist">
+                    <div class="stage-check-item" data-stage="processing">
+                        <span class="icon is-small stage-check-icon">
+                            <i class="fas fa-circle"></i>
+                        </span>
+                        <span class="label is-size-7">Processing documents</span>
+                    </div>
+                    <div class="stage-check-item" data-stage="chunking">
+                        <span class="icon is-small stage-check-icon">
+                            <i class="fas fa-circle"></i>
+                        </span>
+                        <span class="label is-size-7">Chunking documents</span>
+                    </div>
+                    <div class="stage-check-item" data-stage="embedding">
+                        <span class="icon is-small stage-check-icon">
+                            <i class="fas fa-circle"></i>
+                        </span>
+                        <span class="label is-size-7">Generating embeddings</span>
+                    </div>
+                    <div class="stage-check-item" data-stage="storing">
+                        <span class="icon is-small stage-check-icon">
+                            <i class="fas fa-circle"></i>
+                        </span>
+                        <span class="label is-size-7">Storing vectors</span>
+                    </div>
+                    <div class="stage-check-item" data-stage="finalizing">
+                        <span class="icon is-small stage-check-icon">
+                            <i class="fas fa-circle"></i>
+                        </span>
+                        <span class="label is-size-7">Finalizing results</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage Timeline removed (legacy tracker) -->
+
+            <!-- Workflow Statistics Cards -->
+            <div class="columns is-multiline">
+                <!-- Documents Card -->
+                <div class="column is-4">
+                    <div class="box" style="height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                            <div>
+                                <p style="font-size: 0.85rem; opacity: 0.9; margin-bottom: 0.25rem;">Documents</p>
+                                <p style="font-size: 2rem; font-weight: 700; line-height: 1;">
+                                    {{ (workflow.uploaded_files|length if workflow.uploaded_files else 0) + (workflow.pubmed_documents|length if workflow.pubmed_documents else 0) }}
+                                </p>
+                            </div>
+                            <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-file-alt" style="font-size: 1.75rem;"></i>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.85rem; opacity: 0.9;">
+                            {% if workflow.uploaded_files %}
+                            <i class="fas fa-upload"></i> {{ workflow.uploaded_files|length }} uploaded
+                            {% endif %}
+                            {% if workflow.pubmed_documents %}
+                            <br><i class="fas fa-microscope"></i> {{ workflow.pubmed_documents|length }} from PubMed
+                            {% endif %}
+                            {% if not workflow.uploaded_files and not workflow.pubmed_documents %}
+                            No documents processed
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chunking Methods Card -->
+                <div class="column is-4">
+                    <div class="box" style="height: 100%; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                            <div>
+                                <p style="font-size: 0.85rem; opacity: 0.9; margin-bottom: 0.25rem;">Chunking Methods</p>
+                                <p style="font-size: 2rem; font-weight: 700; line-height: 1;">
+                                    {{ workflow.chunking_methods|length if workflow.chunking_methods else 0 }}
+                                </p>
+                            </div>
+                            <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-scissors" style="font-size: 1.75rem;"></i>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.85rem; opacity: 0.9;">
+                            {% if workflow.chunking_methods and workflow.chunking_methods|length > 0 %}
+                                {% for method in workflow.chunking_methods %}
+                                <span style="display: inline-block; background: rgba(255,255,255,0.25); padding: 0.25rem 0.75rem; border-radius: 12px; margin: 0.25rem 0.25rem 0 0; font-weight: 500;">{{ method }}</span>
+                                {% endfor %}
+                            {% else %}
+                            <i class="fas fa-info-circle"></i> Not specified
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Embedding Models Card -->
+                <div class="column is-4">
+                    <div class="box" style="height: 100%; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border: none;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                            <div>
+                                <p style="font-size: 0.85rem; opacity: 0.9; margin-bottom: 0.25rem;">Embedding Models</p>
+                                <p style="font-size: 2rem; font-weight: 700; line-height: 1;">
+                                    {{ workflow.embedding_models|length if workflow.embedding_models else 0 }}
+                                </p>
+                            </div>
+                            <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-brain" style="font-size: 1.75rem;"></i>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.85rem; opacity: 0.9;">
+                            {% if workflow.embedding_models and workflow.embedding_models|length > 0 %}
+                                {% for model in workflow.embedding_models %}
+                                <span style="display: inline-block; background: rgba(255,255,255,0.25); padding: 0.25rem 0.75rem; border-radius: 12px; margin: 0.25rem 0.25rem 0 0; font-weight: 500;">{{ model.split('/')[-1] if '/' in model else model }}</span>
+                                {% endfor %}
+                            {% else %}
+                            <i class="fas fa-info-circle"></i> Not specified
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document Details -->
+            {% if (workflow.uploaded_files and workflow.uploaded_files|length > 0) or (workflow.pubmed_documents and workflow.pubmed_documents|length > 0) %}
+            <div class="box">
+                <h3 class="title is-5 mb-4">
+                    <span class="icon has-text-info">
+                        <i class="fas fa-folder-open"></i>
+                    </span>
+                    Document Details
+                </h3>
+
+                <div class="columns">
+                    {% if workflow.uploaded_files and workflow.uploaded_files|length > 0 %}
+                    <div class="column {% if workflow.pubmed_documents and workflow.pubmed_documents|length > 0 %}is-6{% else %}is-12{% endif %}">
+                        <div style="background: #f8fafc; border-radius: 12px; padding: 1.5rem; border-left: 4px solid #667eea;">
+                            <h4 class="title is-6 mb-3">
+                                <span class="icon has-text-info">
+                                    <i class="fas fa-upload"></i>
+                                </span>
+                                Uploaded Files ({{ workflow.uploaded_files|length }})
+                            </h4>
+                            <div style="max-height: 300px; overflow-y: auto;">
+                                {% for file in workflow.uploaded_files %}
+                                <div style="display: flex; align-items: center; padding: 0.75rem; margin-bottom: 0.5rem; background: white; border-radius: 8px; border: 1px solid #e5e7eb; transition: all 0.2s;">
+                                    <span style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; margin-right: 0.75rem;">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </span>
+                                    <div style="flex: 1; min-width: 0;">
+                                        <p style="font-weight: 600; color: #1f2937; margin-bottom: 0.125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                            {% if file is mapping %}{{ file.original_name or file.filename or file.filepath }}{% elif '/' in file %}{{ file.split('/')[-1] }}{% else %}{{ file }}{% endif %}
+                                        </p>
+                                        <p style="font-size: 0.75rem; color: #6b7280;">Document file</p>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if workflow.pubmed_documents and workflow.pubmed_documents|length > 0 %}
+                    <div class="column {% if workflow.uploaded_files and workflow.uploaded_files|length > 0 %}is-6{% else %}is-12{% endif %}">
+                        <div style="background: #f0fdf4; border-radius: 12px; padding: 1.5rem; border-left: 4px solid #10b981;">
+                            <h4 class="title is-6 mb-3">
+                                <span class="icon has-text-success">
+                                    <i class="fas fa-microscope"></i>
+                                </span>
+                                PubMed Articles ({{ workflow.pubmed_documents|length }})
+                            </h4>
+                            <div style="max-height: 300px; overflow-y: auto;">
+                                {% for doc in workflow.pubmed_documents %}
+                                <div style="display: flex; align-items: center; padding: 0.75rem; margin-bottom: 0.5rem; background: white; border-radius: 8px; border: 1px solid #d1fae5; transition: all 0.2s;">
+                                    <span style="width: 40px; height: 40px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; margin-right: 0.75rem;">
+                                        <i class="fas fa-flask"></i>
+                                    </span>
+                                    <div style="flex: 1; min-width: 0;">
+                                        <p style="font-weight: 600; color: #1f2937; margin-bottom: 0.125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                            {% if doc is string %}
+                                            PMID: {{ doc }}
+                                            {% else %}
+                                            {{ doc.title[:50] if doc.title else 'No title' }}{% if doc.title and doc.title|length > 50 %}...{% endif %}
+                                            {% endif %}
+                                        </p>
+                                        <p style="font-size: 0.75rem; color: #6b7280;">Research article</p>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Synthetic Dataset Section -->
+            {% if workflow.synthetic_dataset_semantic or workflow.synthetic_dataset_recursive or workflow.synthetic_dataset_propositional %}
+            <div class="box">
+                <h3 class="title is-5 mb-4">
+                    <span class="icon has-text-warning">
+                        <i class="fas fa-question-circle"></i>
+                    </span>
+                    Synthetic Datasets Generated
+                </h3>
+
+                {% for method in ['semantic', 'recursive', 'propositional'] %}
+                    {% set dataset_key = 'synthetic_dataset_' + method %}
+                    {% if workflow[dataset_key] %}
+                    <div class="mb-4">
+                        <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 12px; padding: 1.5rem; border-left: 4px solid #f59e0b;">
+                            <div style="display: flex; justify-content: space-between; align-items: start;">
+                                <div style="flex: 1;">
+                                    <h4 class="title is-6 mb-3">
+                                        <span class="icon has-text-warning">
+                                            <i class="fas fa-layer-group"></i>
+                                        </span>
+                                        {{ method|title }} Chunking Dataset
+                                    </h4>
+
+                                    <div class="columns is-mobile is-multiline">
+                                        <div class="column is-6-mobile is-3-tablet">
+                                            <div style="background: white; border-radius: 8px; padding: 0.75rem; text-align: center;">
+                                                <p style="font-size: 1.5rem; font-weight: bold; color: #f59e0b;">
+                                                    {{ workflow[dataset_key].total_questions or 0 }}
+                                                </p>
+                                                <p style="font-size: 0.75rem; color: #78350f;">Total Questions</p>
+                                            </div>
+                                        </div>
+                                        <div class="column is-6-mobile is-3-tablet">
+                                            <div style="background: white; border-radius: 8px; padding: 0.75rem; text-align: center;">
+                                                <p style="font-size: 1.5rem; font-weight: bold; color: #10b981;">
+                                                    {{ workflow[dataset_key].evaluation_count or 0 }}
+                                                </p>
+                                                <p style="font-size: 0.75rem; color: #065f46;">Evaluation Set</p>
+                                            </div>
+                                        </div>
+                                        <div class="column is-6-mobile is-3-tablet">
+                                            <div style="background: white; border-radius: 8px; padding: 0.75rem; text-align: center;">
+                                                <p style="font-size: 1.5rem; font-weight: bold; color: #3b82f6;">
+                                                    {{ workflow[dataset_key].training_count or 0 }}
+                                                </p>
+                                                <p style="font-size: 0.75rem; color: #1e40af;">Training Set</p>
+                                            </div>
+                                        </div>
+                                        <div class="column is-6-mobile is-3-tablet">
+                                            <div style="background: white; border-radius: 8px; padding: 0.75rem;">
+                                                <div class="tags are-small mb-1">
+                                                    <span class="tag is-success">{{ workflow[dataset_key].easy_questions or 0 }} Easy</span>
+                                                </div>
+                                                <div class="tags are-small mb-1">
+                                                    <span class="tag is-warning">{{ workflow[dataset_key].moderate_questions or 0 }} Moderate</span>
+                                                </div>
+                                                <div class="tags are-small">
+                                                    <span class="tag is-danger">{{ workflow[dataset_key].difficult_questions or 0 }} Difficult</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="margin-left: 1rem;">
+                                    {% if workflow[dataset_key].dataset_id %}
+                                    <a href="{{ url_for('view_synthetic_dataset', workflow_id=workflow[dataset_key].dataset_id) }}"
+                                       class="button is-warning is-outlined">
+                                        <span class="icon">
+                                            <i class="fas fa-eye"></i>
+                                        </span>
+                                        <span>View Dataset</span>
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            {% if workflow[dataset_key].status == 'success' %}
+                            <div class="notification is-success is-light mt-3" style="margin-bottom: 0;">
+                                <p style="font-size: 0.85rem;">
+                                    <i class="fas fa-check-circle"></i>
+                                    <strong>Generation successful!</strong> Dataset ready for evaluation.
+                                </p>
+                            </div>
+                            {% elif workflow[dataset_key].status == 'error' %}
+                            <div class="notification is-danger is-light mt-3" style="margin-bottom: 0;">
+                                <p style="font-size: 0.85rem;">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <strong>Generation failed:</strong> {{ workflow[dataset_key].error or 'Unknown error' }}
+                                </p>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Error Display -->
+            {% if workflow.error %}
+            <div class="notification is-danger">
+                <h4 class="title is-6">
+                    <i class="fas fa-exclamation-triangle"></i> Error
+                </h4>
+                <pre style="white-space: pre-wrap; font-family: monospace;">{{ workflow.error }}</pre>
+            </div>
+            {% endif %}
+
+            <!-- Action Buttons -->
+            <div class="buttons is-centered mt-4">
+                {% if workflow.status == 'completed' %}
+                <a href="{{ url_for('workflow_results_page', workflow_id=workflow_id) }}" class="button is-primary is-large">
+                    <span class="icon">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                    <span>View Results</span>
+                </a>
+                {% endif %}
+                <a href="{{ url_for('list_workflows') }}" class="button is-light is-large">
+                    <span class="icon">
+                        <i class="fas fa-list"></i>
+                    </span>
+                    <span>All Workflows</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+console.log('=== WORKFLOW STATUS PAGE LOADED ===');
+console.log('Workflow ID: {{ workflow_id }}');
+console.log('Initial: {{ workflow.status }} @ {{ workflow.overall_progress }}%');
+
+// Initialize UI with server-rendered workflow data so checklist reflects current stage immediately
+try {
+    const initialData = {{ workflow|tojson }};
+    if (initialData) {
+        updateProgressUI(initialData);
+    }
+} catch (e) {
+    console.warn('Failed to initialize from server-rendered data:', e);
+}
+
+let refreshInterval;
+const REFRESH_INTERVAL = 2000; // 2 seconds
+
+function updateStatus() {
+    const lastUpdateElement = document.getElementById('last-update');
+
+    fetch('/api/status/{{ workflow_id }}')
+        .then(response => {
+            console.log('Fetch response status:', response.status);
+            return response.json();
+        })
+        .then(data => {
+            console.log(`Update: ${data.status} @ ${data.overall_progress}% | ${data.current_stage}`);
+
+            // Update last update timestamp and trigger heartbeat
+            const now = new Date();
+            if (lastUpdateElement) {
+                lastUpdateElement.innerHTML = '<i class="fas fa-sync-alt"></i> Last update: ' +
+                    now.toLocaleTimeString();
+            }
+
+            // Trigger heartbeat animation
+            const heartbeat = document.getElementById('heartbeat');
+            if (heartbeat) {
+                heartbeat.classList.remove('heartbeat-active');
+                void heartbeat.offsetWidth; // Trigger reflow
+                heartbeat.classList.add('heartbeat-active');
+            }
+
+            // Always update UI first
+            if (data.status === 'running' || data.status === 'queued') {
+                console.log('→ Workflow is ' + data.status + ', updating UI...');
+                updateProgressUI(data);
+            }
+
+            // Then handle terminal states
+            if (data.status === 'completed') {
+                console.log('✓ Workflow completed! Redirecting to results...');
+                stopAutoRefresh();
+                // Auto-redirect to results page
+                window.location.href = '/results/{{ workflow_id }}';
+            } else if (data.status === 'failed') {
+                console.log('✗ Workflow failed, reloading page...');
+                stopAutoRefresh();
+                window.location.reload();
+            } else if (data.status !== 'running' && data.status !== 'queued') {
+                console.warn('Unknown workflow status:', data.status);
+            }
+        })
+        .catch(error => {
+            console.error('Error fetching status:', error);
+            if (lastUpdateElement) {
+                lastUpdateElement.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Update failed';
+                lastUpdateElement.style.color = '#ef4444';
+            }
+        });
+}
+
+function updateProgressUI(data) {
+    // Update progress bar
+    const progressBar = document.querySelector('.progress-bar-fill');
+    if (progressBar && data.overall_progress !== undefined) {
+        progressBar.style.width = data.overall_progress + '%';
+
+        // Ensure processing class is present
+        if (data.status === 'running' && !progressBar.classList.contains('processing')) {
+            progressBar.classList.add('processing');
+        }
+    }
+
+    // Update percent text (document-style)
+    const percentText = document.getElementById('overall-progress-percent');
+    if (percentText && data.overall_progress !== undefined) {
+        percentText.textContent = `${data.overall_progress}%`;
+    }
+
+    // Update stage progress if available
+    if (data.stage_progress !== undefined) {
+        const stageProgressElements = document.querySelectorAll('.stage-progress');
+        stageProgressElements.forEach(element => {
+            element.textContent = data.stage_progress + '%';
+        });
+    }
+
+    // Update status badge
+    const statusBadgeContainer = document.querySelector('.progress-card .title.is-5');
+    if (statusBadgeContainer && data.status) {
+        // Find existing badge or create new one
+        let existingBadge = statusBadgeContainer.querySelector('.tag');
+
+        // Create new badge HTML based on status
+        let badgeHTML = '';
+        if (data.status === 'running') {
+            badgeHTML = '<span class="tag is-info is-light"><span class="icon is-small"><i class="fas fa-spinner fa-pulse"></i></span><span>Running</span></span>';
+        } else if (data.status === 'completed') {
+            badgeHTML = '<span class="tag is-success is-light"><span class="icon is-small"><i class="fas fa-check"></i></span><span>Completed</span></span>';
+        } else if (data.status === 'failed') {
+            badgeHTML = '<span class="tag is-danger is-light"><span class="icon is-small"><i class="fas fa-times"></i></span><span>Failed</span></span>';
+        } else {
+            badgeHTML = '<span class="tag is-warning is-light"><span class="icon is-small"><i class="fas fa-hourglass-half"></i></span><span>Queued</span></span>';
+        }
+
+        // Update or add badge
+        if (existingBadge) {
+            existingBadge.outerHTML = badgeHTML;
+        } else {
+            statusBadgeContainer.innerHTML += ' ' + badgeHTML;
+        }
+    }
+
+    // Update message
+    const messageElement = document.querySelector('#progress-message span:last-child');
+    if (messageElement && data.message) {
+        messageElement.textContent = data.message;
+    }
+
+    // Update current stage text
+    const currentStageElement = document.querySelector('.has-text-grey-light');
+    if (data.current_stage) {
+        if (currentStageElement) {
+            currentStageElement.innerHTML = '<strong>Current Stage:</strong> ' + data.current_stage;
+        } else {
+            // Create the element if it doesn't exist
+            const messageContainer = document.querySelector('#progress-message');
+            if (messageContainer && messageContainer.parentElement) {
+                const stageElement = document.createElement('p');
+                stageElement.className = 'has-text-grey-light';
+                stageElement.style.fontSize = '0.85rem';
+                stageElement.style.marginTop = '0.25rem';
+                stageElement.innerHTML = '<strong>Current Stage:</strong> ' + data.current_stage;
+                messageContainer.parentElement.insertBefore(stageElement, messageContainer.nextSibling);
+            }
+        }
+        // legacy stage timeline removed
+    }
+
+    // Update duration if available
+    if (data.duration) {
+        const durationText = document.querySelector('.progress-card .has-text-grey');
+        if (durationText) {
+            durationText.innerHTML = '<i class="fas fa-clock"></i> Duration: ' + data.duration.toFixed(1) + 's';
+        }
+    }
+
+    // Document-style: Update focused stage indicator and message
+    const pageStage = document.getElementById('pageProgressStage');
+    const pageMsg = document.getElementById('pageProgressMessage');
+    if (pageStage) pageStage.textContent = data.current_stage || 'Processing...';
+    if (pageMsg) pageMsg.textContent = data.message || '';
+
+    // Document-style: Update stage checklist
+    const stageMap = {
+        'Initializing workflow': null,
+        'Loading models': null,
+        'Processing documents': 'processing',
+        'Chunking documents': 'chunking',
+        'Generating embeddings': 'embedding',
+        'Storing vectors': 'storing',
+        'Finalizing results': 'finalizing'
+    };
+    const currentStageKey = stageMap[data.current_stage];
+    const stageOrder = ['processing', 'chunking', 'embedding', 'storing', 'finalizing'];
+    const currentIndex = stageOrder.indexOf(currentStageKey);
+    const checklistItems = document.querySelectorAll('.stage-check-item');
+    if (checklistItems && checklistItems.length) {
+        checklistItems.forEach(item => {
+            const itemStage = item.dataset.stage;
+            const itemIndex = stageOrder.indexOf(itemStage);
+            const iconElement = item.querySelector('.stage-check-icon i');
+
+            // Reset classes
+            item.classList.remove('active', 'completed');
+            item.removeAttribute('aria-current');
+
+            if (currentIndex >= 0) {
+                if (itemIndex < currentIndex) {
+                    // Completed stage - turn green with checkmark
+                    item.classList.add('completed');
+                    if (iconElement) {
+                        iconElement.className = 'fas fa-check-circle';
+                    }
+                    console.log(`✓ Stage "${itemStage}" marked as completed (green checkmark)`);
+                } else if (itemStage === currentStageKey) {
+                    // Active stage - blue spinner
+                    item.classList.add('active');
+                    item.setAttribute('aria-current', 'step');
+                    if (iconElement) {
+                        iconElement.className = 'fas fa-spinner fa-pulse';
+                    }
+                    console.log(`→ Stage "${itemStage}" is active (blue spinner)`);
+                } else {
+                    // Pending stage - gray circle
+                    if (iconElement) {
+                        iconElement.className = 'fas fa-circle';
+                    }
+                }
+            } else {
+                // No current stage matched, reset to pending
+                if (iconElement) {
+                    iconElement.className = 'fas fa-circle';
+                }
+            }
+        });
+    }
+
+    // Document-style: Update icon based on status
+    const iconElement = document.getElementById('pageProgressIcon');
+    if (iconElement) {
+        if (data.status === 'completed') {
+            iconElement.innerHTML = '<i class="fas fa-check-circle fa-2x has-text-success"></i>';
+        } else if (data.status === 'failed') {
+            iconElement.innerHTML = '<i class="fas fa-times-circle fa-2x has-text-danger"></i>';
+        } else {
+            iconElement.innerHTML = '<i class="fas fa-spinner fa-pulse fa-2x"></i>';
+        }
+    }
+}
+
+function stopAutoRefresh() {
+    if (refreshInterval) {
+        clearInterval(refreshInterval);
+    }
+}
+
+// Elapsed time counter
+let elapsedTimeInterval = null;
+let startTime = null;
+
+function updateElapsedTime() {
+    const elapsedElement = document.getElementById('elapsed-seconds');
+    const startTimeStr = '{{ workflow.started_at }}';
+
+    if (elapsedElement && startTimeStr) {
+        if (!startTime) {
+            startTime = new Date(startTimeStr);
+        }
+
+        const now = new Date();
+        const elapsedSeconds = Math.floor((now - startTime) / 1000);
+
+        if (elapsedSeconds < 60) {
+            elapsedElement.textContent = elapsedSeconds;
+        } else if (elapsedSeconds < 3600) {
+            const minutes = Math.floor(elapsedSeconds / 60);
+            const seconds = elapsedSeconds % 60;
+            elapsedElement.textContent = `${minutes}m ${seconds}`;
+        } else {
+            const hours = Math.floor(elapsedSeconds / 3600);
+            const minutes = Math.floor((elapsedSeconds % 3600) / 60);
+            elapsedElement.textContent = `${hours}h ${minutes}m`;
+        }
+    }
+}
+
+// Start auto-refresh if workflow is running
+{% if workflow.status == 'running' %}
+console.log('Workflow is running, starting auto-refresh');
+updateStatus(); // Immediate first update
+refreshInterval = setInterval(updateStatus, REFRESH_INTERVAL);
+elapsedTimeInterval = setInterval(updateElapsedTime, 1000);
+updateElapsedTime(); // Initial call
+{% elif workflow.status == 'completed' %}
+// If already completed, immediately redirect to results
+console.log('Workflow already completed, redirecting to results page...');
+setTimeout(() => {
+    console.log('Redirecting to: /results/{{ workflow_id }}');
+    window.location.href = '/results/{{ workflow_id }}';
+}, 500);
+{% endif %}
+
+// Clean up on page unload
+window.addEventListener('unload', () => {
+    stopAutoRefresh();
+    if (elapsedTimeInterval) {
+        clearInterval(elapsedTimeInterval);
+    }
+});
+</script>
+{% endblock %}
+
+{% endblock %}

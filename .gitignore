@@ -1,0 +1,103 @@
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+*.swp
+*.swo
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-*
+
+# Environment files
+.env
+.env.local
+
+# Embedding models (downloaded/cached)
+app/embedding_models/*
+embedding_models/hub/
+app/embedding_models/hub/
+codes/september-refinement/bge-large-ft/*
+codes/september-refinement/gte-large-ft/*
+codes/september-refinement/pubmedbert-ft/*
+
+# Vector databases (runtime data)
+*.sqlite3
+chroma.sqlite3
+*/chroma.sqlite3
+*/simple_vector_db/*/
+*/adaptive_vector_indexes/chromadb/
+*/adaptive_vector_indexes/qdrant/
+*/adaptive_vector_indexes/weaviate/
+simple_vector_db/
+app/chroma/
+
+# Workflow results and evaluation (generated data)
+*/workflow_results/*/
+workflow_results/
+*/evaluation_results/*/
+evaluation_results/
+realtime_performance/
+
+# Uploaded documents (user data)
+*/simple_uploads/*.pdf
+*/simple_uploads/*.txt
+*/uploads/*.pdf
+*/uploads/*.txt
+simple_uploads/*.pdf
+simple_uploads/*.txt
+app/uploads/
+
+# Progress tracking (runtime)
+*/progress/*.json
+progress/
+*/workflow_results/workflow_status.json
+
+# Fine-tuning (generated models and jobs)
+*/fine_tuning_jobs/*.json
+fine_tuning_jobs/
+*/fine_tuned_models/*/
+!*/fine_tuned_models/deployment_registry.json
+
+# Logs
+*.log
+logs/
+*/logs/*.log
+
+# Temporary files
+temp_images/
+*.tmp
+*.temp
+
+# Archives
+*.zip
+bnllmrag.zip
+
+# Node / JS tooling (if used)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+.eggs/AutoRAG/backend/embedding_models/

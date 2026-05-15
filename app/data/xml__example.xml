@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<smile version="1.0" id="model_name" numsamples="10000" discsamples="10000">
+	<nodes>
+		<cpt id="82_Tumor_Size(T)" diagtype="observation" ranked="true">
+			<state id="T0" />
+			<state id="T1" />
+			<state id="T2" />
+			<state id="T3" />
+			<state id="T4" />
+			<parents>0_Laryngeal_Cancer
+			<probabilities>0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 </probabilities>
+		</cpt>
+	</nodes>
+	<extensions>
+		<genie version="1.0" app="GeNIe" name="model_name">
+			<comment>Hepar II is a Bayesian network model for the diagnosis of liver disorders, generously contributed to the community by Agnieszka Onisko. The orange colored nodes represent diseases, the blue nodes represent patient history, including risk factors, and green nodes represent observations and test results.\nReference:\nThe primary reference for the Hepar II model is Agnieszka Onisko&apos;s doctoral dissertation (available at: http://aragorn.pb.bialystok.pl/~aonisko): Agnieszka Onisko. Probabilistic Causal Models in Medicine: Application to Diagnosis of Liver Disorders. Ph.D. Dissertation, Institute of Biocybernetics and Biomedical Engineering, Polish Academy of Science, Warsaw, March 2003.</comment>
+			<node id="alcoholism">
+				<name>History of alcohol abuse</name>
+				<interior color="FF00FF" />
+				<outline color="FF00FF" />
+				<font color="000080" name="Arial" size="8" />
+				<position>-31 48 71 148</position>
+			</node>
+		</genie>
+	</extensions>
+</smile>

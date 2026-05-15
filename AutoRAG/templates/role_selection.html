@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role Selection - AutoRAG</title>
+    <link href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .role-selection-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .logo-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .role-cards {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .role-card {
+            background: white;
+            border: 3px solid #dbdbdb;
+            border-radius: 15px;
+            padding: 2rem;
+            width: 300px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .role-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .role-card.clinician:hover {
+            border-color: #48c78e;
+        }
+
+        .role-card.scientist:hover {
+            border-color: #00d1b2;
+        }
+
+        .role-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 5rem;
+            height: 5rem;
+        }
+
+        .clinician .role-icon {
+            color: #48c78e;
+        }
+
+        .scientist .role-icon {
+            color: #00d1b2;
+        }
+
+        .role-card h3, .role-card p {
+            text-align: center;
+        }
+
+        .role-features {
+            width: 100%;
+        }
+
+        .role-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+        }
+
+        .role-features li {
+            padding: 0.5rem 0;
+            color: #4a4a4a;
+            position: relative;
+            padding-left: 2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .role-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #48c78e;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Button icon-text alignment */
+        .button .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .role-selection-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .role-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .role-card {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="role-selection-container">
+        <!-- Logo Section -->
+        <div class="mb-5">
+            <div class="logo-icon">
+                <span class="icon is-large">
+                    <i class="fas fa-brain fa-3x"></i>
+                </span>
+            </div>
+            <h1 class="title is-2">Welcome to AutoRAG</h1>
+            <p class="subtitle is-5 has-text-grey">Please select your role to continue</p>
+        </div>
+
+        <!-- Role Selection Cards -->
+        <div class="role-cards">
+            <!-- Clinician/Medical Expert Card -->
+            <div class="role-card clinician" onclick="selectRole('clinician')">
+                <span class="role-icon">
+                    <i class="fas fa-user-md"></i>
+                </span>
+                <h3 class="title is-4">Clinician / Medical Expert</h3>
+                <p class="subtitle is-6 has-text-grey mb-4">
+                    Simplified interface for medical professionals to upload and process documents
+                </p>
+                <div class="role-features">
+                    <ul>
+                        <li>Document upload (PDF, DOCX)</li>
+                        <li>PubMed document integration</li>
+                        <li>Automatic processing with optimized settings</li>
+                        <li>Streamlined workflow interface</li>
+                    </ul>
+                </div>
+                <button type="button" class="button is-success is-fullwidth mt-4">
+                    <span class="icon">
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                    <span>Continue as Clinician</span>
+                </button>
+            </div>
+
+            <!-- Scientist/Researcher Card -->
+            <div class="role-card scientist" onclick="selectRole('scientist')">
+                <span class="role-icon">
+                    <i class="fas fa-microscope"></i>
+                </span>
+                <h3 class="title is-4">Scientist / Researcher</h3>
+                <p class="subtitle is-6 has-text-grey mb-4">
+                    Full access to advanced features and customization options
+                </p>
+                <div class="role-features">
+                    <ul>
+                        <li>Advanced chunking methods</li>
+                        <li>Multiple embedding model selection</li>
+                        <li>Comprehensive evaluation tools</li>
+                        <li>Full workflow customization</li>
+                    </ul>
+                </div>
+                <button type="button" class="button is-primary is-fullwidth mt-4">
+                    <span class="icon">
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                    <span>Continue as Scientist</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectRole(role) {
+            // Store the selected role in session storage
+            sessionStorage.setItem('selectedRole', role);
+
+            // Redirect based on role
+            if (role === 'clinician') {
+                window.location.href = '/clinician-interface';
+            } else if (role === 'scientist') {
+                window.location.href = '/scientist-interface';
+            }
+        }
+
+        // Add click event listeners to the entire cards
+        document.querySelectorAll('.role-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const role = this.classList.contains('clinician') ? 'clinician' : 'scientist';
+                selectRole(role);
+            });
+        });
+    </script>
+</body>
+</html>

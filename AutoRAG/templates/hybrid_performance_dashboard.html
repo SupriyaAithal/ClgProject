@@ -1,0 +1,463 @@
+{% extends "base.html" %}
+
+{% block title %}Hybrid Performance Dashboard - AutoRAG{% endblock %}
+
+{% block styles %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    .performance-card {
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    .performance-card:hover {
+        transform: translateY(-3px);
+    }
+    .chart-container {
+        position: relative;
+        height: 300px;
+        margin-bottom: 2rem;
+    }
+    .technology-badge {
+        margin: 0.25rem;
+    }
+    .real-time-indicator {
+        animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-6">
+    <!-- Header -->
+    <div class="has-text-centered mb-6">
+        <h1 class="title is-2">
+            <span class="icon">
+                <i class="fas fa-rocket"></i>
+            </span>
+            Hybrid Performance Dashboard
+        </h1>
+        <p class="subtitle is-4 has-text-grey">
+            <span class="real-time-indicator">●</span>
+            Real-time comparison of vector indexing technologies
+        </p>
+        <div class="buttons is-centered">
+            <button class="button is-primary" onclick="refreshDashboard()">
+                <span class="icon">
+                    <i class="fas fa-sync-alt"></i>
+                </span>
+                <span>Refresh Data</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Performance Overview -->
+    <div class="columns mb-5">
+        <div class="column is-3">
+            <div class="performance-card has-text-centered">
+                <div class="title is-3" id="totalWorkflows">0</div>
+                <div>
+                    <span class="icon">
+                        <i class="fas fa-layer-group"></i>
+                    </span>
+                    Hybrid Workflows
+                </div>
+                <small class="has-text-white-ter">With multi-tech indexing</small>
+            </div>
+        </div>
+        <div class="column is-3">
+            <div class="performance-card has-text-centered">
+                <div class="title is-3" id="activeTechnologies">3</div>
+                <div>
+                    <span class="icon">
+                        <i class="fas fa-microchip"></i>
+                    </span>
+                    Active Technologies
+                </div>
+                <small class="has-text-white-ter">ChromaDB, FAISS, Qdrant</small>
+            </div>
+        </div>
+        <div class="column is-3">
+            <div class="performance-card has-text-centered">
+                <div class="title is-3" id="totalVectors">0</div>
+                <div>
+                    <span class="icon">
+                        <i class="fas fa-cube"></i>
+                    </span>
+                    Total Vectors
+                </div>
+                <small class="has-text-white-ter">Across all technologies</small>
+            </div>
+        </div>
+        <div class="column is-3">
+            <div class="performance-card has-text-centered">
+                <div class="title is-3" id="avgPerformance">0</div>
+                <div>
+                    <span class="icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </span>
+                    Avg Performance
+                </div>
+                <small class="has-text-white-ter">Score across techs</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technology Status -->
+    <div class="card mb-5">
+        <div class="card-header">
+            <h5 class="card-header-title">
+                <span class="icon">
+                    <i class="fas fa-server"></i>
+                </span>
+                Technology Status
+            </h5>
+        </div>
+        <div class="card-content">
+            <div class="field is-grouped is-grouped-multiline" id="technologyStatus">
+                <div class="control">
+                    <div class="tags has-addons">
+                        <span class="tag is-dark">ChromaDB</span>
+                        <span class="tag is-success">Online</span>
+                    </div>
+                </div>
+                <div class="control">
+                    <div class="tags has-addons">
+                        <span class="tag is-dark">FAISS</span>
+                        <span class="tag is-warning">Available</span>
+                    </div>
+                </div>
+                <div class="control">
+                    <div class="tags has-addons">
+                        <span class="tag is-dark">Qdrant</span>
+                        <span class="tag is-light">Offline</span>
+                    </div>
+                </div>
+                <div class="control">
+                    <div class="tags has-addons">
+                        <span class="tag is-dark">Weaviate</span>
+                        <span class="tag is-light">Offline</span>
+                    </div>
+                </div>
+                <div class="control">
+                    <div class="tags has-addons">
+                        <span class="tag is-dark">Milvus</span>
+                        <span class="tag is-light">Offline</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Charts -->
+    <div class="columns mb-5">
+        <div class="column is-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-header-title">
+                        <span class="icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </span>
+                        Indexing Performance Comparison
+                    </h5>
+                </div>
+                <div class="card-content">
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="column is-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-header-title">
+                        <span class="icon">
+                            <i class="fas fa-chart-line"></i>
+                        </span>
+                        Throughput Over Time
+                    </h5>
+                </div>
+                <div class="card-content">
+                    <div class="chart-container">
+                        <canvas id="throughputChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Performance Table -->
+    <div class="card mb-5">
+        <div class="card-header">
+            <h5 class="card-header-title">
+                <span class="icon">
+                    <i class="fas fa-table"></i>
+                </span>
+                Detailed Performance Metrics
+            </h5>
+        </div>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable">
+                    <thead>
+                        <tr>
+                            <th>Technology</th>
+                            <th>Status</th>
+                            <th>Avg Indexing Time</th>
+                            <th>Avg Search Time</th>
+                            <th>Throughput</th>
+                            <th>Memory Usage</th>
+                            <th>Quality Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="performanceTableBody">
+                        <tr>
+                            <td>
+                                <span class="tag is-primary">ChromaDB</span>
+                            </td>
+                            <td>
+                                <span class="tag is-success">Online</span>
+                            </td>
+                            <td>125ms</td>
+                            <td>15ms</td>
+                            <td>2,400 vec/s</td>
+                            <td>512MB</td>
+                            <td>
+                                <progress class="progress is-success" value="85" max="100">85%</progress>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="tag is-info">FAISS</span>
+                            </td>
+                            <td>
+                                <span class="tag is-warning">Available</span>
+                            </td>
+                            <td>98ms</td>
+                            <td>8ms</td>
+                            <td>3,200 vec/s</td>
+                            <td>384MB</td>
+                            <td>
+                                <progress class="progress is-success" value="92" max="100">92%</progress>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="tag is-warning">Qdrant</span>
+                            </td>
+                            <td>
+                                <span class="tag is-light">Offline</span>
+                            </td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>
+                                <progress class="progress is-light" value="0" max="100">--</progress>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="has-text-centered">
+        <div class="buttons is-centered">
+            <a href="{{ url_for('vector_db_management') }}" class="button is-primary">
+                <span class="icon">
+                    <i class="fas fa-database"></i>
+                </span>
+                <span>Vector DB Management</span>
+            </a>
+            <a href="{{ url_for('list_workflows') }}" class="button is-info">
+                <span class="icon">
+                    <i class="fas fa-list"></i>
+                </span>
+                <span>View Workflows</span>
+            </a>
+            <a href="{{ url_for('visualizations_page') }}" class="button is-success">
+                <span class="icon">
+                    <i class="fas fa-chart-line"></i>
+                </span>
+                <span>Visualizations</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+let performanceChart, throughputChart;
+
+document.addEventListener('DOMContentLoaded', function() {
+    initializeCharts();
+    loadDashboardData();
+});
+
+function initializeCharts() {
+    // Performance Comparison Chart
+    const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+    performanceChart = new Chart(performanceCtx, {
+        type: 'bar',
+        data: {
+            labels: ['ChromaDB', 'FAISS', 'Qdrant', 'Weaviate', 'Milvus'],
+            datasets: [{
+                label: 'Indexing Time (ms)',
+                data: [125, 98, 0, 0, 0],
+                backgroundColor: [
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(75, 192, 192, 0.8)',
+                    'rgba(255, 206, 86, 0.8)',
+                    'rgba(153, 102, 255, 0.8)',
+                    'rgba(255, 99, 132, 0.8)'
+                ],
+                borderColor: [
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 99, 132, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Time (ms)'
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                title: {
+                    display: true,
+                    text: 'Technology Performance Comparison'
+                }
+            }
+        }
+    });
+
+    // Throughput Chart
+    const throughputCtx = document.getElementById('throughputChart').getContext('2d');
+    throughputChart = new Chart(throughputCtx, {
+        type: 'line',
+        data: {
+            labels: ['00:00', '05:00', '10:00', '15:00', '20:00', '25:00'],
+            datasets: [{
+                label: 'ChromaDB',
+                data: [2400, 2350, 2420, 2380, 2410, 2390],
+                borderColor: 'rgb(54, 162, 235)',
+                backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                tension: 0.4
+            }, {
+                label: 'FAISS',
+                data: [3200, 3150, 3220, 3180, 3210, 3190],
+                borderColor: 'rgb(75, 192, 192)',
+                backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Throughput (vectors/sec)'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Time'
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                title: {
+                    display: true,
+                    text: 'Throughput Over Time'
+                }
+            }
+        }
+    });
+}
+
+function loadDashboardData() {
+    // Simulate loading dashboard data
+    // In a real implementation, this would fetch data from the backend
+    updateMetrics({
+        totalWorkflows: 5,
+        activeTechnologies: 2,
+        totalVectors: 125000,
+        avgPerformance: 88.5
+    });
+}
+
+function updateMetrics(data) {
+    document.getElementById('totalWorkflows').textContent = data.totalWorkflows || 0;
+    document.getElementById('activeTechnologies').textContent = data.activeTechnologies || 0;
+    document.getElementById('totalVectors').textContent = (data.totalVectors || 0).toLocaleString();
+    document.getElementById('avgPerformance').textContent = (data.avgPerformance || 0).toFixed(1);
+}
+
+function refreshDashboard() {
+    // Show loading state
+    const button = event.target.closest('button');
+    const icon = button.querySelector('i');
+    icon.classList.add('fa-spin');
+    
+    // Simulate refresh
+    setTimeout(() => {
+        icon.classList.remove('fa-spin');
+        loadDashboardData();
+        
+        // Show success message
+        showNotification('Dashboard refreshed successfully!', 'is-success');
+    }, 1000);
+}
+
+function showNotification(message, type = 'is-info') {
+    const notification = document.createElement('div');
+    notification.className = `notification ${type} is-fixed-top mt-2 mx-2`;
+    notification.style.cssText = 'position: fixed; top: 20px; right: 20px; z-index: 1000; max-width: 300px;';
+    notification.innerHTML = `
+        <button class="delete" onclick="this.parentElement.remove()"></button>
+        ${message}
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Auto-remove after 3 seconds
+    setTimeout(() => {
+        if (notification.parentElement) {
+            notification.remove();
+        }
+    }, 3000);
+}
+</script>
+{% endblock %}

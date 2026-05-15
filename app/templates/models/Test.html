@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 1000px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"all_labels": "present, absent", "color": "#FFFFFF", "description": "Laryngeal Cancer", "font": {"color": "white"}, "id": "1", "label": "1 - Laryngeal Cancer", "name": "Laryngeal Cancer", "shape": "dot", "type": "Root Node", "x": -54, "y": 8}, {"all_labels": "Young Age (\u003c45 years), Middle Age (45-64 years), Old Age (\u003e=65 years)", "color": "#26ff00", "description": "The risk of laryngeal cancer increases with age, with most cases occurring in people over the age of 55.", "font": {"color": "white"}, "id": "2", "label": "2 - Age", "name": "Age", "shape": "dot", "type": "Risk Factor", "x": -152, "y": -232}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Excessive alcohol consumption is a significant risk factor for laryngeal cancer, and the risk increases when combined with tobacco use.", "font": {"color": "white"}, "id": "3", "label": "3 - Alcohol Consumption", "name": "Alcohol Consumption", "shape": "dot", "type": "Risk Factor", "x": -88, "y": -242}, {"all_labels": "present, absent", "color": "#26ff00", "description": "GERD, or chronic acid reflux, may increase the risk of laryngeal cancer due to the constant exposure of the larynx to stomach acids.", "font": {"color": "white"}, "id": "4", "label": "4 - Gastroesophageal Reflux Disease (GERD)", "name": "Gastroesophageal Reflux Disease (GERD)", "shape": "dot", "type": "Risk Factor", "x": -36, "y": -247}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Men are at a higher risk of developing laryngeal cancer than women, likely due to higher rates of tobacco and alcohol use among men.", "font": {"color": "white"}, "id": "5", "label": "5 - Gender", "name": "Gender", "shape": "dot", "type": "Risk Factor", "x": 8, "y": -244}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Occupational exposure to certain chemicals, such as asbestos, coal dust, and diesel fumes, can increase the risk of laryngeal cancer.", "font": {"color": "white"}, "id": "6", "label": "6 - Occupational Exposure", "name": "Occupational Exposure", "shape": "dot", "type": "Risk Factor", "x": 61, "y": -233}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Direct laryngoscopy is used to visually examine the larynx and obtain biopsy samples of suspicious lesions, helping to confirm the presence and histological type of laryngeal cancer. [1614]", "font": {"color": "white"}, "id": "7", "label": "7 - Direct Laryngoscopy", "name": "Direct Laryngoscopy", "shape": "dot", "type": "Diagnostics", "x": 463, "y": 65}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Esophagogastroduodenoscopy (EGD) and barium swallow may be used to identify the precise aerodigestive tissue of cancer origin when there is suspected invasion into the hypopharynx or cervical esophagus. [1614]", "font": {"color": "white"}, "id": "8", "label": "8 - Esophagogastroduodenoscopy (EGD) and Barium Swallow", "name": "Esophagogastroduodenoscopy (EGD) and Barium Swallow", "shape": "dot", "type": "Diagnostics", "x": 424, "y": -104}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Fiberoptic laryngoscopy is used for visual examination of the larynx, contributing to the clinical assessment of the primary tumor. [1879]", "font": {"color": "white"}, "id": "9", "label": "9 - Fiberoptic Laryngoscopy", "name": "Fiberoptic Laryngoscopy", "shape": "dot", "type": "Diagnostics", "x": 425, "y": -68}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Fine-needle aspiration cytology can be used for obtaining tissue from suspected nodal disease. [1614]", "font": {"color": "white"}, "id": "10", "label": "10 - Fine-Needle Aspiration Cytology", "name": "Fine-Needle Aspiration Cytology", "shape": "dot", "type": "Diagnostics", "x": 396, "y": -18}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Contrast-enhanced computed tomography (CT) and magnetic resonance imaging (MRI) are used to assess the extent of the tumor, involvement of surrounding structures, and presence of nodal or distant metastases. [1614, 1879]", "font": {"color": "white"}, "id": "11", "label": "11 - Imaging Tests (CT, MRI)", "name": "Imaging Tests (CT, MRI)", "shape": "dot", "type": "Diagnostics", "x": 473, "y": 12}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Panendoscopy under anesthesia ensures a thorough clinical examination to determine the clinical extent of local disease. [1879]", "font": {"color": "white"}, "id": "12", "label": "12 - Panendoscopy under Anesthesia", "name": "Panendoscopy under Anesthesia", "shape": "dot", "type": "Diagnostics", "x": 388, "y": 26}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Adjuvant chemotherapy, typically in combination with radiation therapy, is used in advanced-stage laryngeal cancer with specific poor prognostic features observed on histology, including positive surgical margins, perineural invasion, lymphovascular invasion, and extracapsular spread or matted nodal disease. [1646]", "font": {"color": "white"}, "id": "13", "label": "13 - Chemotherapy", "name": "Chemotherapy", "shape": "dot", "type": "Treatment", "x": 62, "y": 302}, {"all_labels": "present, absent", "color": "#f578ae", "description": "There are ongoing phase 2 and phase 3 studies for systemic therapy, including the use of cetuximab and antibodies against PD1 or PD-L1. However, there are no specific studies on laryngeal carcinoma. [1216]", "font": {"color": "white"}, "id": "14", "label": "14 - Immunotherapy", "name": "Immunotherapy", "shape": "dot", "type": "Treatment", "x": 10, "y": 291}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Radiation therapy may be used as a primary treatment for early-stage cancers or as an adjuvant therapy after surgery. Intensity-Modulated Radiation Therapy (IMRT) is recommended for laryngeal carcinoma, as it leads to significantly lower rates of acute and chronic xerostomia and fewer instances of subcutaneous fibrosis, while maintaining similar rates of locoregional tumor control and overall survival. [851, 1641]", "font": {"color": "white"}, "id": "15", "label": "15 - Radiation Therapy", "name": "Radiation Therapy", "shape": "dot", "type": "Treatment", "x": -23, "y": 355}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Early-stage laryngeal cancer can often be treated with surgery alone, such as a partial laryngectomy or cordectomy, to remove the tumor while preserving vocal function. For more advanced cancers, a total laryngectomy may be necessary to remove the entire larynx. [1641]", "font": {"color": "white"}, "id": "16", "label": "16 - Surgery", "name": "Surgery", "shape": "dot", "type": "Treatment", "x": -72, "y": 340}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "2", "to": "1"}, {"arrows": "to", "from": "3", "to": "1"}, {"arrows": "to", "from": "4", "to": "1"}, {"arrows": "to", "from": "5", "to": "1"}, {"arrows": "to", "from": "6", "to": "1"}, {"arrows": "to", "from": "1", "to": "7"}, {"arrows": "to", "from": "1", "to": "8"}, {"arrows": "to", "from": "1", "to": "9"}, {"arrows": "to", "from": "1", "to": "10"}, {"arrows": "to", "from": "1", "to": "11"}, {"arrows": "to", "from": "1", "to": "12"}, {"arrows": "to", "from": "1", "to": "13"}, {"arrows": "to", "from": "1", "to": "14"}, {"arrows": "to", "from": "1", "to": "15"}, {"arrows": "to", "from": "1", "to": "16"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": false, "solver": "barnesHut", "stabilization": {"enabled": true, "fit": true}}, "interaction": {"multiselect": true, "selectable": true, "dragNodes": true, "dragView": true, "zoomView": true, "navigationButtons": true}, "edges": {"color": {"inherit": true}, "smooth": {"type": "continuous"}}, "nodes": {"fixed": {"x": false, "y": false}, "shape": "dot", "size": 10, "borderWidth": 0, "font": {"size": 6, "align": "middle"}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

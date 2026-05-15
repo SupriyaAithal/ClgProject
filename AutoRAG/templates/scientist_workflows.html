@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Scientist Workflows - AutoRAG</title>
+    <link href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .workflow-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .workflow-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .status-badge {
+            font-size: 0.9rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+        }
+
+        .status-running {
+            background: linear-gradient(135deg, #ffc107 0%, #ff8c00 100%);
+            color: white;
+        }
+
+        .status-completed {
+            background: linear-gradient(135deg, #48c78e 0%, #3ec786 100%);
+            color: white;
+        }
+
+        .status-error {
+            background: linear-gradient(135deg, #f14668 0%, #d63f5e 100%);
+            color: white;
+        }
+
+        .status-pending {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+        }
+
+        .workflow-id {
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .workflow-config {
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .config-label {
+            font-weight: 600;
+            color: #495057;
+            font-size: 0.9rem;
+        }
+
+        .config-value {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00d1b2;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary" role="navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="/scientist-interface">
+                    <span class="icon">
+                        <i class="fas fa-flask"></i>
+                    </span>
+                    <span class="ml-2">Scientist Interface</span>
+                </a>
+                <a role="button" class="navbar-burger" data-target="navbarMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </a>
+            </div>
+            <div id="navbarMenu" class="navbar-menu">
+                <div class="navbar-end">
+                    <a class="navbar-item" href="/scientist-interface">
+                        <span class="icon"><i class="fas fa-plus"></i></span>
+                        <span>New Workflow</span>
+                    </a>
+                    <a class="navbar-item is-active" href="/scientist-workflows">
+                        <span class="icon"><i class="fas fa-list"></i></span>
+                        <span>My Workflows</span>
+                    </a>
+                    <a class="navbar-item" href="/">
+                        <span class="icon"><i class="fas fa-home"></i></span>
+                        <span>Change Role</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <!-- Header -->
+        <div class="box">
+            <div class="level">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div>
+                            <h4 class="title is-4">Workflow History</h4>
+                            <p class="subtitle is-6 has-text-grey">Manage and monitor your document processing workflows</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <a href="/scientist-interface" class="button is-primary">
+                            <span class="icon"><i class="fas fa-plus"></i></span>
+                            <span>Start New Workflow</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        {% if workflows %}
+        <div class="columns">
+            <div class="column">
+                <div class="stat-card">
+                    <div class="stat-number">{{ workflows|length }}</div>
+                    <div class="stat-label">Total Workflows</div>
+                </div>
+            </div>
+            <div class="column">
+                <div class="stat-card">
+                    <div class="stat-number">{{ workflows|selectattr('status', 'equalto', 'completed')|list|length }}</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+            </div>
+            <div class="column">
+                <div class="stat-card">
+                    <div class="stat-number">{{ workflows|selectattr('status', 'equalto', 'running')|list|length }}</div>
+                    <div class="stat-label">Running</div>
+                </div>
+            </div>
+            <div class="column">
+                <div class="stat-card">
+                    <div class="stat-number">{{ workflows|selectattr('status', 'equalto', 'error')|list|length }}</div>
+                    <div class="stat-label">Failed</div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Workflows List -->
+        {% if workflows %}
+            {% for workflow in workflows %}
+            <div class="workflow-card">
+                <div class="level mb-3">
+                    <div class="level-left">
+                        <div class="level-item">
+                            <div>
+                                <h6 class="subtitle is-6 mb-1">Workflow <span class="workflow-id">{{ workflow.workflow_id }}</span></h6>
+                                <small class="has-text-grey">Created: {{ workflow.created_at }}</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="level-right">
+                        <div class="level-item">
+                            <span class="tag status-badge status-{{ workflow.status }}">
+                                <span class="icon">
+                                    <i class="fas fa-{% if workflow.status == 'completed' %}check-circle{% elif workflow.status == 'running' %}spinner fa-spin{% elif workflow.status == 'error' %}exclamation-triangle{% else %}clock{% endif %}"></i>
+                                </span>
+                                <span>{{ workflow.status.title() }}</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-config">
+                    <div class="columns">
+                        <div class="column">
+                            <div class="config-label">Chunking Methods:</div>
+                            <div class="config-value">
+                                {% for method in workflow.selected_chunking_methods %}
+                                    <span class="tag is-primary mr-1">{{ method.title() }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="column">
+                            <div class="config-label">Embedding Models:</div>
+                            <div class="config-value">
+                                {% for model in workflow.selected_embedding_models %}
+                                    <span class="tag is-info mr-1">{{ model.split('/')[-1] if '/' in model else model }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="columns">
+                        <div class="column">
+                            <div class="config-label">Documents:</div>
+                            <div class="config-value">{{ workflow.num_documents }} uploaded</div>
+                        </div>
+                        <div class="column">
+                            <div class="config-label">PubMed Documents:</div>
+                            <div class="config-value">{{ workflow.num_pubmed_docs }} selected</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    {% if workflow.status == 'completed' %}
+                        <a href="/scientist-workflow-status/{{ workflow.workflow_id }}" class="button is-info">
+                            <span class="icon"><i class="fas fa-eye"></i></span>
+                            <span>View Status</span>
+                        </a>
+                        <a href="/results/{{ workflow.workflow_id }}" class="button is-success">
+                            <span class="icon"><i class="fas fa-chart-bar"></i></span>
+                            <span>Results</span>
+                        </a>
+                        <a href="/compare_embeddings/{{ workflow.workflow_id }}" class="button is-link">
+                            <span class="icon"><i class="fas fa-balance-scale"></i></span>
+                            <span>Compare</span>
+                        </a>
+                    {% elif workflow.status == 'running' %}
+                        <a href="/scientist-workflow-status/{{ workflow.workflow_id }}" class="button is-warning">
+                            <span class="icon"><i class="fas fa-spinner fa-spin"></i></span>
+                            <span>View Progress</span>
+                        </a>
+                    {% elif workflow.status == 'error' %}
+                        <a href="/scientist-workflow-status/{{ workflow.workflow_id }}" class="button is-light">
+                            <span class="icon"><i class="fas fa-exclamation-triangle"></i></span>
+                            <span>View Error</span>
+                        </a>
+                        <a href="/scientist-interface" class="button is-primary">
+                            <span class="icon"><i class="fas fa-redo"></i></span>
+                            <span>Retry</span>
+                        </a>
+                    {% else %}
+                        <a href="/scientist-workflow-status/{{ workflow.workflow_id }}" class="button is-light">
+                            <span class="icon"><i class="fas fa-clock"></i></span>
+                            <span>View Status</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="box has-text-centered">
+                <span class="icon is-large has-text-grey-light">
+                    <i class="fas fa-flask fa-4x"></i>
+                </span>
+                <h5 class="title is-5 mt-3 has-text-grey">No Workflows Yet</h5>
+                <p class="has-text-grey">You haven't created any scientist workflows yet. Start by uploading documents and selecting your preferred processing options.</p>
+                <a href="/scientist-interface" class="button is-primary mt-3">
+                    <span class="icon"><i class="fas fa-plus"></i></span>
+                    <span>Create Your First Workflow</span>
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Burger menu toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+            $navbarBurgers.forEach( el => {
+                el.addEventListener('click', () => {
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+                });
+            });
+        });
+
+        // Auto-refresh for running workflows
+        document.addEventListener('DOMContentLoaded', function() {
+            const runningWorkflows = document.querySelectorAll('.status-running');
+            if (runningWorkflows.length > 0) {
+                setTimeout(() => {
+                    window.location.reload();
+                }, 30000);
+            }
+        });
+    </script>
+</body>
+</html>

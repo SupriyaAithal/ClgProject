@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 1000px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"all_labels": "present, absent", "color": "#FFFFFF", "description": "a disease in which malignant (cancer) cells form in the tissues of the larynx.", "font": {"color": "white"}, "id": "1", "label": "1 - Laryngeal Cancer", "name": "Laryngeal Cancer", "shape": "dot", "type": "Root Node", "x": 0, "y": 0}, {"all_labels": "present, absent", "color": "#debc23", "description": "Enlarged lymph nodes in the neck, which can be palpable or visible", "font": {"color": "white"}, "id": "2", "label": "2 - Cervical Lymphadenopathy", "name": "Cervical Lymphadenopathy", "shape": "dot", "type": "Signs", "x": 135, "y": 482}, {"all_labels": "present, absent", "color": "#debc23", "description": "Hemoptysis, which can be a late symptom of laryngeal cancer", "font": {"color": "white"}, "id": "3", "label": "3 - Coughing Up Blood", "name": "Coughing Up Blood", "shape": "dot", "type": "Signs", "x": 184, "y": 477}, {"all_labels": "present, absent", "color": "#debc23", "description": "Difficulty swallowing, including pain or discomfort while eating", "font": {"color": "white"}, "id": "4", "label": "4 - Dysphagia", "name": "Dysphagia", "shape": "dot", "type": "Signs", "x": 223, "y": 435}, {"all_labels": "present, absent", "color": "#debc23", "description": "Shortness of breath or difficulty breathing, especially when lying down", "font": {"color": "white"}, "id": "5", "label": "5 - Dyspnea", "name": "Dyspnea", "shape": "dot", "type": "Signs", "x": 270, "y": 392}, {"all_labels": "present, absent", "color": "#debc23", "description": "Referred pain in the ear, often radiating from the throat or larynx", "font": {"color": "white"}, "id": "6", "label": "6 - Ear Pain", "name": "Ear Pain", "shape": "dot", "type": "Signs", "x": 324, "y": 362}, {"all_labels": "present, absent", "color": "#debc23", "description": "Unusual tiredness or weakness, which can be a non-specific symptom of cancer", "font": {"color": "white"}, "id": "7", "label": "7 - Fatigue", "name": "Fatigue", "shape": "dot", "type": "Signs", "x": 362, "y": 325}, {"all_labels": "present, absent", "color": "#debc23", "description": "Abnormal voice changes, including raspy, strained, or weak voice", "font": {"color": "white"}, "id": "8", "label": "8 - Hoarseness", "name": "Hoarseness", "shape": "dot", "type": "Signs", "x": 396, "y": 283}, {"all_labels": "present, absent", "color": "#debc23", "description": "Painful swallowing, often accompanied by difficulty eating", "font": {"color": "white"}, "id": "9", "label": "9 - Odynophagia", "name": "Odynophagia", "shape": "dot", "type": "Signs", "x": 423, "y": 182}, {"all_labels": "present, absent", "color": "#debc23", "description": "Unintentional weight loss, often accompanied by loss of appetite", "font": {"color": "white"}, "id": "10", "label": "10 - Weight Loss", "name": "Weight Loss", "shape": "dot", "type": "Signs", "x": 417, "y": 236}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Excessive alcohol consumption increases the risk of laryngeal cancer, particularly when combined with smoking.", "font": {"color": "white"}, "id": "11", "label": "11 - Alcohol Consumption", "name": "Alcohol Consumption", "shape": "dot", "type": "Risk Factor", "x": -223, "y": -232}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Chronic inflammation in the laryngeal region, often caused by conditions like laryngitis or sinusitis, may increase the risk of laryngeal cancer.", "font": {"color": "white"}, "id": "12", "label": "12 - Chronic Inflammation", "name": "Chronic Inflammation", "shape": "dot", "type": "Risk Factor", "x": -164, "y": -229}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Having a first-degree relative with laryngeal cancer increases an individual\"s risk of developing the disease.", "font": {"color": "white"}, "id": "13", "label": "13 - Family History of Laryngeal Cancer", "name": "Family History of Laryngeal Cancer", "shape": "dot", "type": "Risk Factor", "x": -96, "y": -236}, {"all_labels": "present, absent", "color": "#26ff00", "description": "GERD has been linked to an increased risk of laryngeal cancer, possibly due to chronic inflammation and acid reflux.", "font": {"color": "white"}, "id": "14", "label": "14 - Gastroesophageal Reflux Disease (GERD)", "name": "Gastroesophageal Reflux Disease (GERD)", "shape": "dot", "type": "Risk Factor", "x": -23, "y": -232}, {"all_labels": "present, absent", "color": "#26ff00", "description": "HPV infection, particularly HPV-16, is a risk factor for laryngeal cancer, especially in younger patients.", "font": {"color": "white"}, "id": "15", "label": "15 - Human Papillomavirus (HPV) Infection", "name": "Human Papillomavirus (HPV) Infection", "shape": "dot", "type": "Risk Factor", "x": 49, "y": -236}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Prolonged exposure to carcinogenic substances such as asbestos, nickel, and chromium in the workplace increases the risk of laryngeal cancer.", "font": {"color": "white"}, "id": "16", "label": "16 - Occupational Exposure to Carcinogens", "name": "Occupational Exposure to Carcinogens", "shape": "dot", "type": "Risk Factor", "x": 226, "y": -188}, {"all_labels": "present, absent", "color": "#26ff00", "description": "A diet low in fruits, vegetables, and antioxidants may increase the risk of laryngeal cancer, while a diet rich in these nutrients may have a protective effect.", "font": {"color": "white"}, "id": "17", "label": "17 - Poor Diet and Nutrition", "name": "Poor Diet and Nutrition", "shape": "dot", "type": "Risk Factor", "x": 212, "y": -222}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Previous radiation therapy to the head and neck region increases the risk of laryngeal cancer, particularly in patients with a history of Hodgkin lymphoma.", "font": {"color": "white"}, "id": "18", "label": "18 - Radiation Exposure", "name": "Radiation Exposure", "shape": "dot", "type": "Risk Factor", "x": 160, "y": -243}, {"all_labels": "Current Smoker, Former Smoker, Heavy Smoker, Light Smoker, Moderate Smoker, Non-Smoker, Pack-Year History", "color": "#26ff00", "description": "Tobacco smoking is a significant risk factor for laryngeal cancer, with a strong dose-response relationship.", "font": {"color": "white"}, "id": "19", "label": "19 - Smoking", "name": "Smoking", "shape": "dot", "type": "Risk Factor", "x": 111, "y": -249}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "A test that uses sound waves to measure the vibration of the vocal cords and detect any abnormalities.", "font": {"color": "white"}, "id": "20", "label": "20 - Acoustic Analysis", "name": "Acoustic Analysis", "shape": "dot", "type": "Diagnostics", "x": 58, "y": 496}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "A procedure in which a sample of tissue is removed from the larynx and examined under a microscope to check for cancer cells.", "font": {"color": "white"}, "id": "21", "label": "21 - Biopsy", "name": "Biopsy", "shape": "dot", "type": "Diagnostics", "x": 19, "y": 510}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Includes tests such as complete blood count (CBC) and blood chemistry tests to detect any abnormalities in the blood.", "font": {"color": "white"}, "id": "22", "label": "22 - Blood Tests", "name": "Blood Tests", "shape": "dot", "type": "Diagnostics", "x": -23, "y": 512}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "A procedure that uses a flexible tube with a light and a camera to examine the inside of the larynx and surrounding tissues.", "font": {"color": "white"}, "id": "23", "label": "23 - Endoscopy", "name": "Endoscopy", "shape": "dot", "type": "Diagnostics", "x": -286, "y": 520}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Includes X-rays, CT scans, MRI scans, and PET scans to produce images of the larynx and surrounding tissues to detect tumors.", "font": {"color": "white"}, "id": "24", "label": "24 - Imaging Tests", "name": "Imaging Tests", "shape": "dot", "type": "Diagnostics", "x": -244, "y": 528}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "A test that measures the electrical activity of the muscles in the larynx to detect any abnormalities.", "font": {"color": "white"}, "id": "25", "label": "25 - Laryngeal Electromyography (LEMG)", "name": "Laryngeal Electromyography (LEMG)", "shape": "dot", "type": "Diagnostics", "x": -191, "y": 559}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "A procedure that uses a laryngoscope (a thin, flexible tube with a light and a camera) to examine the larynx and vocal cords.", "font": {"color": "white"}, "id": "26", "label": "26 - Laryngoscopy", "name": "Laryngoscopy", "shape": "dot", "type": "Diagnostics", "x": -133, "y": 543}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "A test that uses a specialized camera to examine the vibration of the vocal cords and detect any abnormalities.", "font": {"color": "white"}, "id": "27", "label": "27 - Stroboscopy", "name": "Stroboscopy", "shape": "dot", "type": "Diagnostics", "x": -94, "y": 555}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Tests that measure the levels of certain substances in the blood or urine that may indicate the presence of cancer.", "font": {"color": "white"}, "id": "28", "label": "28 - Tumor Markers", "name": "Tumor Markers", "shape": "dot", "type": "Diagnostics", "x": -48, "y": 552}, {"all_labels": "present, absent", "color": "#bf5513", "description": "Anxiety disorders are a comorbidity in laryngeal cancer patients, particularly those with advanced disease, and may impact treatment outcomes and quality of life.", "font": {"color": "white"}, "id": "29", "label": "29 - Anxiety Disorders", "name": "Anxiety Disorders", "shape": "dot", "type": "Comorbidities", "x": 426, "y": -68}, {"all_labels": "present, absent", "color": "#bf5513", "description": "Asthma is a comorbidity in laryngeal cancer patients, particularly those with a history of smoking, and may impact respiratory function and treatment outcomes.", "font": {"color": "white"}, "id": "30", "label": "30 - Asthma", "name": "Asthma", "shape": "dot", "type": "Comorbidities", "x": 360, "y": -129}, {"all_labels": "present, absent", "color": "#bf5513", "description": "Chronic kidney disease is a significant comorbidity in laryngeal cancer patients, particularly those with advanced disease, and may impact treatment options and outcomes.", "font": {"color": "white"}, "id": "31", "label": "31 - Chronic Kidney Disease", "name": "Chronic Kidney Disease", "shape": "dot", "type": "Comorbidities", "x": 359, "y": -82}, {"all_labels": "present, absent", "color": "#bf5513", "description": "COPD is a common comorbidity in laryngeal cancer patients, as both are linked to smoking and share similar risk factors.", "font": {"color": "white"}, "id": "32", "label": "32 - Chronic Obstructive Pulmonary Disease (COPD)", "name": "Chronic Obstructive Pulmonary Disease (COPD)", "shape": "dot", "type": "Comorbidities", "x": 260, "y": -140}, {"all_labels": "present, absent", "color": "#bf5513", "description": "Depression is a common comorbidity in laryngeal cancer patients, particularly those with advanced disease, and may impact treatment outcomes and quality of life.", "font": {"color": "white"}, "id": "33", "label": "33 - Depression", "name": "Depression", "shape": "dot", "type": "Comorbidities", "x": 265, "y": -107}, {"all_labels": "present, absent", "color": "#bf5513", "description": "Diabetes is a common comorbidity in laryngeal cancer patients, and may impact treatment outcomes and increase the risk of complications.", "font": {"color": "white"}, "id": "34", "label": "34 - Diabetes Mellitus", "name": "Diabetes Mellitus", "shape": "dot", "type": "Comorbidities", "x": 435, "y": 61}, {"all_labels": "present, absent", "color": "#bf5513", "description": "GERD is a comorbidity in laryngeal cancer patients, particularly those with a history of smoking and alcohol consumption, and may impact swallowing function and treatment outcomes.", "font": {"color": "white"}, "id": "35", "label": "35 - Gastroesophageal Reflux Disease (GERD)", "name": "Gastroesophageal Reflux Disease (GERD)", "shape": "dot", "type": "Comorbidities", "x": 408, "y": 18}, {"all_labels": "present, absent", "color": "#bf5513", "description": "Heart disease is a common comorbidity in laryngeal cancer patients, and may increase the risk of cardiovascular complications during cancer treatment.", "font": {"color": "white"}, "id": "36", "label": "36 - Heart Disease", "name": "Heart Disease", "shape": "dot", "type": "Comorbidities", "x": 375, "y": -21}, {"all_labels": "present, absent", "color": "#bf5513", "description": "Hypertension is a prevalent comorbidity in laryngeal cancer patients, and may increase the risk of cardiovascular complications during cancer treatment.", "font": {"color": "white"}, "id": "37", "label": "37 - Hypertension", "name": "Hypertension", "shape": "dot", "type": "Comorbidities", "x": 321, "y": -43}, {"all_labels": "present, absent", "color": "#bf5513", "description": "Osteoporosis is a comorbidity in laryngeal cancer patients, particularly those with a history of smoking and advanced age, and may impact treatment outcomes and increase the risk of fractures.", "font": {"color": "white"}, "id": "38", "label": "38 - Osteoporosis", "name": "Osteoporosis", "shape": "dot", "type": "Comorbidities", "x": 283, "y": -73}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Use of drugs to kill cancer cells, often in combination with radiation therapy", "font": {"color": "white"}, "id": "39", "label": "39 - Chemotherapy", "name": "Chemotherapy", "shape": "dot", "type": "Treatment", "x": -417, "y": -128}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Minimally invasive procedure using an endoscope to remove tumors and affected tissue", "font": {"color": "white"}, "id": "40", "label": "40 - Endoscopic Surgery", "name": "Endoscopic Surgery", "shape": "dot", "type": "Treatment", "x": -421, "y": -93}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Use of laser to remove tumors and precancerous lesions, often for early-stage laryngeal cancer", "font": {"color": "white"}, "id": "41", "label": "41 - Laser Surgery", "name": "Laser Surgery", "shape": "dot", "type": "Treatment", "x": -430, "y": -53}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Treatment approach that aims to preserve the larynx and its function, often using chemotherapy and radiation therapy", "font": {"color": "white"}, "id": "42", "label": "42 - Organ Preservation", "name": "Organ Preservation", "shape": "dot", "type": "Treatment", "x": -420, "y": -17}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Medications and interventions to manage pain and discomfort associated with laryngeal cancer and its treatment", "font": {"color": "white"}, "id": "43", "label": "43 - Pain Management", "name": "Pain Management", "shape": "dot", "type": "Treatment", "x": -401, "y": 19}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Use of high-energy radiation to kill cancer cells, including external beam radiation and brachytherapy", "font": {"color": "white"}, "id": "44", "label": "44 - Radiation Therapy", "name": "Radiation Therapy", "shape": "dot", "type": "Treatment", "x": -383, "y": 44}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Rehabilitation to improve communication and swallowing function after treatment", "font": {"color": "white"}, "id": "45", "label": "45 - Speech Therapy", "name": "Speech Therapy", "shape": "dot", "type": "Treatment", "x": -364, "y": 80}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Removal of tumor and affected tissue, including partial or total laryngectomy", "font": {"color": "white"}, "id": "46", "label": "46 - Surgery", "name": "Surgery", "shape": "dot", "type": "Treatment", "x": -351, "y": 116}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Drugs that target specific molecules involved in cancer growth and progression, such as cetuximab", "font": {"color": "white"}, "id": "47", "label": "47 - Targeted Therapy", "name": "Targeted Therapy", "shape": "dot", "type": "Treatment", "x": -340, "y": 153}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "1", "to": "2"}, {"arrows": "to", "from": "1", "to": "3"}, {"arrows": "to", "from": "1", "to": "4"}, {"arrows": "to", "from": "1", "to": "5"}, {"arrows": "to", "from": "1", "to": "6"}, {"arrows": "to", "from": "1", "to": "7"}, {"arrows": "to", "from": "1", "to": "8"}, {"arrows": "to", "from": "1", "to": "9"}, {"arrows": "to", "from": "1", "to": "10"}, {"arrows": "to", "from": "11", "to": "1"}, {"arrows": "to", "from": "12", "to": "1"}, {"arrows": "to", "from": "13", "to": "1"}, {"arrows": "to", "from": "14", "to": "1"}, {"arrows": "to", "from": "15", "to": "1"}, {"arrows": "to", "from": "16", "to": "1"}, {"arrows": "to", "from": "17", "to": "1"}, {"arrows": "to", "from": "18", "to": "1"}, {"arrows": "to", "from": "19", "to": "1"}, {"arrows": "to", "from": "1", "to": "20"}, {"arrows": "to", "from": "1", "to": "21"}, {"arrows": "to", "from": "1", "to": "22"}, {"arrows": "to", "from": "1", "to": "23"}, {"arrows": "to", "from": "1", "to": "24"}, {"arrows": "to", "from": "1", "to": "25"}, {"arrows": "to", "from": "1", "to": "26"}, {"arrows": "to", "from": "1", "to": "27"}, {"arrows": "to", "from": "1", "to": "28"}, {"arrows": "to", "from": "29", "to": "1"}, {"arrows": "to", "from": "30", "to": "1"}, {"arrows": "to", "from": "31", "to": "1"}, {"arrows": "to", "from": "32", "to": "1"}, {"arrows": "to", "from": "33", "to": "1"}, {"arrows": "to", "from": "34", "to": "1"}, {"arrows": "to", "from": "35", "to": "1"}, {"arrows": "to", "from": "36", "to": "1"}, {"arrows": "to", "from": "37", "to": "1"}, {"arrows": "to", "from": "38", "to": "1"}, {"arrows": "to", "from": "1", "to": "39"}, {"arrows": "to", "from": "1", "to": "40"}, {"arrows": "to", "from": "1", "to": "41"}, {"arrows": "to", "from": "1", "to": "42"}, {"arrows": "to", "from": "1", "to": "43"}, {"arrows": "to", "from": "1", "to": "44"}, {"arrows": "to", "from": "1", "to": "45"}, {"arrows": "to", "from": "1", "to": "46"}, {"arrows": "to", "from": "1", "to": "47"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": false, "solver": "barnesHut", "stabilization": {"enabled": true, "fit": true}}, "interaction": {"multiselect": true, "selectable": true, "dragNodes": true, "dragView": true, "zoomView": true, "navigationButtons": true}, "edges": {"color": {"inherit": true}, "smooth": {"type": "continuous"}}, "nodes": {"fixed": {"x": false, "y": false}, "shape": "dot", "size": 10, "borderWidth": 0, "font": {"size": 6, "align": "middle"}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

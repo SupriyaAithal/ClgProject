@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Feedback Form</title>
+    <style>
+        body {
+            font-family: 'Montserrat';
+            background-color: #f5f7fa;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-section {
+            display: none;
+        }
+        .form-section.active {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="number"], select, textarea, input[type="range"] {
+            font-family: "Montserrat";
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .navigation-buttons button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .navigation-buttons button:disabled {
+            background-color: #ddd;
+            cursor: not-allowed;
+        }
+
+        /* Style for form section */
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        /* Style for form group */
+        .form-group {
+            margin-bottom: 30px;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        /* Style for slider */
+        .slider {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Style for the description below the sliders */
+        .slider-description {
+            margin-top: 5px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Make label text more readable */
+        label {
+            font-size: 16px;
+            line-height: 1.6;
+            font-weight: normal;
+            display: block;
+            color: #333;
+        }
+
+        /* Output value next to the slider */
+        output {
+            margin-left: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        /* Style for the h2 heading */
+        h2 {
+            color: #4CAF50;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Overall container padding */
+        .container {
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Overall container */
+        .container {
+            max-width: 800px;  /* Set a maximum width to prevent overflow */
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;  /* Ensures no content overflows */
+        }
+
+        /* Style for form section */
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        /* Style for form group */
+        .form-group {
+            margin-bottom: 30px;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            overflow: hidden;  /* Ensures no inner content overflows */
+        }
+
+        /* Style for slider */
+        .slider {
+            width: 100%;  /* Full-width slider */
+            margin-top: 10px;
+        }
+
+        /* Style for the description below the sliders */
+        .slider-description {
+            margin-top: 5px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Make label text more readable */
+        label {
+            font-size: 16px;
+            line-height: 1.6;
+            font-weight: normal;
+            display: block;
+            color: #333;
+        }
+
+        /* Output value next to the slider */
+        output {
+            margin-left: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        /* Style for the h2 heading */
+        h2 {
+            color: #4CAF50;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Ensures everything fits well */
+        body, html {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+    </style>
+</head>
+<body>
+
+
+<div class="container">
+    <h1>User Feedback Form</h1>
+
+    <form id="feedback-form">
+        <div id="section-1" class="form-section active">
+        <!-- Section 1: Identity Data -->
+            <h2>1. Identity Data</h2>
+
+            <!-- Experience with Computers -->
+            <div class="form-group">
+                <label for="experience-computer">Experience with Computers (Years)</label>
+                <select id="experience-computer" name="experience_computer">
+                    <option value="0">No Experience</option>
+                    <option value="1">Less than 1 year</option>
+                    <option value="2">2 years</option>
+                    <option value="4">2-5 years</option>
+                    <option value="4">5-10 years</option>
+                    <option value="4">More than 10 years</option>
+                </select>
+            </div>
+
+            <!-- Experience with Bayesian Networks -->
+            <div class="form-group">
+                <label for="experience-bayesian-network">Experience with Bayesian Networks (Years)</label>
+                <select id="experience-bayesian-network" name="experience_bayesian_network">
+                    <option value="0">No Experience</option>
+                    <option value="1">Less than 1 year</option>
+                    <option value="2">2 years</option>
+                    <option value="4">2-5 years</option>
+                    <option value="4">5-10 years</option>
+                    <option value="4">More than 10 years</option>
+                </select>
+            </div>
+
+            <!-- Experience with Clinical Practice -->
+            <div class="form-group">
+                <label for="experience-clinical-practice">Experience with Clinical Practice (Years)</label>
+                <select id="experience-clinical-practice" name="experience_clinical_practice">
+                    <option value="0">No Experience</option>
+                    <option value="1">Less than 1 year</option>
+                    <option value="2">2 years</option>
+                    <option value="4">2-5 years</option>
+                    <option value="4">5-10 years</option>
+                    <option value="4">More than 10 years</option>
+                </select>
+            </div>
+
+            <!-- Experience with Chatbots -->
+            <div class="form-group">
+                <label for="experience-chatbot">Experience with Chatbots (Years)</label>
+                <select id="experience-chatbot" name="experience_chatbot">
+                    <option value="0">No Experience</option>
+                    <option value="1">Less than 1 year</option>
+                    <option value="2">2 years</option>
+                    <option value="4">2-5 years</option>
+                    <option value="4">5-10 years</option>
+                    <option value="4">More than 10 years</option>
+                </select>
+            </div>
+
+            <!-- Age -->
+            <div class="form-group">
+                <label for="age">Age</label>
+                <select id="age" name="age">
+                    <option value="1">Less than 11 years</option>
+                    <option value="2">11-20 years</option>
+                    <option value="4">21-30 years</option>
+                    <option value="4">31-40 years</option>
+                    <option value="4">41-50 years</option>
+                    <option value="6">51-60 years</option>
+                    <option value="7">61-70 years</option>
+                    <option value="8">More than 70 years</option>
+                </select>
+            </div>
+
+            <!-- Other Relevant Information -->
+            <!-- <div class="form-group">
+                <label for="other-relevant-info">Other Relevant Information (Optional)</label>
+                <textarea id="other-relevant-info" name="other_relevant_info" rows="4" placeholder="Other basic information that you think might be relevant to this study. Skip if none."></textarea>
+            </div> -->
+        </div>
+
+
+        <!-- Section 2: General Statement -->
+        <div id="section-2" class="form-section">
+            <h2>2. General Statement</h2>
+            <!-- General Experience -->
+            <div class="form-group">
+                <label for="general-statement">How would you describe your overall experience with the app?</label>
+                <textarea id="general-statement" name="general_statement" rows="4" placeholder="Share your general thoughts and feelings about using the app..."></textarea>
+            </div>
+
+            <!-- Memorable Moments -->
+            <div class="form-group">
+                <label for="trigger-questions">Were there any features you found particularly helpful or essential?</label>
+                <textarea id="trigger-questions" name="trigger_questions" rows="4" placeholder="Write about any specific moments or interactions that were memorable..."></textarea>
+            </div>
+
+            <!-- Additional Question 2: Challenges or Frustrations -->
+            <div class="form-group">
+                <label for="challenges">Did you experience any issues or challenges while using the tool? What caused them? </label>
+                <textarea id="challenges" name="challenges" rows="4" placeholder="Describe any challenges or frustrations you encountered..."></textarea>
+            </div>
+
+            <!-- Additional Question 4: Ease of Use -->
+            <div class="form-group">
+                <label for="ease-of-use">How was your experience navigating the app? Was it easy and intuitive? </label>
+                <textarea id="ease-of-use" name="ease_of_use" rows="4" placeholder="Describe your experience with the app's ease of use and navigation..."></textarea>
+            </div>
+
+            
+        </div>
+
+        <!-- Section 3: NASA TLX (Adapted for Software Evaluation) -->
+        <div id="section-3" class="form-section">
+            <h2>3. NASA TLX Assessment</h2>
+
+            <!-- Mental Demand -->
+            <div class="form-group">
+                <label for="mental-demand">
+                    <!-- <strong>Mental Demand:</strong>  -->
+                    How mentally challenging was using the app? (Was it difficult to understand or did it require a lot of concentration?)
+                </label>
+                <input type="range" id="mental-demand" name="mental_demand" min="1" max="7" value="4" class="slider" oninput="this.nextElementSibling.value = this.value">
+                <output>4</output>
+                <p class="slider-description">Low demand (1) <span style="float: right;">High demand (7)</span></p>
+            </div>
+           
+            <!-- Physical Demand -->
+            <div class="form-group">
+                <label for="physical-demand">
+                    <!-- <strong>Physical Demand:</strong>  -->
+                    How physically demanding was using the app? (Did you have to exert physical effort like extensive clicking, typing, or moving?)
+                </label>
+                <input type="range" id="physical-demand" name="physical_demand" min="1" max="7" value="4" class="slider" oninput="this.nextElementSibling.value = this.value">
+                <output>4</output>
+                <p class="slider-description">Low effort (1) <span style="float: right;">High effort (7)</span></p>
+            </div>
+            <!-- Temporal Demand -->
+            <div class="form-group">
+                <label for="temporal-demand">
+                    <!-- <strong>Temporal Demand:</strong>  -->
+                    How pressured or rushed did you feel while using the app? (Did you feel like you needed more time to complete tasks?)
+                </label>
+                <input type="range" id="temporal-demand" name="temporal_demand" min="1" max="7" value="4" class="slider" oninput="this.nextElementSibling.value = this.value">
+                <output>4</output>
+                <p class="slider-description">Not rushed (1) <span style="float: right;">Highly rushed (7)</span></p>
+            </div>
+
+            <!-- Performance -->
+            <div class="form-group">
+                <label for="performance">
+                    <!-- <strong>Performance:</strong>  -->
+                    How satisfied are you with your performance in using the app? (Do you feel you accomplished what you intended to?)
+                </label>
+                <input type="range" id="performance" name="performance" min="1" max="7" value="4" class="slider" oninput="this.nextElementSibling.value = this.value">
+                <output>4</output>
+                <p class="slider-description">Very dissatisfied (1) <span style="float: right;">Very satisfied (7)</span></p>
+            </div>
+
+            <!-- Effort -->
+            <div class="form-group">
+                <label for="effort">
+                    <!-- <strong>Effort:</strong>  -->
+                    How much effort did you put into using the app? (Did it take a lot of work to complete your tasks?)
+                </label>
+                <input type="range" id="effort" name="effort" min="1" max="7" value="4" class="slider" oninput="this.nextElementSibling.value = this.value">
+                <output>4</output>
+                <p class="slider-description">Low effort (1) <span style="float: right;">High effort (7)</span></p>
+            </div>
+            <!-- Frustration -->
+            <div class="form-group">
+                <label for="frustration">
+                    <!-- <strong>Frustration:</strong>  -->
+                    How frustrated or stressed did you feel while using the app? (Did anything make you feel irritated or stressed?)
+                </label>
+                <input type="range" id="frustration" name="frustration" min="1" max="7" value="4" class="slider" oninput="this.nextElementSibling.value = this.value">
+                <output>4</output>
+                <p class="slider-description">Not frustrated (1) <span style="float: right;">Highly frustrated (7)</span></p>
+            </div>
+        </div>
+
+
+        <div id="section-4" class="form-section">
+            <!-- Section 4: Open Feedback -->
+            <h2>4. Open Feedback</h2>
+
+            <div class="form-group">
+                <label for="useful-feature">What features would you like to see in future updates?</label>
+                <textarea id="useful-feature" name="useful_feature" rows="2" placeholder="What feature would be useful to have?"></textarea>
+            </div>
+
+            <!-- Strengths and Weaknesses -->
+            <div class="form-group">
+                <label for="strengths">During modelling, what aspects of the app help you most to construct bayesian network?</label>
+                <textarea id="strengths" name="strengths" rows="4" placeholder="Please describe your experience, which parts of the app that are most helpful to you..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="weaknesses">During modelling, are there any features or areas of the app that make your work harder or cause frustration?</label>
+                <textarea id="weaknesses" name="weaknesses" rows="4" placeholder="Please describe any parts of the app that could be improved..."></textarea>
+            </div>
+
+
+            <div class="form-group">
+                <label for="general-feedback">General Feedback</label>
+                <textarea id="general-feedback" name="general_feedback" rows="4" placeholder="Any additional comments or feedback that might be useful for the app and future usage?"></textarea>
+            </div>
+        </div>
+
+        
+        <!-- Navigation Buttons -->
+        <div class="navigation-buttons">
+            <button type="button" id="prevBtn" onclick="nextPrev(-1)" disabled>Back</button>
+            <button type="button" id="nextBtn" onclick="nextPrev(1)">Next</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    let currentSection = 1;
+
+    function showSection(n) {
+        // Hide all sections
+        const sections = document.querySelectorAll('.form-section');
+        sections.forEach((section) => {
+            section.classList.remove('active');
+        });
+
+        // Show the current section
+        document.getElementById('section-' + n).classList.add('active');
+
+        // Enable/disable navigation buttons
+        document.getElementById('prevBtn').disabled = (n === 1);
+        document.getElementById('nextBtn').innerText = (n === sections.length) ? 'Submit' : 'Next';
+    }
+
+    function nextPrev(n) {
+        // Adjust the current section number
+        currentSection += n;
+
+        // If we are at the end, submit the form (you can add form submission logic here)
+        if (currentSection > document.querySelectorAll('.form-section').length) {
+            alert('Feedback submitted!');
+            submitFeedbackForm();
+            return false;
+        }
+
+        // Otherwise, show the correct section
+        showSection(currentSection);
+    }
+
+    // Initialize by showing the first section
+    showSection(currentSection);
+
+//     function validateRanks() {
+//     const ranks = [
+//         document.getElementById('gif-rank-1').value,
+//         document.getElementById('gif-rank-2').value,
+//         document.getElementById('gif-rank-3').value
+//     ];
+
+//     const duplicates = ranks.filter((value, index, self) => self.indexOf(value) !== index && value !== "");
+
+//     if (duplicates.length > 0) {
+//         alert('You cannot select the same rank for multiple GIFs. Please ensure each GIF has a unique rank.');
+        
+//         // Reset all select elements to avoid issues
+//         ranks.forEach((rank, index) => {
+//             if (duplicates.includes(rank)) {
+//                 document.getElementById(`gif-rank-${index + 1}`).value = '';
+//             }
+//         });
+//     }
+// }
+
+    function submitFeedbackForm() {
+
+        const experienceComputer = document.getElementById('experience-computer').value
+        const experienceBayesianNetwork = document.getElementById('experience-bayesian-network').value
+        const experienceClinicalPractice = document.getElementById('experience-clinical-practice').value
+        const experienceChatbot = document.getElementById('experience-chatbot').value
+        const age = document.getElementById('age').value
+
+        // Grab all the form values
+        const generalStatement = document.getElementById('general-statement').value;
+        const triggerQuestions = document.getElementById('trigger-questions').value;
+        const challenges = document.getElementById('challenges').value;
+        const easeOfUse = document.getElementById('ease-of-use').value;
+
+         // Grab all the form values
+        const mental_demand = document.getElementById("mental-demand").value;
+        const physical_demand = document.getElementById("physical-demand").value;
+        const temporal_demand = document.getElementById("temporal-demand").value;
+        const performance = document.getElementById("performance").value;
+        const effort = document.getElementById("effort").value;
+        const frustration = document.getElementById("frustration").value;
+
+        // Optional: Grab GIF rankings if applicable
+        // const gifRank1 = document.getElementById('gif-rank-1') ? document.getElementById('gif-rank-1').value : null;
+        // const gifRank2 = document.getElementById('gif-rank-2') ? document.getElementById('gif-rank-2').value : null;
+        // const gifRank3 = document.getElementById('gif-rank-3') ? document.getElementById('gif-rank-3').value : null;
+
+        const usefulFeature = document.getElementById('useful-feature').value;
+        const strengths = document.getElementById('strengths').value;
+        const weaknesses = document.getElementById('weaknesses').value;
+        const secondGeneralFeedback = document.getElementById('general-feedback').value;
+
+        // Create an object with the form data
+        const formData = {
+            experience_computer: experienceComputer,
+            experience_bayesian_network: experienceBayesianNetwork,
+            experience_clinical_practice: experienceClinicalPractice,
+            experience_chatbot: experienceChatbot,
+            age: age,
+            general_statement: generalStatement,
+            trigger_questions: triggerQuestions,
+            challenges: challenges,
+            ease_of_use: easeOfUse,
+            mental_demand: mental_demand,
+            physical_demand: physical_demand,
+            temporal_demand: temporal_demand,
+            performance: performance,
+            effort: effort,
+            frustration: frustration,
+            // gif_rank_1: gifRank1,
+            // gif_rank_2: gifRank2,
+            // gif_rank_3: gifRank3,
+            useful_feature: usefulFeature,
+            strengths: strengths,
+            weaknesses: weaknesses,
+            second_general_feedback: secondGeneralFeedback,
+        };
+
+        // Send the form data to the Flask API using fetch
+        fetch('/submit-feedback', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData), // Convert form data to JSON string
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                alert('Thank you for your feedback!');
+                window.location.href='/';
+            } else {
+                alert('There was an issue submitting your feedback: ' + data.message);
+            }
+        })
+        .catch(error => {
+            alert('An error occurred: ' + error.message);
+        });
+    }
+
+</script>
+
+</body>
+</html>

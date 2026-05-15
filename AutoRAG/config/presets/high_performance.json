@@ -1,0 +1,15 @@
+{
+  "technology": "faiss",
+  "distance_metric": "cosine",
+  "technology_params": {
+    "index_type": "HNSW32",
+    "enable_gpu": true
+  },
+  "enable_parallel_indexing": true,
+  "index_batch_size": 2000,
+  "search_timeout_seconds": 30,
+  "enable_quality_monitoring": true,
+  "auto_rebuild_threshold": 0.15,
+  "enable_backup": true,
+  "backup_frequency_hours": 24
+}

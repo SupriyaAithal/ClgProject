@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<smile version="1.0" id="Laryngeal Cancer.json" numsamples="10000" discsamples="10000">
+  <nodes>
+    <cpt id="Alcohol_Consumption_2">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Chronic_Inflammation_3">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Family_History_of_Laryngeal_Cancer_4">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Gastroesophageal_Reflux_Disease_GERD_5">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Human_Papillomavirus_HPV_Infection_6">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Occupational_Exposure_to_Carcinogens_7">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Poor_Diet_and_Nutrition_8">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Radiation_Exposure_9">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Smoking_10">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Anxiety_Disorders_20">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Asthma_21">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Chronic_Obstructive_Pulmonary_Disease_COPD_23">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Depression_24">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Diabetes_Mellitus_25">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Gastroesophageal_Reflux_Disease_GERD_26">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Heart_Disease_27">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Hypertension_28">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Laryngeal_Cancer_1">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Chronic_Inflammation_3 Family_History_of_Laryngeal_Cancer_4 Gastroesophageal_Reflux_Disease_GERD_5 Human_Papillomavirus_HPV_Infection_6 Occupational_Exposure_to_Carcinogens_7 Poor_Diet_and_Nutrition_8 Radiation_Exposure_9 Smoking_10 Alcohol_Consumption_2</parents>
+      <probabilities>0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Acoustic_Analysis_11">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Biopsy_12">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Blood_Tests_13">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Endoscopy_14">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Imaging_Tests_15">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Laryngeal_Electromyography_LEMG_16">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Laryngoscopy_17">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Nasopharyngoscopy_18">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Stroboscopy_19">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Chemotherapy_29">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Endoscopic_Surgery_30">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Laser_Surgery_31">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Organ_Preservation_32">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Pain_Management_33">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Radiation_Therapy_34">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Speech_Therapy_35">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Surgery_36">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Targeted_Therapy_37">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_1</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+  </nodes>
+  <extensions>
+    <genie version="1.0" app="GeNIe" name="Laryngeal Cancer.json">
+      <node id="Alcohol_Consumption_2">
+        <name>Alcohol_Consumption</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>192 15 337 210</position>
+      </node>
+      <node id="Chronic_Inflammation_3">
+        <name>Chronic_Inflammation</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>197 -76 347 124</position>
+      </node>
+      <node id="Family_History_of_Laryngeal_Cancer_4">
+        <name>Family_History_of_Laryngeal_Cancer</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>128 -76 348 194</position>
+      </node>
+      <node id="Gastroesophageal_Reflux_Disease_GERD_5">
+        <name>Gastroesophageal_Reflux_Disease_GERD</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-174 -74 56 206</position>
+      </node>
+      <node id="Human_Papillomavirus_HPV_Infection_6">
+        <name>Human_Papillomavirus_HPV_Infection</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-146 -111 74 159</position>
+      </node>
+      <node id="Occupational_Exposure_to_Carcinogens_7">
+        <name>Occupational_Exposure_to_Carcinogens</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-76 -112 154 168</position>
+      </node>
+      <node id="Poor_Diet_and_Nutrition_8">
+        <name>Poor_Diet_and_Nutrition</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-11 -134 154 81</position>
+      </node>
+      <node id="Radiation_Exposure_9">
+        <name>Radiation_Exposure</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>30 -106 170 84</position>
+      </node>
+      <node id="Smoking_10">
+        <name>Smoking</name>
+        <interior color="FFFFFF"/>
+        <outline color="FFFFFF"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>75 -88 160 47</position>
+      </node>
+      <node id="Anxiety_Disorders_20">
+        <name>Anxiety_Disorders</name>
+        <interior color="bf5513"/>
+        <outline color="bf5513"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-273 -111 -138 74</position>
+      </node>
+      <node id="Asthma_21">
+        <name>Asthma</name>
+        <interior color="bf5513"/>
+        <outline color="bf5513"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-321 -95 -241 35</position>
+      </node>
+      <node id="Chronic_Obstructive_Pulmonary_Disease_COPD_23">
+        <name>Chronic_Obstructive_Pulmonary_Disease_COPD</name>
+        <interior color="bf5513"/>
+        <outline color="bf5513"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-373 170 -113 480</position>
+      </node>
+      <node id="Depression_24">
+        <name>Depression</name>
+        <interior color="bf5513"/>
+        <outline color="bf5513"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-358 133 -258 283</position>
+      </node>
+      <node id="Diabetes_Mellitus_25">
+        <name>Diabetes_Mellitus</name>
+        <interior color="bf5513"/>
+        <outline color="bf5513"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-350 86 -215 271</position>
+      </node>
+      <node id="Gastroesophageal_Reflux_Disease_GERD_26">
+        <name>Gastroesophageal_Reflux_Disease_GERD</name>
+        <interior color="bf5513"/>
+        <outline color="bf5513"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-340 40 -110 320</position>
+      </node>
+      <node id="Heart_Disease_27">
+        <name>Heart_Disease</name>
+        <interior color="bf5513"/>
+        <outline color="bf5513"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-327 -10 -212 155</position>
+      </node>
+      <node id="Hypertension_28">
+        <name>Hypertension</name>
+        <interior color="bf5513"/>
+        <outline color="bf5513"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-302 -46 -192 114</position>
+      </node>
+      <node id="Laryngeal_Cancer_1">
+        <name>Laryngeal_Cancer</name>
+        <interior color="FFFFFF"/>
+        <outline color="FFFFFF"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-2 40 128 220</position>
+      </node>
+      <node id="Acoustic_Analysis_11">
+        <name>Acoustic_Analysis</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-228 142 -93 327</position>
+      </node>
+      <node id="Biopsy_12">
+        <name>Biopsy</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-230 190 -150 320</position>
+      </node>
+      <node id="Blood_Tests_13">
+        <name>Blood_Tests</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-208 255 -103 410</position>
+      </node>
+      <node id="Endoscopy_14">
+        <name>Endoscopy</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>153 196 248 341</position>
+      </node>
+      <node id="Imaging_Tests_15">
+        <name>Imaging_Tests</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>107 198 222 363</position>
+      </node>
+      <node id="Laryngeal_Electromyography_LEMG_16">
+        <name>Laryngeal_Electromyography_LEMG</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-99 217 106 472</position>
+      </node>
+      <node id="Laryngoscopy_17">
+        <name>Laryngoscopy</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-38 211 72 371</position>
+      </node>
+      <node id="Nasopharyngoscopy_18">
+        <name>Nasopharyngoscopy</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>17 246 152 431</position>
+      </node>
+      <node id="Stroboscopy_19">
+        <name>Stroboscopy</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>63 249 168 404</position>
+      </node>
+      <node id="Chemotherapy_29">
+        <name>Chemotherapy</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>0 0 110 160</position>
+      </node>
+      <node id="Endoscopic_Surgery_30">
+        <name>Endoscopic_Surgery</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>0 0 140 190</position>
+      </node>
+      <node id="Laser_Surgery_31">
+        <name>Laser_Surgery</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>0 0 115 165</position>
+      </node>
+      <node id="Organ_Preservation_32">
+        <name>Organ_Preservation</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>0 0 140 190</position>
+      </node>
+      <node id="Pain_Management_33">
+        <name>Pain_Management</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>0 0 125 175</position>
+      </node>
+      <node id="Radiation_Therapy_34">
+        <name>Radiation_Therapy</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>0 0 135 185</position>
+      </node>
+      <node id="Speech_Therapy_35">
+        <name>Speech_Therapy</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>0 0 120 170</position>
+      </node>
+      <node id="Surgery_36">
+        <name>Surgery</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>0 0 85 135</position>
+      </node>
+      <node id="Targeted_Therapy_37">
+        <name>Targeted_Therapy</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>0 0 130 180</position>
+      </node>
+    </genie>
+  </extensions>
+</smile>

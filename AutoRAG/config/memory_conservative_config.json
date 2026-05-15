@@ -1,0 +1,31 @@
+{
+  "chunking": {
+    "chunk_size": 256,
+    "chunk_overlap": 50,
+    "min_chunk_length": 20,
+    "max_chunk_length": 2048,
+    "min_content_ratio": 0.15,
+    "enable_validation": true,
+    "enable_deduplication": true
+  },
+  "embedding": {
+    "batch_size": 8,
+    "max_retries": 2,
+    "retry_delay": 2.0,
+    "retry_backoff": 3.0,
+    "enable_caching": true,
+    "memory_warning_threshold": 70.0,
+    "memory_critical_threshold": 85.0,
+    "max_model_cache_size": 1,
+    "adaptive_batch_size_min": 4,
+    "adaptive_batch_size_max": 16
+  },
+  "vector_db": {
+    "enable_transactions": true,
+    "max_backup_files": 3,
+    "collection_timeout": 15,
+    "batch_insert_size": 50
+  },
+  "log_level": "DEBUG",
+  "enable_monitoring": true
+}

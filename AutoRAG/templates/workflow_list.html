@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block title %}All Workflows - AutoRAG{% endblock %}
+
+{% block extra_css %}
+<style>
+.workflow-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border-left: 4px solid transparent;
+}
+
+.workflow-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    border-left-color: #00d1b2;
+}
+
+.workflow-card.completed {
+    border-left-color: #48c78e;
+}
+
+.workflow-card.running {
+    border-left-color: #3e8ed0;
+}
+
+.workflow-card.failed {
+    border-left-color: #f14668;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-badge.completed {
+    background: #48c78e;
+    color: white;
+}
+
+.status-badge.running {
+    background: #3e8ed0;
+    color: white;
+}
+
+.status-badge.failed {
+    background: #f14668;
+    color: white;
+}
+
+.status-badge.queued {
+    background: #ffe08a;
+    color: #947600;
+}
+
+.workflow-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.workflow-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.workflow-meta-item i {
+    color: #00d1b2;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: #dbdbdb;
+    margin-bottom: 1rem;
+}
+
+.badge-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+.mini-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    background: #f5f5f5;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: #4a4a4a;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="columns is-centered">
+        <div class="column is-10">
+            <!-- Header -->
+            <div class="level mb-5">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div>
+                            <h1 class="title is-3">
+                                <span class="icon has-text-primary">
+                                    <i class="fas fa-list-check"></i>
+                                </span>
+                                All Workflows
+                            </h1>
+                            <p class="subtitle is-6 has-text-grey">View and manage your model comparison workflows</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons">
+                            <a href="{{ url_for('model_comparison_home') }}" class="button is-primary">
+                                <span>New Workflow</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workflows List -->
+            {% if workflows and workflows|length > 0 %}
+                <div class="box" style="padding: 1rem;">
+                    <p class="has-text-grey mb-3">
+                        <strong>{{ workflows|length }}</strong> workflow{{ 's' if workflows|length != 1 else '' }} found
+                    </p>
+                </div>
+
+                {% for workflow in workflows %}
+                <div class="workflow-card {{ workflow.status }}"
+                     onclick="window.location.href='{{ url_for('workflow_results_page', workflow_id=workflow.id) }}'">
+                    <div class="is-flex is-justify-content-space-between is-align-items-start">
+                        <div class="is-flex-grow-1">
+                            <div class="is-flex is-align-items-center mb-2 is-flex-wrap-wrap">
+                                <code class="mr-3" style="font-size: 0.9rem; background: #f5f5f5; padding: 0.25rem 0.5rem; border-radius: 4px;">
+                                    {{ workflow.id[:16] }}...
+                                </code>
+                                <span class="status-badge {{ workflow.status }}">
+                                    {% if workflow.status == 'completed' %}
+                                        <i class="fas fa-check-circle mr-1"></i>
+                                    {% elif workflow.status == 'running' %}
+                                        <i class="fas fa-spinner fa-pulse mr-1"></i>
+                                    {% elif workflow.status == 'failed' %}
+                                        <i class="fas fa-times-circle mr-1"></i>
+                                    {% else %}
+                                        <i class="fas fa-clock mr-1"></i>
+                                    {% endif %}
+                                    {{ workflow.status|capitalize }}
+                                </span>
+
+                                <!-- Warning labels for missing/deleted documents -->
+                                {% if workflow.has_missing_documents %}
+                                <span class="tag is-warning ml-2" title="One or more uploaded documents referenced by this workflow were deleted from disk">
+                                    <span class="icon is-small">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </span>
+                                    <span>Missing Documents</span>
+                                </span>
+                                {% elif workflow.has_deleted_documents %}
+                                <span class="tag is-warning ml-2" title="{{ workflow.deleted_documents_count }} document(s) from this workflow have been deleted from the document management system">
+                                    <span class="icon is-small">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </span>
+                                    <span>{{ workflow.deleted_documents_count }} Doc{{ 's' if workflow.deleted_documents_count != 1 else '' }} Deleted</span>
+                                </span>
+                                {% endif %}
+                            </div>
+
+                            <div class="workflow-meta">
+                                <div class="workflow-meta-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>{{ workflow.created_at[:10] if workflow.created_at else 'N/A' }}</span>
+                                </div>
+                                <div class="workflow-meta-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>
+                                        {% if workflow.duration %}
+                                            {% set minutes = (workflow.duration // 60)|int %}
+                                            {% set seconds = (workflow.duration % 60)|round(0)|int %}
+                                            {% if minutes > 0 %}{{ minutes }}m {{ seconds }}s{% else %}{{ seconds }}s{% endif %}
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </span>
+                                </div>
+                                <div class="workflow-meta-item">
+                                    <i class="fas fa-file-upload"></i>
+                                    <span>{{ workflow.uploaded_files|length }} document{{ 's' if workflow.uploaded_files|length != 1 else '' }}</span>
+                                </div>
+                            </div>
+
+                            {% if workflow.chunking_methods or workflow.embedding_models %}
+                            <div class="badge-group">
+                                {% for method in workflow.chunking_methods %}
+                                    <span class="mini-badge">
+                                        <i class="fas fa-scissors"></i> {{ method }}
+                                    </span>
+                                {% endfor %}
+                                {% for model in workflow.embedding_models %}
+                                    <span class="mini-badge">
+                                        <i class="fas fa-brain"></i> {{ model }}
+                                    </span>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="buttons">
+                            <a href="{{ url_for('workflow_results_page', workflow_id=workflow.id) }}"
+                               class="button is-small is-info"
+                               title="View details"
+                               onclick="event.stopPropagation();">
+                                <span class="icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </span>
+                                <span>Details</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+            {% else %}
+                <!-- Empty State -->
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h2 class="title is-4 has-text-grey-light">No workflows yet</h2>
+                    <p class="subtitle is-6 has-text-grey">Create your first workflow to get started</p>
+                    <a href="{{ url_for('model_comparison_home') }}" class="button is-primary is-medium mt-4">
+                        <span>Create Workflow</span>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Error - AutoRAG{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 3rem 1.5rem;">
+    <div class="columns is-centered">
+        <div class="column is-8-tablet is-6-desktop">
+            <div class="has-text-centered">
+                <div class="mb-4">
+                    <span class="icon is-large">
+                        <i class="fas fa-exclamation-triangle has-text-danger" style="font-size: 5rem;"></i>
+                    </span>
+                </div>
+                
+                <h1 class="title is-2 has-text-danger mb-3">Oops! Something went wrong</h1>
+                
+                <div class="notification is-danger">
+                    <h5 class="title is-5">
+                        <span class="icon">
+                            <i class="fas fa-bug"></i>
+                        </span>
+                        <span>Error Details</span>
+                    </h5>
+                    <p>{{ error_message or "An unexpected error occurred. Please try again." }}</p>
+                </div>
+                
+                <div class="mt-4">
+                    <a href="{{ url_for('index') }}" class="button is-primary mr-3">
+                        <span class="icon">
+                            <i class="fas fa-home"></i>
+                        </span>
+                        <span>Go Home</span>
+                    </a>
+                    <button class="button is-light" onclick="history.back()">
+                        <span class="icon">
+                            <i class="fas fa-arrow-left"></i>
+                        </span>
+                        <span>Go Back</span>
+                    </button>
+                </div>
+                
+                {% if error_code %}
+                <div class="mt-4">
+                    <small class="has-text-grey">Error Code: {{ error_code }}</small>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

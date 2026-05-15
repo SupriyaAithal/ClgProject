@@ -1,0 +1,36 @@
+{
+  "active_technology": "faiss",
+  "fallback_order": [
+    "faiss",
+    "chromadb"
+  ],
+  "performance_thresholds": {
+    "search_latency_ms": 100,
+    "memory_usage_mb": 1000,
+    "min_accuracy": 0.95
+  },
+  "auto_switch": {
+    "enabled": true,
+    "performance_degradation_threshold": 0.2,
+    "check_interval_seconds": 300
+  },
+  "technologies": {
+    "chromadb": {
+      "enabled": true,
+      "primary": true
+    },
+    "faiss": {
+      "enabled": true,
+      "preferred_for_search": true
+    },
+    "qdrant": {
+      "enabled": false
+    },
+    "weaviate": {
+      "enabled": false
+    },
+    "milvus": {
+      "enabled": false
+    }
+  }
+}

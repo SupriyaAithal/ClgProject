@@ -1,0 +1,133 @@
+{
+    "nodes": [
+        {
+            "id": "1",
+            "name": "Liver Diseases",
+            "node_type": "Condition",
+            "description": "Liver Diseases",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 23,
+            "y": -122,
+            "color": "#FFFFFF"
+        },
+        {
+            "id": "2",
+            "name": "Hepatitis",
+            "node_type": "Diseases Classification",
+            "description": "inflammation of the liver, often caused by a viral infection.",
+            "cpd": {
+                "state_labels": [
+                    "Acute Hepatitis",
+                    "Chronic Hepatitis"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [],
+                "state_labels_description": [
+                    "A sudden inflammation of the liver that lasts for a short period of time, typically lasting less than 6 months. It can be caused by various viral infections such as Hepatitis A, B, C, D, and E.",
+                    "A long-term inflammation of the liver that lasts for more than 6 months. It can be caused by viral infections such as Hepatitis B and C, autoimmune diseases, or alcohol abuse."
+                ]
+            },
+            "x": -116,
+            "y": -1
+        },
+        {
+            "id": "3",
+            "name": "Cirrhosis",
+            "node_type": "Diseases Classification",
+            "description": "a late-stage liver disease in which healthy liver tissue is replaced with scar tissue.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -61,
+            "y": 37
+        },
+        {
+            "id": "4",
+            "name": "Fatty Liver Disease",
+            "node_type": "Diseases Classification",
+            "description": "a condition in which fat builds up in the liver, leading to inflammation and damage.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 21,
+            "y": 17
+        },
+        {
+            "id": "5",
+            "name": "Liver Cancer",
+            "node_type": "Diseases Classification",
+            "description": "abnormal cell growth in the liver, which can be malignant or benign.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 80,
+            "y": 14
+        },
+        {
+            "id": "6",
+            "name": "Liver Failure",
+            "node_type": "Diseases Classification",
+            "description": "the inability of the liver to perform its normal functions, often resulting from severe liver damage.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 141,
+            "y": 8
+        }
+    ],
+    "edges": [
+        [
+            "1",
+            "2"
+        ],
+        [
+            "1",
+            "3"
+        ],
+        [
+            "1",
+            "4"
+        ],
+        [
+            "1",
+            "5"
+        ],
+        [
+            "1",
+            "6"
+        ]
+    ]
+}

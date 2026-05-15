@@ -1,0 +1,3327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientist Interface - AutoRAG</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+        /* Navbar styling */
+        .navbar.is-primary {
+            background: linear-gradient(135deg, #00d1b2 0%, #00947e 100%);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-item, .navbar-link {
+            color: white !important;
+        }
+
+        .navbar-item:hover, .navbar-link:hover {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+        }
+
+        .navbar-burger {
+            color: white;
+        }
+
+        .navbar-burger span {
+            background-color: white;
+        }
+
+        .mode-indicator {
+            pointer-events: none;
+        }
+
+        .mode-indicator .tag {
+            border-radius: 999px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            padding: 0.4rem 0.75rem;
+        }
+
+        .mode-indicator .icon {
+            margin-right: 0.35rem;
+        }
+
+        .scientist-mode-tag {
+            background-color: #e6fffa;
+            color: #006e62;
+            border: 1px solid #7fe9dc;
+        }
+
+        /* Icon-text alignment */
+        .icon-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Card layout fixes */
+        .interface-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .method-card, .model-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .method-card .card-content, .model-card .card-content {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        /* File item layout */
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .file-item .file-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-grow: 1;
+        }
+
+        .file-item .file-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Navbar dropdown fix */
+        .navbar-dropdown {
+            border-top: 2px solid #00d1b2;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-dropdown .navbar-item {
+            color: #4a4a4a !important;
+        }
+
+        .navbar-dropdown .navbar-item:hover {
+            background-color: #f5f5f5 !important;
+            color: #00d1b2 !important;
+        }
+
+        /* Mobile navbar fix */
+        @media screen and (max-width: 1023px) {
+            .navbar-menu {
+                background-color: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            }
+
+            .navbar-menu .navbar-item {
+                color: #4a4a4a !important;
+            }
+
+            .navbar-menu .navbar-item:hover {
+                background-color: #f5f5f5 !important;
+                color: #00d1b2 !important;
+            }
+        }
+
+        /* Responsive layout for PubMed horizontal container */
+        @media screen and (max-width: 768px) {
+            .pubmed-horizontal-container {
+                gap: 1rem;
+            }
+            
+            #queryExpansionSection {
+                width: 100%;
+            }
+
+            #pubmedResults {
+                width: 100%;
+            }
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #00d1b2 0%, #00947e 100%);
+        }
+
+        .main-container {
+            padding: 2rem 1.5rem;
+        }
+
+        .interface-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: none;
+            border: 1px solid #e5e5e5;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-header-custom {
+            background: #f8f9fa;
+            color: #333;
+            border-bottom: 2px solid #00d1b2;
+            padding: 0.875rem 1.5rem;
+            border-radius: 8px 8px 0 0;
+            margin: -1.5rem -1.5rem 1.25rem -1.5rem;
+        }
+
+        .card-header-custom h4 {
+            color: #333;
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .upload-area {
+            border: 2px dashed #00d1b2;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #f0fdf4 0%, #e6fffa 100%);
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: #00947e;
+            background: linear-gradient(135deg, #e6fffa 0%, #b2f5ea 100%);
+            transform: translateY(-2px);
+        }
+
+        .upload-area.dragover {
+            border-color: #00947e;
+            background: linear-gradient(135deg, #e6fffa 0%, #b2f5ea 100%);
+            transform: scale(1.02);
+        }
+
+        .upload-area .fa-cloud-upload-alt {
+            color: #00d1b2;
+        }
+
+        .file-list {
+            margin-top: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* Reduce bottom margin for workflow steps */
+        .workflow-step .interface-card:last-child {
+            margin-bottom: 0.5rem;
+        }
+
+        .file-item {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .file-item:hover {
+            border-color: #00d1b2;
+            box-shadow: 0 4px 12px rgba(0, 209, 178, 0.15);
+            transform: translateY(-2px);
+        }
+
+        #pubmedResultsList .file-item {
+            border-left: 4px solid #00d1b2;
+        }
+
+        #pubmedResultsList .file-item:hover {
+            border-left-color: #00947e;
+        }
+
+        .file-item .file-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .file-item .file-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-remove {
+            background: #f14668;
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-remove:hover {
+            background: #d63450;
+        }
+
+        .pubmed-section {
+            background: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Ensure PubMed input fields are aligned */
+        .pubmed-section .columns {
+            align-items: flex-start;
+        }
+
+        .pubmed-section .label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            min-height: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .pubmed-section .input,
+        .pubmed-section .select select {
+            height: 2.5rem;
+        }
+
+        .pubmed-section .select {
+            height: 2.5rem;
+        }
+
+        .pubmed-section .control {
+            display: flex;
+            align-items: stretch;
+        }
+
+        /* Modern Flexbox layout for PubMed sections */
+        .pubmed-horizontal-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        /* PubMed Results Section - Main Content */
+        #pubmedResults {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e5e5;
+            overflow: hidden;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        #pubmedResults:not(.hidden) {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        #pubmedResults .subtitle {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #00d1b2;
+        }
+
+        /* Query Expansion Section - Inline Panel */
+        #queryExpansionSection {
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e5e5;
+            overflow: hidden;
+            transition: opacity 0.4s ease, transform 0.4s ease, max-height 0.4s ease;
+            transform-origin: top;
+        }
+
+        #queryExpansionSection.hidden {
+            max-height: 0;
+            padding: 0;
+            margin: 0;
+            border: none;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        #queryExpansionSection:not(.hidden) {
+            animation: slideInRight 0.4s ease-out;
+            max-height: 2000px;
+        }
+
+        /* Fallback for browsers without animation support */
+        @supports not (animation: slideInRight) {
+            #pubmedResults {
+                grid-column: 1;
+            }
+        }
+
+        .status-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .progress-section {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .btn-start-workflow {
+            background: linear-gradient(135deg, #00d1b2 0%, #00947e 100%);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            color: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-start-workflow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 209, 178, 0.3);
+            color: white;
+        }
+
+        .btn-start-workflow:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .info-box {
+            background: transparent;
+            border: none;
+            border-left: 3px solid #00d1b2;
+            border-radius: 0;
+            padding: 0.75rem 0 0.75rem 1rem;
+            margin-bottom: 1.5rem;
+            margin-top: 0;
+        }
+
+        .info-box h6 {
+            color: #00d1b2;
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .info-box p {
+            color: #666;
+            margin-bottom: 0;
+            font-size: 0.85rem;
+        }
+
+        .method-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.875rem;
+            margin-top: 0.75rem;
+        }
+
+        .method-card {
+            border: 2px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            position: relative;
+        }
+
+        .method-card:hover {
+            border-color: #00d1b2;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 209, 178, 0.15);
+        }
+
+        .method-card.selected {
+            border-color: #00d1b2;
+            background: linear-gradient(135deg, #f0fdf4 0%, #e6fffa 100%);
+            box-shadow: 0 2px 8px rgba(0, 209, 178, 0.2);
+        }
+
+        /* Add checkmark indicator for selected cards */
+        .method-card.selected::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 24px;
+            height: 24px;
+            background: #00d1b2;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        .method-card input[type="checkbox"] {
+            display: none;
+        }
+
+        .method-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #00d1b2;
+        }
+
+        .method-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1a202c;
+            font-size: 1rem;
+        }
+
+        .method-description {
+            font-size: 0.875rem;
+            color: #718096;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .method-specs {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .model-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 0.875rem;
+            margin-top: 0.75rem;
+        }
+
+        .model-card {
+            border: 2px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            position: relative;
+        }
+
+        .model-card:hover {
+            border-color: #00d1b2;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 209, 178, 0.15);
+        }
+
+        .model-card.selected {
+            border-color: #00d1b2;
+            background: linear-gradient(135deg, #f0fdf4 0%, #e6fffa 100%);
+            box-shadow: 0 2px 8px rgba(0, 209, 178, 0.2);
+        }
+
+        /* Add checkmark indicator for selected cards */
+        .model-card.selected::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 24px;
+            height: 24px;
+            background: #00d1b2;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        .model-card input[type="checkbox"] {
+            display: none;
+        }
+
+        .model-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #00d1b2;
+        }
+
+        .model-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1a202c;
+            font-size: 1rem;
+        }
+
+        .model-description {
+            font-size: 0.875rem;
+            color: #718096;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .model-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .spec-item {
+            text-align: center;
+        }
+
+        .spec-value {
+            font-weight: 600;
+            color: #00d1b2;
+        }
+
+        .modal {
+            display: none;
+        }
+
+        .modal.is-active {
+            display: flex;
+        }
+
+        .pubmed-doc {
+            border-left: 3px solid #3298dc;
+        }
+
+        /* Language Selection Styles */
+        .language-selection {
+            margin-top: 1rem;
+        }
+
+        .language-card {
+            border: 2px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .language-card:hover {
+            border-color: #00d1b2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 209, 178, 0.1);
+        }
+
+        .language-card.selected {
+            border-color: #00d1b2;
+            background: #f0fdf4;
+        }
+
+        .language-card input[type="radio"] {
+            display: none;
+        }
+
+        .language-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #00d1b2;
+        }
+
+        .language-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .language-description {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Auto-Suggest Styles */
+        .suggestion-card {
+            border: 2px solid #dbdbdb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: white;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .suggestion-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .suggestion-card.method-keyword {
+            border-left: 4px solid #48c774;
+        }
+
+        .suggestion-card.method-llm {
+            border-left: 4px solid #667eea;
+        }
+
+        .suggestion-card.method-hybrid {
+            border-left: 4px solid #f14668;
+        }
+        
+        .suggestion-card.method-strategy {
+            border-left: 4px solid #7957d5;
+        }
+
+        .suggestion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .suggestion-method-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-keyword {
+            background: #48c774;
+            color: white;
+        }
+
+        .badge-llm {
+            background: #667eea;
+            color: white;
+        }
+
+        .badge-hybrid {
+            background: #f14668;
+            color: white;
+        }
+        
+        .badge-strategy {
+            background: #7957d5;
+            color: white;
+        }
+        
+        .suggestion-badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .suggestion-strategy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .strategy-description {
+            background: #f0f4ff;
+            border-left: 3px solid #667eea;
+            padding: 0.75rem 1rem;
+            margin: 1rem 0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #4a5568;
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+        }
+        
+        .strategy-description i {
+            color: #667eea;
+            margin-top: 0.15rem;
+        }
+
+        .suggestion-confidence {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .confidence-bar {
+            width: 100px;
+            height: 8px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #48c774 0%, #667eea 100%);
+            transition: width 0.5s ease;
+        }
+
+        .confidence-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .suggestion-query {
+            margin: 1rem 0;
+        }
+
+        .suggestion-query-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Consolas', 'Monaco', monospace;
+            transition: border-color 0.2s;
+        }
+
+        .suggestion-query-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .suggestion-details {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .suggestion-details.is-active {
+            display: block;
+        }
+
+        .details-toggle {
+            cursor: pointer;
+            color: #667eea;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .details-toggle:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .details-toggle i {
+            transition: transform 0.3s;
+        }
+
+        .details-toggle.is-active i {
+            transform: rotate(180deg);
+        }
+
+        .detail-item {
+            margin-bottom: 0.75rem;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-value {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .suggestion-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .btn-use-query {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-use-query:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spinner 0.8s linear infinite;
+        }
+
+        @keyframes spinner {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #fee;
+            border: 2px solid #fcc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            color: #c33;
+        }
+
+        .error-message h5 {
+            color: #911;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .error-suggestions {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .error-suggestions li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Workflow Container - Centered Layout */
+        .workflow-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 2rem 2rem 2rem;
+            min-height: calc(100vh - 60px);
+        }
+
+        /* Horizontal Step Indicator */
+        .step-indicator-horizontal {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e5e5;
+            position: relative;
+        }
+
+        /* Connecting line between steps - horizontal */
+        .step-indicator-horizontal::before {
+            content: '';
+            position: absolute;
+            left: 20%;
+            right: 20%;
+            top: calc(1.5rem + 24px);
+            height: 2px;
+            background: linear-gradient(90deg, #48c774 0%, #e5e5e5 50%, #e5e5e5 100%);
+            z-index: 0;
+        }
+
+        .step-item {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .step-item:hover:not(.active):not(.completed) {
+            background: #f8f9fa;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            background: white;
+            color: #666;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            border: 3px solid #e5e5e5;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .step-item.active .step-number {
+            background: linear-gradient(135deg, #00d1b2 0%, #00947e 100%);
+            color: white;
+            border-color: #00d1b2;
+            box-shadow: 0 4px 12px rgba(0, 209, 178, 0.3);
+            transform: scale(1.1);
+        }
+
+        .step-item.completed .step-number {
+            background: #48c774;
+            color: white;
+            border-color: #48c774;
+        }
+
+        .step-content {
+            text-align: center;
+        }
+
+        .step-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #2d3748;
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+        }
+
+        .step-item.active .step-title {
+            color: #00d1b2;
+            font-weight: 700;
+        }
+
+        .step-item.completed .step-title {
+            color: #48c774;
+            font-weight: 600;
+        }
+
+        .step-description {
+            font-size: 0.75rem;
+            color: #718096;
+            white-space: nowrap;
+        }
+
+        .step-item.active .step-description {
+            color: #00947e;
+            font-weight: 500;
+        }
+
+        .step-item.completed .step-description {
+            color: #48c774;
+        }
+
+        .main-content-area {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Language detection indicator */
+        #languageIndicator {
+            margin-top: 0.75rem;
+            margin-bottom: 0;
+        }
+
+        .language-detected {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1rem;
+            background: linear-gradient(135deg, #f0fdf4 0%, #e6fffa 100%);
+            border: 1px solid #00d1b2;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            color: #00947e;
+            font-weight: 500;
+        }
+
+        .language-detected .icon {
+            color: #00d1b2;
+        }
+
+        /* Upload area icon and text sizing */
+        .upload-area .fa-3x {
+            font-size: 2rem !important;
+        }
+
+        .upload-area .title.is-5 {
+            font-size: 1.1rem !important;
+            margin-bottom: 0.5rem !important;
+        }
+
+        /* Optional badge styling */
+        .optional-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            background: #f59e0b;
+            color: white;
+            padding: 0.2rem 0.45rem;
+            border-radius: 4px;
+            margin-left: 0.25rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            box-shadow: 0 1px 3px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Optional tag styling */
+        .optional-tag {
+            font-size: 0.9rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-left: 0.5rem;
+        }
+
+        /* PubMed section styling */
+        .pubmed-section {
+            background: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 0;
+        }
+
+        /* Method and model card spacing */
+        .method-selection, .model-selection {
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .method-card, .model-card {
+            padding: 1rem;
+        }
+
+        /* Reduce spacing in columns */
+        .columns.mt-3 {
+            margin-top: 0.75rem !important;
+        }
+
+        /* Compact subtitle spacing */
+        .subtitle.is-5 {
+            margin-bottom: 0.75rem !important;
+        }
+
+        /* Button sizing improvements */
+        .workflow-step .button.is-large {
+            font-size: 1rem;
+            padding: 0.75rem 1.5rem;
+        }
+
+        /* Primary navigation buttons */
+        .button.is-primary.is-large {
+            background: linear-gradient(135deg, #00d1b2 0%, #00947e 100%);
+            border: none;
+            box-shadow: 0 2px 8px rgba(0, 209, 178, 0.3);
+            font-weight: 600;
+        }
+
+        .button.is-primary.is-large:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 209, 178, 0.4);
+        }
+
+        /* Skip button styling */
+        .button.is-warning.is-medium {
+            background: white;
+            color: #f0ad4e;
+            border: 2px solid #f0ad4e;
+            font-weight: 500;
+        }
+
+        .button.is-warning.is-medium:hover {
+            background: #f0ad4e;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Start workflow button enhancement */
+        .btn-start-workflow {
+            background: linear-gradient(135deg, #48c774 0%, #00d1b2 100%);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            color: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-start-workflow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(72, 199, 116, 0.3);
+            color: white;
+        }
+
+        /* Workflow step flexbox layout */
+        .workflow-step {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 2rem;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .workflow-step .interface-card {
+            flex: 0 0 auto;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Utility classes for inline style replacement */
+        .hidden {
+            display: none !important;
+        }
+
+        .workflow-step-hidden {
+            display: none;
+        }
+
+        .clear-pubmed-btn {
+            margin-left: 0.5rem;
+        }
+
+        .auto-suggest-divider {
+            border-top: 1px solid #dbdbdb;
+        }
+
+        .modal-card-wide {
+            width: 800px;
+            max-width: 90vw;
+        }
+
+        .modal-head-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .modal-body-scrollable {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .flex-grow-1 {
+            flex: 1;
+        }
+
+        .abstract-scroll {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* Redesigned expansion boxes */
+        .expansion-box {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .expansion-box:hover {
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+            transform: translateX(4px);
+        }
+
+        .expansion-box .has-text-info {
+            color: #667eea !important;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .expansion-box .is-size-7 {
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .expansion-box .button.is-info {
+            background: #667eea;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .expansion-box .button.is-info:hover {
+            background: #5568d3;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .expansion-box .input {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            font-size: 0.875rem;
+        }
+
+        /* Query expansion header styling */
+        #queryExpansionContainer .notification.is-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        #queryExpansionContainer .notification.is-info .delete {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        #queryExpansionContainer .notification.is-info .delete:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Tag styling for themes and MeSH terms */
+        #queryExpansionContainer .tag {
+            border-radius: 6px;
+            font-weight: 500;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        #queryExpansionContainer .tag.is-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        #queryExpansionContainer .tag.is-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+        }
+
+        /* Custom scrollbar for query expansion section */
+        #queryExpansionSection::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #queryExpansionSection::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        #queryExpansionSection::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        #queryExpansionSection::-webkit-scrollbar-thumb:hover {
+            background: #5568d3;
+        }
+
+        /* Section headers in expansion */
+        #queryExpansionContainer strong {
+            color: #1e293b;
+            font-size: 0.9rem;
+        }
+
+        .details-toggle-spacing {
+            margin-top: 1rem;
+        }
+
+        /* File input hidden */
+        #fileInput {
+            display: none;
+        }
+
+        /* Strategy badge color variants */
+        .suggestion-strategy-badge[data-strategy="broad"] {
+            background-color: #3273dc;
+        }
+
+        .suggestion-strategy-badge[data-strategy="specific"] {
+            background-color: #48c774;
+        }
+
+        .suggestion-strategy-badge[data-strategy="temporal"] {
+            background-color: #ff3860;
+        }
+
+        .suggestion-strategy-badge[data-strategy="mesh"] {
+            background-color: #f14668;
+        }
+
+        .suggestion-strategy-badge[data-strategy="author"] {
+            background-color: #ffdd57;
+        }
+
+        .suggestion-strategy-badge[data-strategy="combination"] {
+            background-color: #7957d5;
+        }
+
+        .suggestion-strategy-badge[data-strategy="general"] {
+            background-color: #4a4a4a;
+        }
+
+        /* Responsive design */
+        @media screen and (max-width: 1200px) {
+            .workflow-container {
+                padding: 70px 1.5rem 1.5rem 1.5rem;
+            }
+            
+            .step-indicator-horizontal {
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .step-item {
+                padding: 0.5rem 0.75rem;
+            }
+            
+            .step-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            
+            .step-title {
+                font-size: 0.85rem;
+            }
+            
+            .step-description {
+                font-size: 0.7rem;
+            }
+            
+            .main-content-area {
+                max-width: 100%;
+                padding: 1.25rem;
+            }
+            
+            .method-selection {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            }
+            
+            .model-selection {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .workflow-container {
+                padding: 65px 1rem 1rem 1rem;
+            }
+            
+            .step-indicator-horizontal {
+                flex-direction: column;
+                gap: 0.75rem;
+                padding: 1rem;
+            }
+            
+            .step-indicator-horizontal::before {
+                display: none;
+            }
+            
+            .step-item {
+                flex-direction: row;
+                max-width: 100%;
+                width: 100%;
+                justify-content: flex-start;
+                padding: 0.75rem;
+            }
+            
+            .step-number {
+                width: 36px;
+                height: 36px;
+            }
+            
+            .step-content {
+                text-align: left;
+            }
+            
+            .step-title, .step-description {
+                white-space: normal;
+            }
+            
+            .main-content-area {
+                padding: 1rem;
+            }
+            
+            .interface-card {
+                padding: 1.25rem;
+            }
+            
+            .method-selection {
+                grid-template-columns: 1fr;
+            }
+            
+            .model-selection {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary is-fixed-top" role="navigation" aria-label="main navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item has-text-weight-bold" href="{{ url_for('index') }}">
+                    <span class="icon is-medium mr-2">
+                        <i class="fas fa-microchip"></i>
+                    </span>
+                    <span>AutoRAG</span>
+                </a>
+
+                <div class="navbar-item mode-indicator">
+                    <span class="tag scientist-mode-tag">
+                        <span class="icon is-small">
+                            <i class="fas fa-flask"></i>
+                        </span>
+                        <span>Scientist Mode</span>
+                    </span>
+                </div>
+
+                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+
+            <div id="navbarMenu" class="navbar-menu">
+                <div class="navbar-start">
+                    <a class="navbar-item" href="{{ url_for('scientist_interface') }}">
+                        <span class="icon">
+                            <i class="fas fa-play-circle"></i>
+                        </span>
+                        <span>Start Workflow</span>
+                    </a>
+                    <a class="navbar-item" href="{{ url_for('list_workflows') }}">
+                        <span class="icon">
+                            <i class="fas fa-list-check"></i>
+                        </span>
+                        <span>Workflows</span>
+                    </a>
+                    <a class="navbar-item" href="{{ url_for('visualizations_page') }}">
+                        <span class="icon">
+                            <i class="fas fa-cube"></i>
+                        </span>
+                        <span>3D Visualizations</span>
+                    </a>
+                    <a class="navbar-item" href="{{ url_for('vector_db_management') }}">
+                        <span class="icon">
+                            <i class="fas fa-database"></i>
+                        </span>
+                        <span>Vector DB</span>
+                    </a>
+                    <a class="navbar-item" href="{{ url_for('document_management') }}">
+                        <span class="icon">
+                            <i class="fas fa-file-alt"></i>
+                        </span>
+                        <span>Documents</span>
+                    </a>
+                </div>
+
+                <div class="navbar-end">
+                    <div class="navbar-item has-dropdown is-hoverable">
+                        <a class="navbar-link">
+                            <span class="icon">
+                                <i class="fas fa-tools"></i>
+                            </span>
+                            <span>Advanced</span>
+                        </a>
+                        <div class="navbar-dropdown">
+                            <a class="navbar-item" href="{{ url_for('evaluation_page') }}">
+                                <span class="icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </span>
+                                <span>Evaluation</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Status Indicator -->
+    <div class="status-indicator hidden" id="statusIndicator">
+        <div class="notification is-info is-light">
+            <button class="delete" onclick="document.getElementById('statusIndicator').classList.add('hidden')"></button>
+            <span class="icon-text">
+                <span class="icon"><i class="fas fa-info-circle"></i></span>
+                <span id="statusMessage">Processing...</span>
+            </span>
+        </div>
+    </div>
+
+    <div class="workflow-container">
+        <!-- Horizontal Step Indicator -->
+        <div class="step-indicator-horizontal">
+            <div class="step-item active" id="step-indicator-1" onclick="goToStep(1)">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <div class="step-title">Documents</div>
+                    <div class="step-description">Upload files</div>
+                </div>
+            </div>
+            
+            <div class="step-item" id="step-indicator-2" onclick="goToStep(2)">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        PubMed 
+                        <span class="optional-badge">Optional</span>
+                    </div>
+                    <div class="step-description">Search articles</div>
+                </div>
+            </div>
+            
+            <div class="step-item" id="step-indicator-3" onclick="goToStep(3)">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <div class="step-title">Configuration</div>
+                    <div class="step-description">Select methods</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content-area">
+            <!-- STEP 1: Document Upload -->
+            <div class="workflow-step" id="workflow-step-1">
+                <div class="interface-card">
+                    <div class="card-header-custom">
+                        <h4 class="title is-4">
+                            <span class="icon-text">
+                                <span class="icon"><i class="fas fa-upload"></i></span>
+                                <span>Step 1: Document Upload</span>
+                            </span>
+                        </h4>
+                    </div>
+
+                    <div class="upload-area" id="uploadArea">
+                        <p class="has-text-grey-light"><i class="fas fa-cloud-upload-alt fa-3x"></i></p>
+                        <h5 class="title is-5">Drag & Drop Files Here</h5>
+                        <p class="has-text-grey">or click to browse</p>
+                        <input type="file" id="fileInput" multiple accept=".pdf,.docx">
+                        <button class="button is-primary is-outlined" onclick="document.getElementById('fileInput').click()">
+                            <span class="icon"><i class="fas fa-folder-open"></i></span>
+                            <span>Browse Files</span>
+                        </button>
+                    </div>
+
+                    <div class="file-list" id="fileList"></div>
+                    
+                    <!-- Language detection indicator -->
+                    <div id="languageIndicator" class="hidden">
+                        <div class="language-detected">
+                            <span class="icon"><i class="fas fa-language"></i></span>
+                            <span>Language: <strong id="detectedLanguageName">Will be detected automatically</strong></span>
+                        </div>
+                    </div>
+                    
+                    <div class="has-text-centered mt-3">
+                        <button class="button is-primary is-large" id="nextToStep2Btn" disabled onclick="nextStep(2)">
+                            <span>Continue to PubMed</span>
+                            <span class="icon"><i class="fas fa-arrow-right"></i></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- STEP 2: PubMed Integration -->
+            <div class="workflow-step workflow-step-hidden" id="workflow-step-2">
+                <!-- PubMed Integration Section -->
+        <div class="interface-card">
+            <div class="card-header-custom">
+                <h4 class="title is-4">
+                    <span class="icon-text">
+                        <span class="icon"><i class="fas fa-search"></i></span>
+                        <span>Step 2: PubMed Document Integration</span>
+                        <span class="optional-tag">(Optional)</span>
+                    </span>
+                </h4>
+            </div>
+
+            <div class="pubmed-section">
+                <div class="columns">
+                    <div class="column is-half">
+                        <label class="label">Search Query</label>
+                        <div class="control">
+                            <input class="input" type="text" id="pubmedQuery"
+                                   placeholder="e.g., machine learning in healthcare">
+                        </div>
+                    </div>
+                    <div class="column is-one-quarter">
+                        <label class="label">Number of Documents</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="pubmedCount">
+                                    <option value="5">5</option>
+                                    <option value="10" selected>10</option>
+                                    <option value="15">15</option>
+                                    <option value="20">20</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-one-quarter">
+                        <label class="label">Search Field</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="pubmedSearchField">
+                                    <option value="TITLE_ABSTRACT" selected>Title/Abstract</option>
+                                    <option value="TITLE">Title Only</option>
+                                    <option value="ABSTRACT">Abstract Only</option>
+                                    <option value="ALL_FIELDS">All Fields</option>
+                                    <option value="AUTHOR">Author</option>
+                                    <option value="JOURNAL">Journal</option>
+                                    <option value="MESH_TERMS">MeSH Terms</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="columns mt-3">
+                    <div class="column is-half">
+                        <label class="label">Date Range (Optional)</label>
+                        <div class="control">
+                            <input class="input" type="text" id="pubmedDateRange"
+                                   placeholder="e.g., 2020:2024">
+                        </div>
+                    </div>
+                    <div class="column is-half">
+                        <label class="label">&nbsp;</label>
+                        <button class="button is-primary" id="searchPubMedBtn">
+                            <span class="icon"><i class="fas fa-search"></i></span>
+                            <span>Search PubMed</span>
+                        </button>
+                        <button class="button is-light clear-pubmed-btn hidden" id="clearPubMedBtn">
+                            <span class="icon"><i class="fas fa-times"></i></span>
+                            <span>Clear Results</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Auto-Suggest from Uploaded Documents -->
+                <div class="has-text-centered mt-4 pt-4 auto-suggest-divider">
+                    <p class="mb-3 has-text-grey">
+                        <span class="icon-text">
+                            <span class="icon"><i class="fas fa-lightbulb"></i></span>
+                            <span>Let AI analyze your uploaded documents to suggest PubMed search queries</span>
+                        </span>
+                    </p>
+                    <button class="button is-info is-medium" id="autoSuggestPubMedBtn" disabled>
+                        <span class="icon"><i class="fas fa-magic"></i></span>
+                        <span>Auto-Suggest Queries from Documents</span>
+                    </button>
+                    <p class="help mt-2">Upload documents first to enable this feature</p>
+                </div>
+            </div>
+
+            <!-- PubMed Horizontal Container -->
+            <div class="pubmed-horizontal-container">
+                <!-- PubMed Results (Left) -->
+                <div id="pubmedResults" class="hidden">
+                    <h6 class="subtitle is-6"><strong>Search Results:</strong></h6>
+                    <div id="pubmedResultsList"></div>
+                </div>
+                
+                <!-- Query Expansion Section (Right) -->
+                <div id="queryExpansionSection" class="hidden">
+                    <div id="queryExpansionContainer"></div>
+                </div>
+            </div>
+                </div>
+                
+                <div class="has-text-centered mt-4">
+                    <button class="button is-light is-medium mr-2" onclick="goToStep(1)">
+                        <span class="icon"><i class="fas fa-arrow-left"></i></span>
+                        <span>Back</span>
+                    </button>
+                    <button class="button is-warning is-medium mr-2" onclick="nextStep(3)">
+                        <span>Skip PubMed</span>
+                        <span class="icon"><i class="fas fa-forward"></i></span>
+                    </button>
+                    <button class="button is-primary is-medium" onclick="nextStep(3)">
+                        <span>Continue</span>
+                        <span class="icon"><i class="fas fa-arrow-right"></i></span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- STEP 3: Configurations -->
+            <div class="workflow-step workflow-step-hidden" id="workflow-step-3">
+                <div class="interface-card">
+                    <div class="card-header-custom">
+                        <h4 class="title is-4">
+                            <span class="icon-text">
+                                <span class="icon"><i class="fas fa-cogs"></i></span>
+                                <span>Step 3: Configuration</span>
+                            </span>
+                        </h4>
+                    </div>
+                    
+                    <h5 class="subtitle is-5 mb-3">Chunking Methods</h5>
+                    <div class="method-selection">
+                <div class="method-card" onclick="toggleMethod(this, 'recursive')">
+                    <input type="checkbox" name="chunking_methods" value="recursive" id="chunking_recursive">
+                    <div class="method-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div class="method-title">Recursive Chunking</div>
+                    <div class="method-description">Splits text recursively with fixed chunk sizes and overlaps</div>
+                    <div class="method-specs">
+                        <div>Size: 512</div>
+                        <div>Overlap: 100</div>
+                    </div>
+                </div>
+
+                <div class="method-card" onclick="toggleMethod(this, 'semantic')">
+                    <input type="checkbox" name="chunking_methods" value="semantic" id="chunking_semantic">
+                    <div class="method-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="method-title">Semantic Chunking</div>
+                    <div class="method-description">Groups text based on semantic similarity and meaning</div>
+                    <div class="method-specs">
+                        <div>Size: 512</div>
+                        <div>Overlap: 100</div>
+                    </div>
+                </div>
+
+                <div class="method-card" onclick="toggleMethod(this, 'propositional')">
+                    <input type="checkbox" name="chunking_methods" value="propositional" id="chunking_propositional">
+                    <div class="method-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <div class="method-title">Propositional Chunking</div>
+                    <div class="method-description">Splits text based on logical propositions and clauses</div>
+                    <div class="method-specs">
+                        <div>Size: 512</div>
+                        <div>Overlap: 100</div>
+                    </div>
+                </div>
+                    </div>
+                    
+                    <hr class="my-5">
+                    
+                    <h5 class="subtitle is-5 mb-3">Embedding Models</h5>
+                    <div class="model-selection">
+                <div class="model-card" onclick="toggleModel(this, 'gte-large')">
+                    <input type="checkbox" name="embedding_models" value="Alibaba-NLP/gte-large-en-v1.5" id="model_gte_large">
+                    <div class="model-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="model-title">GTE Large</div>
+                    <div class="method-description">Alibaba's General Text Embeddings model optimized for general-purpose text understanding</div>
+                    <div class="model-specs">
+                        <div class="spec-item">
+                            <div>Type</div>
+                            <div class="spec-value">Sentence Transformer</div>
+                        </div>
+                        <div class="spec-item">
+                            <div>Dimensions</div>
+                            <div class="spec-value">1024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-card" onclick="toggleModel(this, 'bge-large')">
+                    <input type="checkbox" name="embedding_models" value="BAAI/bge-large-en-v1.5" id="model_bge_large">
+                    <div class="model-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="model-title">BGE Large</div>
+                    <div class="method-description">Beijing Academy of AI's embedding model for retrieval-augmented generation</div>
+                    <div class="model-specs">
+                        <div class="spec-item">
+                            <div>Type</div>
+                            <div class="spec-value">Sentence Transformer</div>
+                        </div>
+                        <div class="spec-item">
+                            <div>Dimensions</div>
+                            <div class="spec-value">1024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-card" onclick="toggleModel(this, 'pubmed-bert')">
+                    <input type="checkbox" name="embedding_models" value="neuml/pubmedbert-base-embeddings" id="model_pubmed_bert">
+                    <div class="model-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <div class="model-title">PubMed BERT</div>
+                    <div class="method-description">Specialized BERT model trained on biomedical literature</div>
+                    <div class="model-specs">
+                        <div class="spec-item">
+                            <div>Type</div>
+                            <div class="spec-value">BERT-based</div>
+                        </div>
+                        <div class="spec-item">
+                            <div>Dimensions</div>
+                            <div class="spec-value">768</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-card" onclick="toggleModel(this, 'med-gte-hybrid')">
+                    <input type="checkbox" name="embedding_models" value="MedAI-HS/med-gte-hybrid" id="model_med_gte_hybrid">
+                    <div class="model-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="model-title">Med-GTE Hybrid</div>
+                    <div class="method-description">Medical GTE model fine-tuned on MIMIC-IV clinical texts, combining SimCSE and TSDAE approaches</div>
+                    <div class="model-specs">
+                        <div class="spec-item">
+                            <div>Type</div>
+                            <div class="spec-value">Sentence Transformer</div>
+                        </div>
+                        <div class="spec-item">
+                            <div>Dimensions</div>
+                            <div class="spec-value">1024</div>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                    
+                    <div class="has-text-centered mt-5">
+                        <button class="button is-success is-large btn-start-workflow" id="startWorkflowBtn" disabled>
+                            <span class="icon"><i class="fas fa-play"></i></span>
+                            <span>Start Document Processing</span>
+                        </button>
+                        <p class="has-text-grey mt-2">Select at least one method and one model</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section" id="progressSection">
+            <div class="interface-card">
+                <h5 class="subtitle is-5">
+                    <span class="icon-text">
+                        <span class="icon"><i class="fas fa-cogs"></i></span>
+                        <span>Processing Progress</span>
+                    </span>
+                </h5>
+                <progress class="progress is-primary is-large" value="0" max="100" id="progressBar">0%</progress>
+                <p id="progressMessage">Initializing...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PubMed Preview Modal -->
+    <div id="pubmedPreviewModal" class="modal">
+        <div class="modal-background"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">
+                    <span class="icon-text">
+                        <span class="icon"><i class="fas fa-file-medical"></i></span>
+                        <span>PubMed Document Preview</span>
+                    </span>
+                </p>
+                <button class="delete" aria-label="close" onclick="closeModal()"></button>
+            </header>
+            <section class="modal-card-body" id="modalContent">
+                <!-- Content will be dynamically inserted -->
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button" onclick="closeModal()">Close</button>
+                <button class="button is-primary" id="modalSelectBtn">
+                    <span class="icon"><i class="fas fa-check"></i></span>
+                    <span>Select This Document</span>
+                </button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Auto-Suggest Query Modal -->
+    <div id="autoSuggestModal" class="modal">
+        <div class="modal-background" onclick="closeAutoSuggestModal()"></div>
+        <div class="modal-card modal-card-wide">
+            <header class="modal-card-head modal-head-gradient">
+                <p class="modal-card-title has-text-white">
+                    <span class="icon-text">
+                        <span class="icon"><i class="fas fa-magic"></i></span>
+                        <span>PubMed Query Suggestions</span>
+                    </span>
+                </p>
+                <button class="delete" aria-label="close" onclick="closeAutoSuggestModal()"></button>
+            </header>
+            <section class="modal-card-body modal-body-scrollable">
+                <div class="mb-4">
+                    <p class="has-text-grey">
+                        <span class="icon-text">
+                            <span class="icon"><i class="fas fa-info-circle"></i></span>
+                            <span>These queries were generated by analyzing your uploaded documents. Select a query to use it or edit it before searching.</span>
+                        </span>
+                    </p>
+                </div>
+                <div id="suggestionsContainer">
+                    <!-- Suggestions will be dynamically inserted here -->
+                </div>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button" onclick="closeAutoSuggestModal()">Cancel</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Duplicate Detection Modal -->
+    <div id="duplicateDetectionModal" class="modal">
+        <div class="modal-background"></div>
+        <div class="modal-card" style="max-width: 800px; width: 95%;">
+            <header class="modal-card-head" style="background: linear-gradient(135deg, #ff9f43 0%, #f7b731 100%);">
+                <p class="modal-card-title has-text-white">
+                    <span class="icon-text">
+                        <span class="icon"><i class="fas fa-database"></i></span>
+                        <span>Existing Data Detected</span>
+                    </span>
+                </p>
+                <button class="delete" aria-label="close" onclick="closeDuplicateModal()"></button>
+            </header>
+            <section class="modal-card-body" style="max-height: 60vh; overflow-y: auto;">
+                <div class="notification is-warning is-light mb-4">
+                    <span class="icon-text">
+                        <span class="icon"><i class="fas fa-info-circle"></i></span>
+                        <span>Some of your documents already exist in the vector database. You can <strong>reuse existing data</strong> to save processing time, or <strong>reprocess</strong> everything fresh.</span>
+                    </span>
+                </div>
+
+                <div id="duplicateSummary" class="mb-4">
+                    <!-- Summary will be inserted here -->
+                </div>
+
+                <div class="box">
+                    <h6 class="title is-6 mb-3">
+                        <span class="icon-text">
+                            <span class="icon"><i class="fas fa-file-alt"></i></span>
+                            <span>Document Analysis</span>
+                        </span>
+                    </h6>
+                    <div id="duplicateDocumentList">
+                        <!-- Document list will be inserted here -->
+                    </div>
+                </div>
+            </section>
+            <footer class="modal-card-foot" style="justify-content: space-between;">
+                <button class="button" onclick="closeDuplicateModal()">
+                    <span class="icon"><i class="fas fa-times"></i></span>
+                    <span>Cancel</span>
+                </button>
+                <div class="buttons">
+                    <button class="button is-warning" onclick="handleDuplicateDecision('reprocess_all')">
+                        <span class="icon"><i class="fas fa-redo"></i></span>
+                        <span>Reprocess All</span>
+                    </button>
+                    <button class="button is-success" onclick="handleDuplicateDecision('reuse_all')">
+                        <span class="icon"><i class="fas fa-recycle"></i></span>
+                        <span>Reuse Existing Data</span>
+                    </button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        let uploadedFiles = [];
+        let selectedPubMedDocs = [];
+        let selectedChunkingMethods = [];
+        let selectedEmbeddingModels = [];
+        let selectedLanguage = '';
+        let currentPubMedResults = [];
+        let currentPreviewIndex = -1;
+        let currentSearchQuery = '';  // Track current search query
+        let currentStep = 1;
+        let detectedLanguage = '';
+        let duplicateAnalysis = null;  // Store duplicate analysis results
+        let pendingResuseDecision = null;  // Store user's reuse decision
+
+        // Global element references
+        let uploadArea, fileInput, fileList, startWorkflowBtn;
+
+        // Step navigation functions
+        window.goToStep = function(step) {
+            // Don't allow skipping ahead
+            if (step === 2 && uploadedFiles.length === 0) {
+                showStatus('Please upload at least one document first', 'error');
+                return;
+            }
+            if (step === 3 && uploadedFiles.length === 0) {
+                showStatus('Please upload at least one document first', 'error');
+                return;
+            }
+            
+            // Hide all steps
+            document.querySelectorAll('.workflow-step').forEach(el => el.classList.add('workflow-step-hidden'));
+            
+            // Show selected step
+            document.getElementById(`workflow-step-${step}`).classList.remove('workflow-step-hidden');
+            
+            // Update step indicators
+            document.querySelectorAll('.step-item').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById(`step-indicator-${step}`).classList.add('active');
+            
+            // Update completed status
+            for (let i = 1; i < step; i++) {
+                document.getElementById(`step-indicator-${i}`).classList.add('completed');
+            }
+            
+            currentStep = step;
+        };
+
+        window.nextStep = function(nextStepNum) {
+            goToStep(nextStepNum);
+        };
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize element references
+            uploadArea = document.getElementById('uploadArea');
+            fileInput = document.getElementById('fileInput');
+            fileList = document.getElementById('fileList');
+            startWorkflowBtn = document.getElementById('startWorkflowBtn');
+
+            // Setup navbar burger
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+            if ($navbarBurgers.length > 0) {
+                $navbarBurgers.forEach(el => {
+                    el.addEventListener('click', () => {
+                        const target = el.dataset.target;
+                        const $target = document.getElementById(target);
+                        el.classList.toggle('is-active');
+                        $target.classList.toggle('is-active');
+                    });
+                });
+            }
+
+            // Drag and drop functionality
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const files = Array.from(e.dataTransfer.files);
+                handleFiles(files);
+            });
+
+            uploadArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files);
+                handleFiles(files);
+            });
+
+            async function handleFiles(files) {
+                for (const file of files) {
+                    if (file.type === 'application/pdf' ||
+                        file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+                        if (!uploadedFiles.find(f => f.name === file.name)) {
+                            uploadedFiles.push(file);
+                        }
+                    }
+                }
+                
+                updateFileList();
+                updateStepButtons();
+                
+                // Show info that language will be detected automatically
+                if (uploadedFiles.length > 0) {
+                    document.getElementById('detectedLanguageName').textContent = 'Will be detected automatically';
+                    document.getElementById('languageIndicator').classList.remove('hidden');
+                }
+            }
+
+            function updateFileList() {
+                fileList.innerHTML = '';
+
+                // Display uploaded files
+                uploadedFiles.forEach((file, index) => {
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-item';
+                    fileItem.innerHTML = `
+                        <div class="file-info">
+                            <span class="icon has-text-danger"><i class="fas fa-file-${file.type.includes('pdf') ? 'pdf' : 'word'}"></i></span>
+                            <span>${file.name}</span>
+                            <small class="has-text-grey">(${(file.size / 1024 / 1024).toFixed(2)} MB)</small>
+                        </div>
+                        <div class="file-actions">
+                            <button class="btn-remove" onclick="removeFile(${index})">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `;
+                    fileList.appendChild(fileItem);
+                });
+
+                // Display selected PubMed documents
+                selectedPubMedDocs.forEach((docIndex) => {
+                    if (docIndex < currentPubMedResults.length) {
+                        const doc = currentPubMedResults[docIndex];
+                        const fileItem = document.createElement('div');
+                        fileItem.className = 'file-item pubmed-doc';
+                        fileItem.innerHTML = `
+                            <div class="file-info">
+                                <span class="icon has-text-info"><i class="fas fa-file-medical"></i></span>
+                                <span>${doc.title ? doc.title.substring(0, 60) + (doc.title.length > 60 ? '...' : '') : 'PubMed Document'}</span>
+                                <small class="has-text-grey">(PubMed: ${doc.pmid || 'N/A'})</small>
+                            </div>
+                            <div class="file-actions">
+                                <button class="btn-remove" onclick="removePubMedDoc(${docIndex})">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        `;
+                        fileList.appendChild(fileItem);
+                    }
+                });
+            }
+
+            window.removeFile = function(index) {
+                uploadedFiles.splice(index, 1);
+                updateFileList();
+                updateStepButtons();
+            }
+
+            window.removePubMedDoc = function(docIndex) {
+                // Remove from selected list
+                selectedPubMedDocs = selectedPubMedDocs.filter(index => index !== docIndex);
+
+                // Update button state
+                const button = document.getElementById(`select_btn_${docIndex}`);
+                if (button) {
+                    button.className = 'button is-small is-success is-outlined';
+                    button.innerHTML = '<span class="icon is-small"><i class="fas fa-plus"></i></span><span>Select</span>';
+                }
+
+                // Update UI
+                updateFileList();
+                updateStepButtons();
+                updatePubMedSelectionCount();
+            }
+
+            // Method selection handling
+            window.toggleMethod = function(card, method) {
+                const checkbox = card.querySelector('input[type="checkbox"]');
+                checkbox.checked = !checkbox.checked;
+
+                if (checkbox.checked) {
+                    card.classList.add('selected');
+                    if (!selectedChunkingMethods.includes(method)) {
+                        selectedChunkingMethods.push(method);
+                    }
+                } else {
+                    card.classList.remove('selected');
+                    selectedChunkingMethods = selectedChunkingMethods.filter(m => m !== method);
+                }
+
+                updateStepButtons();
+            }
+
+            // Model selection handling
+            window.toggleModel = function(card, model) {
+                const checkbox = card.querySelector('input[type="checkbox"]');
+                checkbox.checked = !checkbox.checked;
+
+                if (checkbox.checked) {
+                    card.classList.add('selected');
+                    if (!selectedEmbeddingModels.includes(model)) {
+                        selectedEmbeddingModels.push(model);
+                    }
+                } else {
+                    card.classList.remove('selected');
+                    selectedEmbeddingModels = selectedEmbeddingModels.filter(m => m !== model);
+                }
+
+                updateStepButtons();
+            }
+
+            function updateStepButtons() {
+                const hasFiles = uploadedFiles.length > 0;
+                const hasMethods = selectedChunkingMethods.length > 0;
+                const hasModels = selectedEmbeddingModels.length > 0;
+                
+                // Enable/disable step 1 continue button
+                const nextToStep2Btn = document.getElementById('nextToStep2Btn');
+                if (nextToStep2Btn) {
+                    nextToStep2Btn.disabled = !hasFiles;
+                }
+                
+                // Enable/disable start workflow button
+                startWorkflowBtn.disabled = !(hasFiles && hasMethods && hasModels);
+                
+                // Enable auto-suggest button if files are uploaded
+                const autoSuggestBtn = document.getElementById('autoSuggestPubMedBtn');
+                if (autoSuggestBtn) {
+                    autoSuggestBtn.disabled = !hasFiles;
+                }
+            }
+
+            window.displayPubMedResults = function(results) {
+                const resultsDiv = document.getElementById('pubmedResults');
+                const resultsList = document.getElementById('pubmedResultsList');
+
+                resultsList.innerHTML = '';
+                results.forEach((doc, index) => {
+                    const docItem = document.createElement('div');
+                    docItem.className = 'file-item';
+                    docItem.innerHTML = `
+                        <div class="file-info">
+                            <span class="icon has-text-info"><i class="fas fa-file-medical"></i></span>
+                            <div class="flex-grow-1">
+                                <strong>${doc.title}</strong><br>
+                                <small class="has-text-grey">
+                                    <strong>Authors:</strong> ${doc.authors ? doc.authors.join(', ') : 'N/A'}<br>
+                                    <strong>Journal:</strong> ${doc.journal || 'N/A'}<br>
+                                    <strong>Date:</strong> ${doc.publication_date || 'N/A'}<br>
+                                    <strong>PMID:</strong> ${doc.pmid || 'N/A'}
+                                </small>
+                                ${doc.abstract ? `<div class="mt-2"><small><strong>Abstract:</strong> ${doc.abstract.substring(0, 200)}${doc.abstract.length > 200 ? '...' : ''}</small></div>` : ''}
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <button class="button is-small is-info is-outlined mr-2" onclick="previewPubMedDoc(${index})">
+                                <span class="icon is-small"><i class="fas fa-eye"></i></span>
+                                <span>Preview</span>
+                            </button>
+                            <button class="button is-small is-success is-outlined" id="select_btn_${index}" onclick="togglePubMedDoc(${index})">
+                                <span class="icon is-small"><i class="fas fa-plus"></i></span>
+                                <span>Select</span>
+                            </button>
+                        </div>
+                    `;
+                    resultsList.appendChild(docItem);
+                });
+
+                resultsDiv.classList.remove('hidden');
+            }
+
+            window.previewPubMedDoc = function(index) {
+                if (index >= 0 && index < currentPubMedResults.length) {
+                    currentPreviewIndex = index;
+                    const doc = currentPubMedResults[index];
+
+                    const modalContent = document.getElementById('modalContent');
+                    modalContent.innerHTML = `
+                        <div class="content">
+                            <h6><strong>Title:</strong></h6>
+                            <p>${doc.title || 'N/A'}</p>
+
+                            <h6><strong>Authors:</strong></h6>
+                            <p>${doc.authors ? doc.authors.join(', ') : 'N/A'}</p>
+
+                            <h6><strong>Journal:</strong></h6>
+                            <p>${doc.journal || 'N/A'}</p>
+
+                            <h6><strong>Publication Date:</strong></h6>
+                            <p>${doc.publication_date || 'N/A'}</p>
+
+                            <h6><strong>PMID:</strong></h6>
+                            <p>${doc.pmid || 'N/A'}</p>
+
+                            ${doc.doi ? `
+                            <h6><strong>DOI:</strong></h6>
+                            <p>${doc.doi}</p>
+                            ` : ''}
+
+                            <h6><strong>Abstract:</strong></h6>
+                            <div class="box abstract-scroll">
+                                <p>${doc.abstract || 'No abstract available'}</p>
+                            </div>
+
+                            ${doc.mesh_terms && doc.mesh_terms.length > 0 ? `
+                            <h6><strong>MeSH Terms:</strong></h6>
+                            <p>${doc.mesh_terms.join(', ')}</p>
+                            ` : ''}
+
+                            ${doc.keywords && doc.keywords.length > 0 ? `
+                            <h6><strong>Keywords:</strong></h6>
+                            <p>${doc.keywords.join(', ')}</p>
+                            ` : ''}
+                        </div>
+                    `;
+
+                    document.getElementById('modalSelectBtn').onclick = () => selectPubMedDoc(index);
+                    document.getElementById('pubmedPreviewModal').classList.add('is-active');
+                }
+            }
+
+            window.closeModal = function() {
+                document.getElementById('pubmedPreviewModal').classList.remove('is-active');
+                currentPreviewIndex = -1;
+            }
+
+            window.selectPubMedDoc = function(index) {
+                closeModal();
+                if (!selectedPubMedDocs.includes(index)) {
+                    togglePubMedDoc(index);
+                }
+            }
+
+            window.togglePubMedDoc = function(index) {
+                const button = document.getElementById(`select_btn_${index}`);
+                const isSelected = selectedPubMedDocs.includes(index);
+
+                if (isSelected) {
+                    // Deselect
+                    selectedPubMedDocs = selectedPubMedDocs.filter(i => i !== index);
+                    button.className = 'button is-small is-success is-outlined';
+                    button.innerHTML = '<span class="icon is-small"><i class="fas fa-plus"></i></span><span>Select</span>';
+                } else {
+                    // Select
+                    selectedPubMedDocs.push(index);
+                    button.className = 'button is-small is-success';
+                    button.innerHTML = '<span class="icon is-small"><i class="fas fa-check"></i></span><span>Selected</span>';
+                }
+
+                // Update UI to show selection count and file list
+                updatePubMedSelectionCount();
+                updateFileList();
+                updateStartButton();
+            }
+
+            window.updatePubMedSelectionCount = function() {
+                const count = selectedPubMedDocs.length;
+                const resultsDiv = document.getElementById('pubmedResults');
+                if (count > 0) {
+                    let indicator = document.getElementById('pubmedSelectionIndicator');
+                    if (!indicator) {
+                        indicator = document.createElement('div');
+                        indicator.id = 'pubmedSelectionIndicator';
+                        indicator.className = 'notification is-info is-light mt-3';
+                        resultsDiv.appendChild(indicator);
+                    }
+                    indicator.innerHTML = `
+                        <span class="icon-text">
+                            <span class="icon"><i class="fas fa-info-circle"></i></span>
+                            <span><strong>${count} document(s) selected</strong> for inclusion in your workflow.</span>
+                        </span>
+                    `;
+                } else {
+                    const indicator = document.getElementById('pubmedSelectionIndicator');
+                    if (indicator) {
+                        indicator.remove();
+                    }
+                }
+            }
+
+            // Start workflow functionality - now checks for duplicates first
+            startWorkflowBtn.addEventListener('click', async () => {
+                if (uploadedFiles.length === 0) {
+                    alert('Please upload at least one document');
+                    return;
+                }
+
+                if (selectedChunkingMethods.length === 0) {
+                    alert('Please select at least one chunking method');
+                    return;
+                }
+
+                if (selectedEmbeddingModels.length === 0) {
+                    alert('Please select at least one embedding model');
+                    return;
+                }
+
+                try {
+                    showProgress();
+                    showStatus('Checking for existing data in vector database...', 'info');
+
+                    // First, check for duplicates
+                    const checkFormData = new FormData();
+                    uploadedFiles.forEach(file => {
+                        checkFormData.append('files', file);
+                    });
+                    checkFormData.append('chunking_methods', JSON.stringify(selectedChunkingMethods));
+                    checkFormData.append('embedding_models', JSON.stringify(selectedEmbeddingModels));
+
+                    const checkResponse = await fetch('/api/scientist/check-duplicates', {
+                        method: 'POST',
+                        body: checkFormData
+                    });
+
+                    if (checkResponse.ok) {
+                        const checkData = await checkResponse.json();
+
+                        if (checkData.has_reusable_data) {
+                            // Found reusable data - show modal for user decision
+                            duplicateAnalysis = checkData.analysis;
+                            hideProgress();
+                            showDuplicateModal(checkData.analysis);
+                            return;  // Wait for user decision
+                        }
+                    }
+
+                    // No duplicates found or check failed - proceed directly
+                    await startWorkflowWithDecision('reprocess_all');
+
+                } catch (error) {
+                    console.error('Workflow start error:', error);
+                    showStatus('Failed to start workflow. Please try again.', 'error');
+                    hideProgress();
+                }
+            });
+
+            // Function to show the duplicate detection modal
+            function showDuplicateModal(analysis) {
+                const modal = document.getElementById('duplicateDetectionModal');
+                const summaryDiv = document.getElementById('duplicateSummary');
+                const listDiv = document.getElementById('duplicateDocumentList');
+
+                // Build summary
+                const summary = analysis.summary;
+                summaryDiv.innerHTML = `
+                    <div class="columns is-multiline">
+                        <div class="column is-3">
+                            <div class="has-text-centered">
+                                <p class="heading">Total Documents</p>
+                                <p class="title is-4">${summary.total_documents}</p>
+                            </div>
+                        </div>
+                        <div class="column is-3">
+                            <div class="has-text-centered">
+                                <p class="heading">Can Fully Reuse</p>
+                                <p class="title is-4 has-text-success">${summary.full_reuse_documents}</p>
+                            </div>
+                        </div>
+                        <div class="column is-3">
+                            <div class="has-text-centered">
+                                <p class="heading">Partial Reuse</p>
+                                <p class="title is-4 has-text-warning">${summary.partial_reuse_documents}</p>
+                            </div>
+                        </div>
+                        <div class="column is-3">
+                            <div class="has-text-centered">
+                                <p class="heading">New Documents</p>
+                                <p class="title is-4 has-text-info">${summary.new_documents}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Build document list
+                let listHtml = '';
+                for (const doc of analysis.documents) {
+                    const statusClass = doc.status === 'full_reuse' ? 'is-success' :
+                                       doc.status === 'partial_reuse' ? 'is-warning' : 'is-info';
+                    const statusText = doc.status === 'full_reuse' ? 'Fully Reusable' :
+                                      doc.status === 'partial_reuse' ? 'Partial Reuse' : 'New Document';
+                    const statusIcon = doc.status === 'full_reuse' ? 'fa-check-circle' :
+                                      doc.status === 'partial_reuse' ? 'fa-exclamation-circle' : 'fa-plus-circle';
+
+                    listHtml += `
+                        <div class="notification ${statusClass} is-light mb-3">
+                            <div class="level is-mobile">
+                                <div class="level-left">
+                                    <div class="level-item">
+                                        <span class="icon"><i class="fas ${statusIcon}"></i></span>
+                                    </div>
+                                    <div class="level-item">
+                                        <div>
+                                            <strong>${doc.filename}</strong>
+                                            <span class="tag ${statusClass} ml-2">${statusText}</span>
+                                            <p class="is-size-7 has-text-grey mt-1">${doc.summary}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            ${doc.status !== 'new' ? `
+                            <details class="mt-2">
+                                <summary class="is-size-7 has-text-grey" style="cursor: pointer;">
+                                    <span class="icon is-small"><i class="fas fa-info-circle"></i></span>
+                                    View details
+                                </summary>
+                                <div class="content is-small mt-2">
+                                    ${doc.existing_workflow_id ? `<p><strong>Original Workflow:</strong> ${doc.existing_workflow_id.substring(0, 8)}...</p>` : ''}
+                                    ${doc.reusable_combinations && doc.reusable_combinations.length > 0 ? `
+                                        <p><strong>Fully reusable:</strong></p>
+                                        <ul>
+                                            ${doc.reusable_combinations.map(c => `<li>${c.chunking_method} + ${c.embedding_model} (${c.chunk_count} chunks)</li>`).join('')}
+                                        </ul>
+                                    ` : ''}
+                                    ${doc.embed_only_combinations && doc.embed_only_combinations.length > 0 ? `
+                                        <p><strong>Chunks reusable (need embedding):</strong></p>
+                                        <ul>
+                                            ${doc.embed_only_combinations.map(c => `<li>${c.chunking_method} + ${c.embedding_model}</li>`).join('')}
+                                        </ul>
+                                    ` : ''}
+                                    ${doc.new_combinations && doc.new_combinations.length > 0 ? `
+                                        <p><strong>Need full processing:</strong></p>
+                                        <ul>
+                                            ${doc.new_combinations.map(c => `<li>${c.chunking_method} + ${c.embedding_model}</li>`).join('')}
+                                        </ul>
+                                    ` : ''}
+                                </div>
+                            </details>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+                listDiv.innerHTML = listHtml;
+
+                // Show modal
+                modal.classList.add('is-active');
+            }
+
+            // Function to close the duplicate modal
+            window.closeDuplicateModal = function() {
+                document.getElementById('duplicateDetectionModal').classList.remove('is-active');
+                duplicateAnalysis = null;
+            }
+
+            // Function to handle user's decision on duplicates
+            window.handleDuplicateDecision = async function(decision) {
+                closeDuplicateModal();
+                pendingResuseDecision = decision;
+
+                showProgress();
+                if (decision === 'reuse_all') {
+                    showStatus('Starting workflow with reused data...', 'info');
+                } else {
+                    showStatus('Starting workflow with fresh processing...', 'info');
+                }
+
+                await startWorkflowWithDecision(decision);
+            }
+
+            // Function to actually start the workflow with the reuse decision
+            async function startWorkflowWithDecision(reuseDecision) {
+                try {
+                    // Create FormData for file upload
+                    const formData = new FormData();
+                    uploadedFiles.forEach(file => {
+                        formData.append('files', file);
+                    });
+
+                    // Add PubMed documents if selected
+                    if (selectedPubMedDocs.length > 0) {
+                        const selectedDocs = selectedPubMedDocs.map(index => currentPubMedResults[index]);
+                        formData.append('selected_pubmed_docs', JSON.stringify(selectedDocs));
+                    }
+
+                    // Add scientist mode parameters
+                    formData.append('scientist_mode', 'true');
+                    formData.append('chunking_methods', JSON.stringify(selectedChunkingMethods));
+                    formData.append('embedding_models', JSON.stringify(selectedEmbeddingModels));
+                    formData.append('language', '');
+                    formData.append('reuse_decision', reuseDecision);
+
+                    const response = await fetch('/api/scientist/upload', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        showStatus('Workflow started successfully!', 'success');
+                        // Redirect to workflow status page
+                        window.location.href = `/api/scientist/workflow/${data.workflow_id}/status-page`;
+                    } else {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'Failed to start workflow');
+                    }
+                } catch (error) {
+                    console.error('Workflow start error:', error);
+                    showStatus('Failed to start workflow: ' + error.message, 'error');
+                    hideProgress();
+                }
+            }
+
+            function showProgress() {
+                document.getElementById('progressSection').classList.remove('hidden');
+                startWorkflowBtn.disabled = true;
+            }
+
+            function hideProgress() {
+                document.getElementById('progressSection').classList.add('hidden');
+                startWorkflowBtn.disabled = false;
+            }
+
+            function showStatus(message, type) {
+                const statusIndicator = document.getElementById('statusIndicator');
+                const statusMessage = document.getElementById('statusMessage');
+
+                statusMessage.textContent = message;
+                statusIndicator.classList.remove('hidden');
+
+                // Auto-hide after 5 seconds
+                setTimeout(() => {
+                    statusIndicator.classList.add('hidden');
+                }, 5000);
+            }
+
+            // PubMed search functionality
+            document.getElementById('searchPubMedBtn').addEventListener('click', async () => {
+                const query = document.getElementById('pubmedQuery').value.trim();
+                const count = document.getElementById('pubmedCount').value;
+                const searchField = document.getElementById('pubmedSearchField').value;
+                const dateRange = document.getElementById('pubmedDateRange').value.trim();
+
+                if (!query) {
+                    alert('Please enter a search query');
+                    return;
+                }
+
+                try {
+                    showStatus('Searching PubMed...', 'info');
+
+                    const response = await fetch('/api/scientist/pubmed/preview', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            query: query,
+                            count: count,
+                            search_field: searchField,
+                            date_range: dateRange
+                        })
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        currentPubMedResults = data.results;
+                        currentSearchQuery = query;
+                        displayPubMedResults(data.results);
+                        showStatus(`Found ${data.results.length} PubMed documents`, 'success');
+                    } else {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'PubMed search failed');
+                    }
+                } catch (error) {
+                    console.error('PubMed search error:', error);
+                    showStatus('PubMed search failed: ' + error.message, 'error');
+                }
+            });
+            
+            // Query Expansion Functions
+            function displayQueryExpansions(expansions) {
+                const expansionSection = document.getElementById('queryExpansionSection');
+                const expansionContainer = document.getElementById('queryExpansionContainer');
+                
+                if (!expansionSection || !expansionContainer) return;
+                
+                const confidencePercent = Math.round(expansions.confidence * 100);
+                
+                let html = `
+                    <div class="mb-4" style="border-bottom: 2px solid #00d1b2; padding-bottom: 1rem;">
+                        <div class="level mb-2">
+                            <div class="level-left">
+                                <div class="level-item">
+                                    <span class="icon has-text-primary"><i class="fas fa-lightbulb"></i></span>
+                                    <span><strong>Query Expansion Suggestions</strong> <span class="tag is-primary is-light">${confidencePercent}% Confidence</span></span>
+                                </div>
+                            </div>
+                            <div class="level-right">
+                                <div class="level-item">
+                                    <button class="delete" onclick="hideQueryExpansions()" aria-label="Close"></button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="is-size-7 has-text-grey">Based on analysis of your uploaded documents</p>
+                    </div>
+                `;
+                
+                // Display identified themes
+                if (expansions.identified_themes && expansions.identified_themes.length > 0) {
+                    html += `
+                        <div class="mb-3">
+                            <strong class="is-size-7">Identified Themes:</strong><br>
+                            ${expansions.identified_themes.map(theme => `<span class="tag is-info is-light mr-1 mb-1">${theme}</span>`).join('')}
+                        </div>
+                    `;
+                }
+                
+                // Display common MeSH terms
+                if (expansions.common_mesh_terms && expansions.common_mesh_terms.length > 0) {
+                    html += `
+                        <div class="mb-4">
+                            <strong class="is-size-7">Common MeSH Terms:</strong><br>
+                            ${expansions.common_mesh_terms.map(term => `<span class="tag is-success is-light mr-1 mb-1">${term}</span>`).join('')}
+                        </div>
+                    `;
+                }
+                
+                // Display suggested queries
+                html += '<div class="mb-3 mt-3"><strong class="is-size-6">Suggested Expanded Queries:</strong></div>';
+                
+                expansions.suggested_queries.forEach((suggestion, index) => {
+                    html += `
+                        <div class="box mb-3 expansion-box">
+                            <div class="content">
+                                <p class="mb-2"><strong class="has-text-info">${suggestion.type.replace('_', ' ').toUpperCase()}</strong></p>
+                                <p class="is-size-7 has-text-grey mb-2">${suggestion.description}</p>
+                                <div class="field has-addons">
+                                    <div class="control is-expanded">
+                                        <input type="text" class="input is-small" value="${suggestion.query}" 
+                                               id="expansion_query_${index}" readonly>
+                                    </div>
+                                    <div class="control">
+                                        <button class="button is-small is-info" onclick="useExpansionQuery(${index})">
+                                            <span class="icon is-small"><i class="fas fa-check"></i></span>
+                                            <span>Use This</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                expansionContainer.innerHTML = html;
+                expansionSection.classList.remove('hidden');
+                
+                // Store expansions for use
+                window.currentExpansions = expansions;
+            }
+            
+            function hideQueryExpansions() {
+                const expansionSection = document.getElementById('queryExpansionSection');
+                if (expansionSection) {
+                    expansionSection.classList.add('hidden');
+                }
+            }
+            
+            window.useExpansionQuery = function(index) {
+                if (window.currentExpansions && window.currentExpansions.suggested_queries[index]) {
+                    const expandedQuery = window.currentExpansions.suggested_queries[index].query;
+                    
+                    // Apply to search field
+                    document.getElementById('pubmedQuery').value = expandedQuery;
+                    
+                    // Update clear button
+                    updateClearButtonVisibility();
+                    
+                    // Clear all expansion suggestions
+                    hideQueryExpansions();
+                    
+                    // Show success message
+                    showStatus('Expanded query applied! You can now search PubMed with the expanded query.', 'success');
+                    
+                    // Scroll to search button
+                    document.getElementById('searchPubMedBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            };
+
+            // Clear PubMed results and query
+            document.getElementById('clearPubMedBtn').addEventListener('click', () => {
+                clearPubMedResults();
+            });
+
+            // Show/hide clear button based on query field content
+            function updateClearButtonVisibility() {
+                const queryField = document.getElementById('pubmedQuery');
+                const clearBtn = document.getElementById('clearPubMedBtn');
+                const hasQuery = queryField.value.trim().length > 0;
+                if (hasQuery) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+            }
+
+            // Monitor query field for changes
+            document.getElementById('pubmedQuery').addEventListener('input', updateClearButtonVisibility);
+            document.getElementById('pubmedQuery').addEventListener('change', updateClearButtonVisibility);
+
+            function clearPubMedResults() {
+                // Clear search query field
+                document.getElementById('pubmedQuery').value = '';
+                document.getElementById('pubmedCount').value = '10';
+                document.getElementById('pubmedSearchField').value = 'TITLE_ABSTRACT';
+                document.getElementById('pubmedDateRange').value = '';
+                
+                // Clear results display
+                const resultsDiv = document.getElementById('pubmedResults');
+                const resultsList = document.getElementById('pubmedResultsList');
+                resultsList.innerHTML = '';
+                resultsDiv.classList.add('hidden');
+                
+                // Clear query expansions
+                hideQueryExpansions();
+                
+                // Clear internal state
+                currentPubMedResults = [];
+                currentSearchQuery = '';
+                
+                // Clear any selected PubMed documents from the file list
+                selectedPubMedDocs = [];
+                updateFileList();
+                updateStartButton();
+                
+                // Hide clear button
+                updateClearButtonVisibility();
+                
+                // Show status message
+                showStatus('PubMed search cleared', 'info');
+            }
+
+            // Auto-Suggest Functionality
+            document.getElementById('autoSuggestPubMedBtn').addEventListener('click', async () => {
+                const btn = document.getElementById('autoSuggestPubMedBtn');
+                const originalHTML = btn.innerHTML;
+                
+                try {
+                    // Show loading state
+                    btn.disabled = true;
+                    btn.innerHTML = '<span class="icon"><span class="loading-spinner"></span></span><span>Analyzing Documents...</span>';
+                    showStatus('Analyzing your documents to generate query suggestions...', 'info');
+                    
+                    // Collect file paths from uploaded files
+                    // Note: We need to upload files first and get their paths
+                    // For now, we'll create FormData with the files
+                    const formData = new FormData();
+                    uploadedFiles.forEach(file => {
+                        formData.append('files', file);
+                    });
+                    
+                    // First upload files temporarily
+                    const uploadResponse = await fetch('/api/scientist/upload-temp', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    let filePaths = [];
+                    if (uploadResponse.ok) {
+                        const uploadData = await uploadResponse.json();
+                        filePaths = uploadData.file_paths || [];
+                    } else {
+                        // Fallback: try to use file names (this won't work, but shows the error)
+                        filePaths = uploadedFiles.map(f => f.name);
+                    }
+                    
+                    // Call auto-suggest API
+                    const response = await fetch('/api/scientist/pubmed/auto-suggest', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            file_paths: filePaths
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        showStatus(`Generated ${data.num_suggestions} query suggestions`, 'success');
+                        displayAutoSuggestions(data);  // Pass full data object, not just suggestions
+                    } else {
+                        // Show error in modal
+                        showAutoSuggestError(data.error);
+                    }
+                    
+                } catch (error) {
+                    console.error('Auto-suggest error:', error);
+                    showStatus('Auto-suggest failed: ' + error.message, 'error');
+                    showAutoSuggestError('Unexpected error: ' + error.message);
+                } finally {
+                    // Restore button
+                    btn.disabled = uploadedFiles.length === 0;
+                    btn.innerHTML = originalHTML;
+                }
+            });
+            
+            function createSuggestionCard(suggestion, index) {
+                const div = document.createElement('div');
+                div.className = `suggestion-card method-${suggestion.method} strategy-${suggestion.strategy_type || 'general'}`;
+                
+                const confidencePercent = Math.round(suggestion.confidence * 100);
+                
+                // Get strategy icon and color
+                const strategyInfo = getStrategyInfo(suggestion.strategy_type || 'general');
+                
+                // Format details based on method
+                let detailsHTML = '';
+                if (suggestion.method === 'llm' && suggestion.details) {
+                    detailsHTML = `
+                        <div class="detail-item">
+                            <div class="detail-label">Identified Domain</div>
+                            <div class="detail-value">${suggestion.details.domain || 'Not specified'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Key Concepts</div>
+                            <div class="detail-value">${(suggestion.details.key_concepts || []).join(', ')}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Reasoning</div>
+                            <div class="detail-value">${suggestion.details.reasoning || 'N/A'}</div>
+                        </div>
+                    `;
+                } else if (suggestion.method === 'keyword' && suggestion.details) {
+                    const topTerms = (suggestion.details.extracted_terms || []).slice(0, 10);
+                    detailsHTML = `
+                        <div class="detail-item">
+                            <div class="detail-label">Top Extracted Terms</div>
+                            <div class="detail-value">${topTerms.map(t => t.term).join(', ')}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Consistency Score</div>
+                            <div class="detail-value">${Math.round((suggestion.details.consistency_score || 0) * 100)}%</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Documents Analyzed</div>
+                            <div class="detail-value">${suggestion.details.num_documents || 0}</div>
+                        </div>
+                    `;
+                } else if (suggestion.method === 'strategy' && suggestion.details) {
+                    // Strategy-specific details
+                    detailsHTML = `
+                        <div class="detail-item">
+                            <div class="detail-label">Strategy Approach</div>
+                            <div class="detail-value">${suggestion.strategy_description || 'N/A'}</div>
+                        </div>
+                    `;
+                    
+                    if (suggestion.details.terms_used) {
+                        detailsHTML += `
+                            <div class="detail-item">
+                                <div class="detail-label">Terms Used</div>
+                                <div class="detail-value">${suggestion.details.terms_used.join(', ')}</div>
+                            </div>
+                        `;
+                    }
+                    
+                    if (suggestion.details.date_range) {
+                        detailsHTML += `
+                            <div class="detail-item">
+                                <div class="detail-label">Date Range</div>
+                                <div class="detail-value">${suggestion.details.date_range}</div>
+                            </div>
+                        `;
+                    }
+                    
+                    if (suggestion.details.logic) {
+                        detailsHTML += `
+                            <div class="detail-item">
+                                <div class="detail-label">Search Logic</div>
+                                <div class="detail-value">${suggestion.details.logic}</div>
+                            </div>
+                        `;
+                    }
+                }
+                
+                div.innerHTML = `
+                    <div class="suggestion-header">
+                        <div class="suggestion-badges">
+                            <span class="suggestion-method-badge badge-${suggestion.method}">
+                                ${suggestion.method === 'llm' ? 'AI Analysis' : 
+                                  suggestion.method === 'keyword' ? 'Keyword Extraction' : 
+                                  suggestion.method === 'strategy' ? 'Strategy' : 'Hybrid'}
+                            </span>
+                            <span class="suggestion-strategy-badge badge-${suggestion.strategy_type || 'general'}" 
+                                  data-strategy="${suggestion.strategy_type || 'general'}">
+                                <i class="fas ${strategyInfo.icon}"></i>
+                                ${strategyInfo.label}
+                            </span>
+                        </div>
+                        <div class="suggestion-confidence">
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" style="width: ${confidencePercent}%"></div>
+                            </div>
+                            <span class="confidence-text">${confidencePercent}%</span>
+                        </div>
+                    </div>
+                    
+                    ${suggestion.strategy_description ? `
+                        <div class="strategy-description">
+                            <i class="fas fa-info-circle"></i>
+                            ${suggestion.strategy_description}
+                        </div>
+                    ` : ''}
+                    
+                    <div class="suggestion-query">
+                        <input type="text" 
+                               class="suggestion-query-input" 
+                               value="${suggestion.query}"
+                               id="query-${index}">
+                    </div>
+                    
+                    <div class="suggestion-actions">
+                        <button class="btn-use-query" onclick="useQuery(${index})">
+                            <span class="icon"><i class="fas fa-check"></i></span>
+                            <span>Use This Query</span>
+                        </button>
+                    </div>
+                    
+                    <div class="details-toggle-spacing">
+                        <span class="details-toggle" onclick="toggleDetails(${index})">
+                            <i class="fas fa-chevron-down"></i>
+                            <span>Show Details</span>
+                        </span>
+                    </div>
+                    
+                    <div class="suggestion-details" id="details-${index}">
+                        ${detailsHTML}
+                    </div>
+                `;
+                
+                return div;
+            }
+            
+            function getStrategyInfo(strategyType) {
+                const strategies = {
+                    'broad': { label: 'Broad', icon: 'fa-expand-arrows-alt', color: '#3273dc' },
+                    'specific': { label: 'Specific', icon: 'fa-bullseye', color: '#48c774' },
+                    'temporal': { label: 'Temporal', icon: 'fa-clock', color: '#ff3860' },
+                    'mesh': { label: 'MeSH Terms', icon: 'fa-sitemap', color: '#f14668' },
+                    'author': { label: 'Author-Focused', icon: 'fa-user', color: '#ffdd57' },
+                    'combination': { label: 'Combined', icon: 'fa-layer-group', color: '#7957d5' },
+                    'general': { label: 'General', icon: 'fa-search', color: '#4a4a4a' }
+                };
+                
+                return strategies[strategyType] || strategies['general'];
+            }
+            
+            window.toggleDetails = function(index) {
+                const details = document.getElementById(`details-${index}`);
+                const toggle = details.previousElementSibling.querySelector('.details-toggle');
+                const toggleText = toggle.querySelector('span:last-child');
+                
+                if (details.classList.contains('is-active')) {
+                    details.classList.remove('is-active');
+                    toggle.classList.remove('is-active');
+                    toggleText.textContent = 'Show Details';
+                } else {
+                    details.classList.add('is-active');
+                    toggle.classList.add('is-active');
+                    toggleText.textContent = 'Hide Details';
+                }
+            };
+            
+            window.useQuery = function(index) {
+                const queryInput = document.getElementById(`query-${index}`);
+                const query = queryInput.value;
+                
+                // Populate the PubMed query field
+                document.getElementById('pubmedQuery').value = query;
+                
+                // Update clear button visibility
+                updateClearButtonVisibility();
+                
+                // Close modal
+                closeAutoSuggestModal();
+                
+                // Generate query expansion suggestions from the base query and uploaded documents
+                generateQueryExpansionsFromDocuments(query);
+                
+                // Show success message
+                showStatus('Query applied! Review expansion suggestions below or search PubMed.', 'success');
+                
+                // Scroll to PubMed section
+                document.getElementById('pubmedQuery').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            };
+            
+            // Generate query expansions from uploaded documents (not PubMed results)
+            async function generateQueryExpansionsFromDocuments(baseQuery) {
+                // Get the current suggestions data which includes extracted terms
+                if (!window.lastAutoSuggestData) return;
+                
+                const suggestions = window.lastAutoSuggestData.suggestions;
+                if (!suggestions || suggestions.length === 0) return;
+                
+                // Extract key terms from all suggestions
+                const allTerms = new Set();
+                suggestions.forEach(suggestion => {
+                    if (suggestion.details) {
+                        // From keyword matching
+                        if (suggestion.details.extracted_terms) {
+                            suggestion.details.extracted_terms.forEach(t => allTerms.add(t.term));
+                        }
+                        // From LLM analysis
+                        if (suggestion.details.key_concepts) {
+                            suggestion.details.key_concepts.forEach(c => allTerms.add(c));
+                        }
+                    }
+                });
+                
+                // Create expansion suggestions
+                const termsArray = Array.from(allTerms).slice(0, 15);
+                if (termsArray.length < 3) return;
+                
+                const expansionData = {
+                    has_expansions: true,
+                    original_query: baseQuery,
+                    confidence: 0.75,
+                    articles_analyzed: 0,
+                    identified_themes: termsArray.slice(0, 10),
+                    common_mesh_terms: [],
+                    suggested_queries: []
+                };
+                
+                // Suggestion 1: Add top related terms with OR
+                const topTerms = termsArray.slice(0, 3);
+                expansionData.suggested_queries.push({
+                    query: `(${baseQuery}) OR (${topTerms.join(' OR ')})`,
+                    description: `Expanded with related concepts: ${topTerms.join(', ')}`,
+                    type: 'concept_expansion'
+                });
+                
+                // Suggestion 2: Specific focus on primary concepts
+                const specificTerms = termsArray.slice(0, 2);
+                expansionData.suggested_queries.push({
+                    query: `(${baseQuery}) AND (${specificTerms.join(' OR ')})`,
+                    description: `Focused search combining with: ${specificTerms.join(', ')}`,
+                    type: 'focused_expansion'
+                });
+                
+                // Display the expansions
+                displayQueryExpansions(expansionData);
+            }
+            
+            // Store auto-suggest data for later use
+            function displayAutoSuggestions(data) {
+                const modal = document.getElementById('autoSuggestModal');
+                const container = document.getElementById('suggestionsContainer');
+                
+                // Store full data for expansion generation
+                window.lastAutoSuggestData = data;
+                
+                container.innerHTML = '';
+                
+                // Display each suggestion
+                const suggestions = data.suggestions || [];
+                suggestions.forEach((suggestion, index) => {
+                    const card = createSuggestionCard(suggestion, index);
+                    container.appendChild(card);
+                });
+                
+                // Show modal
+                modal.classList.add('is-active');
+            }
+            
+            window.closeAutoSuggestModal = function() {
+                const modal = document.getElementById('autoSuggestModal');
+                modal.classList.remove('is-active');
+            };
+            
+            function showAutoSuggestError(errorMessage) {
+                const modal = document.getElementById('autoSuggestModal');
+                const container = document.getElementById('suggestionsContainer');
+                
+                // Parse error message for suggestions
+                const lines = errorMessage.split('\n');
+                const mainError = lines[0];
+                const suggestions = lines.filter(l => l.trim().startsWith('-'));
+                
+                let suggestionsHTML = '';
+                if (suggestions.length > 0) {
+                    suggestionsHTML = `
+                        <ul class="error-suggestions">
+                            ${suggestions.map(s => `<li>${s.replace('-', '').trim()}</li>`).join('')}
+                        </ul>
+                    `;
+                }
+                
+                container.innerHTML = `
+                    <div class="error-message">
+                        <h5><i class="fas fa-exclamation-triangle"></i> Analysis Failed</h5>
+                        <p>${mainError}</p>
+                        ${suggestionsHTML}
+                    </div>
+                `;
+                
+                // Show modal
+                modal.classList.add('is-active');
+            }
+
+            // Initialize after DOM is loaded
+            updateStepButtons();
+            updateClearButtonVisibility();
+        }); // End of DOMContentLoaded
+    </script>
+</body>
+</html>

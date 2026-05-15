@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 1000px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"all_labels": "present, absent", "color": "#bf2d13", "description": "N-Staging", "font": {"color": "white"}, "id": "1", "label": "1 - N-Staging", "name": "N-Staging", "shape": "dot", "type": "Staging", "x": 632, "y": -479}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "The number of lymph nodes that are found to be affected by a disease or condition, such as cancer. This variable is important for determining the stage and extent of the disease, as well as guiding treatment decisions.", "font": {"color": "white"}, "id": "2", "label": "2 - Number of Affected Lymph Nodes", "name": "Number of Affected Lymph Nodes", "shape": "dot", "type": "Staging", "x": 506, "y": -301}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "The total number of lymph nodes found to have cancer metastasis.", "font": {"color": "white"}, "id": "3", "label": "3 - Number of Lymph Nodes Metastasis", "name": "Number of Lymph Nodes Metastasis", "shape": "dot", "type": "Staging", "x": 433, "y": -359}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "The size of the largest lymph node with cancer metastasis, which can indicate more aggressive disease.", "font": {"color": "white"}, "id": "4", "label": "4 - Largest Diameter of Positive Lymph Node", "name": "Largest Diameter of Positive Lymph Node", "shape": "dot", "type": "Staging", "x": 738, "y": -340}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "The presence or absence of cancer cells extending beyond the lymph node capsule, which can worsen prognosis.", "font": {"color": "white"}, "id": "5", "label": "5 - Extranodal Extension", "name": "Extranodal Extension", "shape": "dot", "type": "Staging", "x": 639, "y": -326}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "The ratio of positive lymph nodes to the total number of lymph nodes removed, which can provide a more accurate prognosis than N-stage alone.", "font": {"color": "white"}, "id": "6", "label": "6 - Lymph Node Ratio", "name": "Lymph Node Ratio", "shape": "dot", "type": "Staging", "x": 584, "y": -292}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "A histopathological examination of the lymph node can confirm the presence or absence of extranodal extension.", "font": {"color": "white"}, "id": "7", "label": "7 - Histopathological Examination", "name": "Histopathological Examination", "shape": "dot", "type": "Diagnostics", "x": 768, "y": -241}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Imaging tests such as CT or MRI scans can help identify extranodal extension by showing the presence of cancer cells outside of the lymph node.", "font": {"color": "white"}, "id": "8", "label": "8 - Imaging Test Results", "name": "Imaging Test Results", "shape": "dot", "type": "Diagnostics", "x": 637, "y": -236}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "The results of a lymph node biopsy can provide information about the presence or absence of extranodal extension.", "font": {"color": "white"}, "id": "9", "label": "9 - Lymph Node Biopsy Results", "name": "Lymph Node Biopsy Results", "shape": "dot", "type": "Diagnostics", "x": 700, "y": -252}, {"all_labels": "Extracapsular Spread of Lymph Nodes, Unilateral Lymph Node Involvement, Bilateral Lymph Node Involvement, Absence of Lymph Node Involvement, Enlarged Lymph Node Size, present, absent", "color": "#F6FF00", "description": "Indicate the presence and location of cancerous cells in the body.", "font": {"color": "white"}, "id": "10", "label": "10 - PET Scan Results", "name": "PET Scan Results", "shape": "dot", "type": "Diagnostics", "x": 423, "y": -178}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "2", "to": "1"}, {"arrows": "to", "from": "3", "to": "1"}, {"arrows": "to", "from": "4", "to": "1"}, {"arrows": "to", "from": "5", "to": "1"}, {"arrows": "to", "from": "6", "to": "1"}, {"arrows": "to", "from": "5", "to": "7"}, {"arrows": "to", "from": "5", "to": "8"}, {"arrows": "to", "from": "5", "to": "9"}, {"arrows": "to", "from": "3", "to": "10"}, {"arrows": "to", "from": "2", "to": "10"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": false, "solver": "barnesHut", "stabilization": {"enabled": true, "fit": true}}, "interaction": {"multiselect": true, "selectable": true, "dragNodes": true, "dragView": true, "zoomView": true, "navigationButtons": true}, "edges": {"color": {"inherit": true}, "smooth": {"type": "continuous"}}, "nodes": {"fixed": {"x": false, "y": false}, "shape": "dot", "size": 10, "borderWidth": 0, "font": {"size": 6, "align": "middle"}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

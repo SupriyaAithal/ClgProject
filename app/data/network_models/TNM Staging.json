@@ -1,0 +1,661 @@
+{
+    "nodes": [
+        {
+            "id": "1",
+            "name": "Staging Laryngeal Cancer",
+            "node_type": "Staging",
+            "description": "Staging Laryngeal Cancer",
+            "cpd": {
+                "state_labels": [
+                    "Stage 0 - Carcinoma in Situ",
+                    "Stage I - Early Invasive Cancer",
+                    "Stage II - Advanced Invasive Cancer",
+                    "Stage III - Advanced Cancer With Spread to One or More Lymph Nodes",
+                    "Stage IV - Advanced Cancer With Spread to Multiple Lymph Nodes or Other Organs"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [],
+                "state_labels_description": [
+                    "Abnormal cells are found in the lining of the larynx but have not grown beyond it. This stage is also known as high-grade dysplasia.",
+                    "The cancer has grown into the larynx but has not spread to nearby tissues outside the larynx. It may have invaded the vocal cords, but they still move normally.",
+                    "The cancer has spread to nearby tissues outside the larynx, such as the thyroid gland or the tissues around the larynx. The vocal cords may not move normally.",
+                    "The cancer has spread to one or more lymph nodes on the same side of the neck as the primary tumor. The cancer may also have spread to tissues around the larynx.",
+                    "The cancer has spread to multiple lymph nodes on both sides of the neck, to the soft tissues of the neck, or to other parts of the body, such as the lungs or bones. This stage may also include cancers that have grown deeply into the tissues around the larynx or have spread to the base of the tongue, the soft palate, or the wall of the pharynx."
+                ]
+            },
+            "x": 38,
+            "y": -38,
+            "color": "#bf2d13"
+        },
+        {
+            "id": "2",
+            "name": "T Stage",
+            "node_type": "Staging",
+            "description": "Describes the size and extent of the primary tumor in the larynx.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -141,
+            "y": 72
+        },
+        {
+            "id": "3",
+            "name": "N Stage",
+            "node_type": "Staging",
+            "description": "Describes the spread of cancer to nearby lymph nodes.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 24,
+            "y": 121
+        },
+        {
+            "id": "4",
+            "name": "M Stage",
+            "node_type": "Staging",
+            "description": "Describes the spread of cancer to distant organs or tissues.",
+            "cpd": {
+                "state_labels": [
+                    "M0",
+                    "M1"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [],
+                "state_labels_description": [
+                    "No distant metastasis",
+                    "Distant metastasis present"
+                ]
+            },
+            "x": 187,
+            "y": 127
+        },
+        {
+            "id": "11",
+            "name": "T1",
+            "node_type": "Staging",
+            "description": "T1 larynx primary tumors are limited to one vocal cord or anterior commissure with normal mobility. [1889]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -335,
+            "y": 70
+        },
+        {
+            "id": "12",
+            "name": "T1b",
+            "node_type": "Staging",
+            "description": "T1b tumors involve both vocal cords. [1889]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -336,
+            "y": 124
+        },
+        {
+            "id": "13",
+            "name": "T2",
+            "node_type": "Staging",
+            "description": "T2 tumors involve more than one vocal cord or the immobility of one vocal cord. [1889]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -333,
+            "y": 161
+        },
+        {
+            "id": "14",
+            "name": "T3",
+            "node_type": "Staging",
+            "description": "T3 tumors extend to the supraglottis, subglottis, or both, with normal or impaired vocal cord mobility. [1889]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -336,
+            "y": 210
+        },
+        {
+            "id": "15",
+            "name": "T4a",
+            "node_type": "Staging",
+            "description": "T4a tumors invade through the thyroid cartilage or invade tissues beyond the larynx, such as the trachea, soft tissues of the neck, or esophagus. [1889]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -323,
+            "y": 256
+        },
+        {
+            "id": "16",
+            "name": "T4b",
+            "node_type": "Staging",
+            "description": "T4b tumors directly invade prevertebral space, encases carotid artery, or involve mediastinal structures. [1889]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -300,
+            "y": 294
+        },
+        {
+            "id": "21",
+            "name": "Location of Involved Lymph Nodes",
+            "node_type": "Staging",
+            "description": "The location of the involved lymph nodes is also considered in assessing the 'N' stage. Lymph nodes in certain regions, such as the jugular or upper mediastinal nodes, are more indicative of a higher 'N' stage than nodes in other regions.",
+            "cpd": {
+                "state_labels": [
+                    "Supraclavicular Lymph Nodes",
+                    "Lateral Neck Lymph Nodes",
+                    "Anterior Cervical Lymph Nodes",
+                    "Posterior Cervical Lymph Nodes",
+                    "Jugulodigastric Lymph Nodes",
+                    "No Involved Lymph Nodes"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [],
+                "state_labels_description": [
+                    "Involvement of lymph nodes located above the clavicle, indicating advanced stage of laryngeal cancer, typically stage IV.",
+                    "Involvement of lymph nodes located in the lateral neck, suggesting regional spread of laryngeal cancer, typically stage III or IV.",
+                    "Involvement of lymph nodes located in the anterior cervical region, indicating regional spread of laryngeal cancer, typically stage III or IV.",
+                    "Involvement of lymph nodes located in the posterior cervical region, suggesting regional spread of laryngeal cancer, typically stage III or IV.",
+                    "Involvement of lymph nodes located in the jugulodigastric region, indicating regional spread of laryngeal cancer, typically stage III or IV.",
+                    "No involvement of laryngeal cancer in the lymph nodes, indicating early stage of laryngeal cancer, typically stage I or II."
+                ]
+            },
+            "x": -75,
+            "y": 307
+        },
+        {
+            "id": "22",
+            "name": "Number of Involved Lymph Nodes",
+            "node_type": "Staging",
+            "description": "The number of lymph nodes involved is another important criterion in assessing the 'N' stage. The more lymph nodes that are involved, the higher the 'N' stage is likely to be.",
+            "cpd": {
+                "state_labels": [
+                    "0 Involved Lymph Nodes",
+                    "1-2 Involved Lymph Nodes",
+                    "3-6 Involved Lymph Nodes",
+                    "7 or More Involved Lymph Nodes"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [],
+                "state_labels_description": [
+                    "No evidence of lymph node involvement, typically associated with early-stage laryngeal cancer",
+                    "Minimal lymph node involvement, potentially indicating regional spread of cancer, often seen in intermediate-stage laryngeal cancer",
+                    "Moderate lymph node involvement, suggesting more extensive regional spread of cancer, commonly found in advanced-stage laryngeal cancer",
+                    "Significant lymph node involvement, indicative of widespread regional spread of cancer, typically associated with late-stage laryngeal cancer"
+                ]
+            },
+            "x": 22,
+            "y": 313
+        },
+        {
+            "id": "23",
+            "name": "Tumor Size",
+            "node_type": "Staging",
+            "description": "The size of the primary tumor is a crucial factor in assessing the 'N' stage of laryngeal cancer. Tumors that are larger than 4 centimeters are more likely to have spread to nearby lymph nodes, indicating a higher 'N' stage.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 110,
+            "y": 314
+        },
+        {
+            "id": "24",
+            "name": "Computed Tomography (CT) Scan",
+            "node_type": "Diagnostics",
+            "description": "CT scan is a common diagnostic test used to locate involved lymph nodes in cancer patients and assess their size, location, and extent of involvement. [1797, 139]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -222,
+            "y": 602
+        },
+        {
+            "id": "25",
+            "name": "Fine-Needle Aspiration Biopsy",
+            "node_type": "Diagnostics",
+            "description": "Fine-needle aspiration biopsy is a common diagnostic test used to locate and evaluate the condition of involved lymph nodes in cancer patients. [1797]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -186,
+            "y": 626
+        },
+        {
+            "id": "26",
+            "name": "Magnetic Resonance Imaging (MRI)",
+            "node_type": "Diagnostics",
+            "description": "MRI is a common diagnostic test used to locate involved lymph nodes in cancer patients and assess their size, location, and extent of involvement. [1797, 139]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -134,
+            "y": 611
+        },
+        {
+            "id": "27",
+            "name": "Physical Examination",
+            "node_type": "Diagnostics",
+            "description": "Physical examination is a common diagnostic test used to locate involved lymph nodes in cancer patients. [1797]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -100,
+            "y": 620
+        },
+        {
+            "id": "28",
+            "name": "Positron Emission Tomography (PET) Scan",
+            "node_type": "Diagnostics",
+            "description": "PET scan is a common diagnostic test used to locate involved lymph nodes in cancer patients and assess their size, location, and extent of involvement. [1797]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -34,
+            "y": 607
+        },
+        {
+            "id": "29",
+            "name": "Ultrasound",
+            "node_type": "Diagnostics",
+            "description": "Although not explicitly mentioned in the context, ultrasound is a commonly used diagnostic test to locate and evaluate the condition of lymph nodes. [llm]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 23,
+            "y": 612
+        },
+        {
+            "id": "30",
+            "name": "M0",
+            "node_type": "Staging",
+            "description": "M0 in the TNM staging system for cancer indicates no distant metastasis. [1314]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    ""
+                ],
+                "parents_state_amount": [
+                    ""
+                ],
+                "probabilities_values": [
+                    ""
+                ]
+            },
+            "x": 272,
+            "y": 272
+        },
+        {
+            "id": "31",
+            "name": "M1",
+            "node_type": "Staging",
+            "description": "M1 in the TNM staging system for cancer represents the presence of distant metastasis. [1314]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    ""
+                ],
+                "parents_state_amount": [
+                    ""
+                ],
+                "probabilities_values": [
+                    ""
+                ]
+            },
+            "x": 401,
+            "y": 208
+        },
+        {
+            "id": "32",
+            "name": "Distant Organs",
+            "node_type": "Staging",
+            "description": "The status of distant organs, which can help determine whether the cancer has spread to other parts of the body.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 413,
+            "y": 484
+        },
+        {
+            "id": "33",
+            "name": "Lymph Nodes",
+            "node_type": "Staging",
+            "description": "The status of the lymph nodes, which can help determine whether the cancer has spread beyond the primary tumor site.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 351,
+            "y": 501
+        },
+        {
+            "id": "34",
+            "name": "Distant Metastasis",
+            "node_type": "Staging",
+            "description": "The absence or presence of distant metastasis, which is used to determine whether a cancer case should be classified as M0 or not.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 286,
+            "y": 511
+        },
+        {
+            "id": "35",
+            "name": "Bone",
+            "node_type": "Staging",
+            "description": "Bone metastasis is also considered in the M1 classification of the TNM staging system, as it is a frequent site of distant spread for several types of cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    ""
+                ],
+                "parents_state_amount": [
+                    ""
+                ],
+                "probabilities_values": [
+                    ""
+                ]
+            },
+            "x": 720,
+            "y": 192
+        },
+        {
+            "id": "36",
+            "name": "Brain",
+            "node_type": "Staging",
+            "description": "The brain is a less common but still important site of distant metastasis, and is included in the M1 classification of the TNM staging system.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    ""
+                ],
+                "parents_state_amount": [
+                    ""
+                ],
+                "probabilities_values": [
+                    ""
+                ]
+            },
+            "x": 719,
+            "y": 241
+        },
+        {
+            "id": "37",
+            "name": "Liver",
+            "node_type": "Staging",
+            "description": "The liver is another common site for distant metastasis, and is included in the M1 classification of the TNM staging system.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    ""
+                ],
+                "parents_state_amount": [
+                    ""
+                ],
+                "probabilities_values": [
+                    ""
+                ]
+            },
+            "x": 718,
+            "y": 350
+        },
+        {
+            "id": "38",
+            "name": "Lungs",
+            "node_type": "Staging",
+            "description": "The lungs are a common site for distant metastasis in various types of cancer, and are considered in the M1 classification of the TNM staging system.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    ""
+                ],
+                "parents_state_amount": [
+                    ""
+                ],
+                "probabilities_values": [
+                    ""
+                ]
+            },
+            "x": 722,
+            "y": 294
+        }
+    ],
+    "edges": [
+        [
+            "1",
+            "2"
+        ],
+        [
+            "1",
+            "3"
+        ],
+        [
+            "1",
+            "4"
+        ],
+        [
+            "2",
+            "11"
+        ],
+        [
+            "2",
+            "12"
+        ],
+        [
+            "2",
+            "13"
+        ],
+        [
+            "2",
+            "14"
+        ],
+        [
+            "2",
+            "15"
+        ],
+        [
+            "2",
+            "16"
+        ],
+        [
+            "3",
+            "21"
+        ],
+        [
+            "3",
+            "22"
+        ],
+        [
+            "3",
+            "23"
+        ],
+        [
+            "21",
+            "24"
+        ],
+        [
+            "21",
+            "25"
+        ],
+        [
+            "21",
+            "26"
+        ],
+        [
+            "21",
+            "27"
+        ],
+        [
+            "21",
+            "28"
+        ],
+        [
+            "21",
+            "29"
+        ],
+        [
+            "4",
+            "30"
+        ],
+        [
+            "4",
+            "31"
+        ],
+        [
+            "30",
+            "32"
+        ],
+        [
+            "30",
+            "33"
+        ],
+        [
+            "30",
+            "34"
+        ],
+        [
+            "31",
+            "35"
+        ],
+        [
+            "31",
+            "36"
+        ],
+        [
+            "31",
+            "37"
+        ],
+        [
+            "31",
+            "38"
+        ]
+    ]
+}

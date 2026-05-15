@@ -1,0 +1,48 @@
+# AutoRAG Flask — Ollama runs on the host (or elsewhere); point OLLAMA_BASE_URL accordingly.
+# Usage:
+#   docker compose up --build
+# Host Ollama from container (Linux): OLLAMA_BASE_URL=http://host.docker.internal:11434
+#   requires extra_hosts below (Compose v2.1+).
+
+services:
+  autorag:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: autorag:latest
+    ports:
+      - "8888:8888"
+    environment:
+      # Reach host Ollama from the container (see also extra_hosts)
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    env_file:
+      - path: AutoRAG/.env
+        required: false
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - autorag_uploads:/app/AutoRAG/simple_uploads
+      - autorag_vector_db:/app/AutoRAG/simple_vector_db
+      - autorag_workflows:/app/AutoRAG/workflow_results
+      - autorag_evaluation:/app/AutoRAG/evaluation_results
+      - autorag_fine_tuned:/app/AutoRAG/fine_tuned_models
+      - autorag_fine_tuning_jobs:/app/AutoRAG/fine_tuning_jobs
+      - huggingface_cache:/home/appuser/.cache/huggingface
+    # Uncomment on NVIDIA GPU hosts after installing the NVIDIA Container Toolkit:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  autorag_uploads:
+  autorag_vector_db:
+  autorag_workflows:
+  autorag_evaluation:
+  autorag_fine_tuned:
+  autorag_fine_tuning_jobs:
+  huggingface_cache:

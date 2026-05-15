@@ -1,0 +1,756 @@
+{% extends "base.html" %}
+
+{% block title %}3D Vector Embeddings Visualization - AutoRAG{% endblock %}
+
+{% block content %}
+<div class="container py-6">
+    <!-- Header -->
+    <div class="columns is-centered">
+        <div class="column is-10">
+            <div class="is-flex is-justify-content-space-between is-align-items-center">
+                <div>
+                    <h1 class="title is-3 has-text-primary mb-2">
+                        <span class="icon">
+                            <i class="fas fa-cube"></i>
+                        </span>
+                        <span>3D Vector Embeddings</span>
+                    </h1>
+                    <p class="subtitle is-6 has-text-grey">Interactive 3D visualization of document embeddings with clickable chunks</p>
+                </div>
+                <div>
+                    <button class="button is-primary" onclick="generateAllVisualizations()">
+                        <span class="icon">
+                            <i class="fas fa-redo"></i>
+                        </span>
+                        <span>Generate All</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Model Selection -->
+    <div class="columns is-centered">
+        <div class="column is-10">
+            <div class="card">
+                <div class="card-content">
+                    <div class="columns">
+                        <div class="column is-6">
+                            <div class="field">
+                                <label for="model-select" class="label">Select Embedding Model</label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select id="model-select">
+                                            <option value="">Choose a model...</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-6">
+                            <div class="field">
+                                <label class="label">Actions</label>
+                                <div class="control">
+                                    <button class="button is-primary" id="load-visualization-btn" disabled>
+                                        <span class="icon">
+                                            <i class="fas fa-cube"></i>
+                                        </span>
+                                        <span>Load 3D Visualization</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Visualization Container -->
+    <div class="columns is-centered" id="visualization-container" style="display: none;">
+        <div class="column is-9">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-title">
+                        <span class="icon">
+                            <i class="fas fa-cube"></i>
+                        </span>
+                        <span id="visualization-title">3D Vector Embeddings</span>
+                    </div>
+                    <div class="card-header-icon">
+                        <button class="button is-small is-outlined" onclick="resetView()">
+                            <span class="icon">
+                                <i class="fas fa-redo"></i>
+                            </span>
+                            <span>Reset View</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content" style="position: relative;">
+                    <div id="plotly-3d-container" style="height: 600px; width: 100%;"></div>
+                    <!-- Loading overlay - initially hidden -->
+                    <div id="plot-loading-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.9); display: none; align-items: center; justify-content: center; z-index: 100;">
+                        <div class="has-text-centered">
+                            <div class="icon is-large">
+                                <i class="fas fa-spinner fa-spin fa-2x has-text-primary"></i>
+                            </div>
+                            <p class="mt-2 has-text-grey">Loading 3D visualization...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legend Sidebar -->
+        <div class="column is-3">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-title">
+                        <span class="icon has-text-success">
+                            <i class="fas fa-list"></i>
+                        </span>
+                        <span>Documents</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div id="legend-container" style="max-height: 400px; overflow-y: auto;">
+                        <!-- Legend items will be generated dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <div class="card-header-title">
+                        <span class="icon has-text-warning">
+                            <i class="fas fa-sliders-h"></i>
+                        </span>
+                        <span>Controls</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <button class="button is-small is-fullwidth is-info is-light mb-2" onclick="showAllDocuments()">
+                        <span class="icon">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                        <span>Show All</span>
+                    </button>
+                    <button class="button is-small is-fullwidth is-light mb-2" onclick="hideAllDocuments()">
+                        <span class="icon">
+                            <i class="fas fa-eye-slash"></i>
+                        </span>
+                        <span>Hide All</span>
+                    </button>
+                    <button class="button is-small is-fullwidth is-primary is-light" onclick="resetView()">
+                        <span class="icon">
+                            <i class="fas fa-undo"></i>
+                        </span>
+                        <span>Reset View</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="columns is-centered" id="loading-state">
+        <div class="column is-10">
+            <div class="has-text-centered py-5">
+                <div class="icon is-large">
+                    <i class="fas fa-spinner fa-spin has-text-primary"></i>
+                </div>
+                <p class="mt-2 has-text-grey">Loading available models...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- No Models Message -->
+    <div class="columns is-centered" id="no-models" style="display: none;">
+        <div class="column is-10">
+            <div class="has-text-centered py-5">
+                <span class="icon is-large">
+                    <i class="fas fa-cube has-text-grey" style="font-size: 4rem;"></i>
+                </span>
+                <h4 class="title is-4 has-text-grey mt-3">No Embedding Models Available</h4>
+                <p class="subtitle is-6 has-text-grey">Process some documents first to generate embeddings for visualization.</p>
+                <a href="{{ url_for('model_comparison_home') }}" class="button is-primary">
+                    <span class="icon">
+                        <i class="fas fa-play"></i>
+                    </span>
+                    <span>Start Workflow</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chunk Content Modal -->
+<div class="modal" id="chunkModal">
+    <div class="modal-background"></div>
+    <div class="modal-card is-large">
+        <header class="modal-card-head">
+            <p class="modal-card-title" id="chunk-modal-title">Chunk Content</p>
+            <button class="delete" aria-label="close"></button>
+        </header>
+        <section class="modal-card-body">
+            <div class="content">
+                <div class="field">
+                    <label class="label">Document</label>
+                    <p class="subtitle is-6" id="chunk-document-name">-</p>
+                </div>
+                <div class="field">
+                    <label class="label">Chunk ID</label>
+                    <p class="subtitle is-6" id="chunk-id">-</p>
+                </div>
+                <div class="field">
+                    <label class="label">Chunk Index</label>
+                    <p class="subtitle is-6" id="chunk-index">-</p>
+                </div>
+                <div class="field">
+                    <label class="label">Content</label>
+                    <div class="box">
+                        <pre id="chunk-content" style="white-space: pre-wrap; font-family: inherit; max-height: 400px; overflow-y: auto;">-</pre>
+                    </div>
+                </div>
+                <div class="field" id="chunk-metadata-section" style="display: none;">
+                    <label class="label">Metadata</label>
+                    <div class="box">
+                        <pre id="chunk-metadata" style="white-space: pre-wrap; font-family: inherit; max-height: 200px; overflow-y: auto;">-</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="modal-card-foot">
+            <button class="button" id="chunk-modal-close">Close</button>
+            <button class="button is-primary" id="copy-chunk-content">
+                <span class="icon">
+                    <i class="fas fa-copy"></i>
+                </span>
+                <span>Copy Content</span>
+            </button>
+        </footer>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Plotly.js for 3D visualizations -->
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<style>
+.legend-item {
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    background: #f5f5f5;
+}
+
+.legend-item:hover {
+    border-color: #00d1b2;
+    transform: translateX(4px);
+}
+
+.legend-item.active {
+    border-color: #00d1b2;
+    background: #f0fdf4;
+}
+
+.legend-item.hidden {
+    opacity: 0.5;
+    background: #fafafa;
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-right: 0.5rem;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+</style>
+
+<script>
+let currentPlot = null;
+let currentModel = null;
+let visualizationData = null;
+let visibleDocuments = new Set();
+let documentColors = {};
+
+const COLORS = [
+    '#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8',
+    '#F7DC6F', '#BB8FCE', '#85C1E2', '#F8B739', '#52B788',
+    '#E63946', '#06FFA5', '#118AB2', '#EF476F', '#FFD166'
+];
+
+document.addEventListener('DOMContentLoaded', function() {
+    loadAvailableModels();
+    setupEventListeners();
+});
+
+function setupEventListeners() {
+    // Model selection
+    document.getElementById('model-select').addEventListener('change', function() {
+        const selectedModel = this.value;
+        const loadBtn = document.getElementById('load-visualization-btn');
+        loadBtn.disabled = !selectedModel;
+        if (selectedModel) {
+            loadBtn.classList.remove('is-outlined');
+        } else {
+            loadBtn.classList.add('is-outlined');
+        }
+    });
+    
+    // Load visualization button
+    document.getElementById('load-visualization-btn').addEventListener('click', loadVisualization);
+    
+    // Modal event listeners
+    setupModalListeners();
+}
+
+function setupModalListeners() {
+    // Close modal buttons
+    document.querySelectorAll('#chunkModal .delete, #chunk-modal-close').forEach(btn => {
+        btn.addEventListener('click', closeChunkModal);
+    });
+    
+    // Copy content button
+    document.getElementById('copy-chunk-content').addEventListener('click', copyChunkContent);
+    
+    // Close modal on background click
+    document.getElementById('chunkModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeChunkModal();
+        }
+    });
+}
+
+async function loadAvailableModels() {
+    try {
+        const response = await fetch('/api/visualizations/models');
+        if (response.ok) {
+            const data = await response.json();
+            populateModelSelect(data);
+        } else {
+            throw new Error('Failed to load models');
+        }
+    } catch (error) {
+        console.error('Error loading models:', error);
+        showNoModels();
+    }
+}
+
+function populateModelSelect(data) {
+    const modelSelect = document.getElementById('model-select');
+    const collections = data.status?.collections || {};
+
+    console.log('Received data:', data);
+    console.log('Collections:', collections);
+
+    // Clear existing options except the first one
+    modelSelect.innerHTML = '<option value="">Choose a model...</option>';
+
+    let hasModels = false;
+    for (const [collectionName, collectionInfo] of Object.entries(collections)) {
+        console.log(`Collection ${collectionName}:`, collectionInfo);
+
+        // Check if collection has data - be more lenient with status check
+        if (collectionInfo.chunk_count > 0) {
+            const option = document.createElement('option');
+            option.value = collectionName;
+            option.textContent = `${collectionInfo.model_name} (${collectionInfo.chunk_count} chunks)`;
+            modelSelect.appendChild(option);
+            hasModels = true;
+        }
+    }
+
+    if (!hasModels) {
+        console.log('No models with data found');
+        showNoModels();
+    } else {
+        console.log('Models loaded successfully');
+        hideLoadingState();
+    }
+}
+
+function showNoModels() {
+    document.getElementById('loading-state').style.display = 'none';
+    document.getElementById('no-models').style.display = 'block';
+}
+
+function hideLoadingState() {
+    document.getElementById('loading-state').style.display = 'none';
+}
+
+async function loadVisualization() {
+    const selectedModel = document.getElementById('model-select').value;
+    if (!selectedModel) return;
+
+    currentModel = selectedModel;
+
+    // Reset document visibility tracking
+    visibleDocuments.clear();
+    documentColors = {};
+
+    // Hide ALL loading/empty states
+    document.getElementById('loading-state').style.display = 'none';
+    document.getElementById('no-models').style.display = 'none';
+
+    const container = document.getElementById('visualization-container');
+    const plotContainer = document.getElementById('plotly-3d-container');
+    const legendContainer = document.getElementById('legend-container');
+    const loadBtn = document.getElementById('load-visualization-btn');
+    const loadingOverlay = document.getElementById('plot-loading-overlay');
+
+    // Show loading state on button
+    loadBtn.classList.add('is-loading');
+    loadBtn.disabled = true;
+
+    // Show visualization container and loading overlay
+    container.style.display = 'flex';
+    loadingOverlay.style.display = 'flex';
+    legendContainer.innerHTML = '<div class="has-text-centered py-3"><i class="fas fa-spinner fa-spin has-text-grey"></i></div>';
+
+    try {
+        const response = await fetch(`/api/visualizations/model/${encodeURIComponent(selectedModel)}`);
+        if (response.ok) {
+            const data = await response.json();
+            if (data.success) {
+                create3DVisualization(data.data);
+                document.getElementById('visualization-title').textContent = `3D Visualization - ${selectedModel}`;
+            } else {
+                throw new Error(data.error || 'Failed to load visualization data');
+            }
+        } else {
+            const error = await response.json();
+            throw new Error(error.error || 'Failed to load visualization');
+        }
+    } catch (error) {
+        console.error('Error loading visualization:', error);
+        loadingOverlay.style.display = 'none';
+        plotContainer.innerHTML = `
+            <div class="has-text-centered py-5">
+                <span class="icon is-large has-text-danger" style="font-size: 4rem;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </span>
+                <h4 class="title is-4 has-text-danger mt-3">Error Loading Visualization</h4>
+                <p class="subtitle is-6 has-text-grey">${error.message}</p>
+                <button class="button is-primary" onclick="loadVisualization()">
+                    <span class="icon">
+                        <i class="fas fa-redo"></i>
+                    </span>
+                    <span>Try Again</span>
+                </button>
+            </div>
+        `;
+        legendContainer.innerHTML = '<p class="has-text-grey is-size-7">Error loading documents</p>';
+    } finally {
+        // Always remove loading state from button
+        loadBtn.classList.remove('is-loading');
+        loadBtn.disabled = false;
+    }
+}
+
+function create3DVisualization(data) {
+    // Store visualization data for later use
+    visualizationData = data;
+
+    // Generate legend from traces
+    generateLegend(data.traces);
+
+    // Render the plot
+    renderPlot();
+}
+
+function generateLegend(traces) {
+    const legendContainer = document.getElementById('legend-container');
+
+    if (!traces || traces.length === 0) {
+        legendContainer.innerHTML = '<p class="has-text-grey is-size-7">No documents available</p>';
+        return;
+    }
+
+    // Assign colors and add all documents to visible set
+    const legendHtml = traces.map((trace, index) => {
+        const docName = trace.name || `Document ${index + 1}`;
+        const color = COLORS[index % COLORS.length];
+        documentColors[docName] = color;
+        visibleDocuments.add(docName);
+
+        // Count points in this trace
+        const pointCount = trace.x ? trace.x.length : 0;
+
+        return `
+            <div class="legend-item active" data-doc-name="${docName}" onclick="toggleDocument('${docName.replace(/'/g, "\\'")}')">
+                <div class="is-flex is-align-items-center">
+                    <span class="legend-color" style="background-color: ${color};"></span>
+                    <div class="is-flex-grow-1">
+                        <strong class="is-size-7">${docName}</strong>
+                        <br>
+                        <span class="tag is-small is-light">${pointCount} chunks</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    legendContainer.innerHTML = legendHtml || '<p class="has-text-grey is-size-7">No documents</p>';
+}
+
+function renderPlot() {
+    const plotContainer = document.getElementById('plotly-3d-container');
+    const loadingOverlay = document.getElementById('plot-loading-overlay');
+
+    if (!visualizationData || !visualizationData.traces) {
+        loadingOverlay.style.display = 'none';
+        plotContainer.innerHTML = '<div class="has-text-centered py-5"><p class="has-text-grey">No visualization data available</p></div>';
+        return;
+    }
+
+    // Filter traces based on visible documents and apply custom colors
+    const filteredTraces = visualizationData.traces
+        .filter(trace => visibleDocuments.has(trace.name))
+        .map((trace, index) => {
+            const color = documentColors[trace.name] || COLORS[index % COLORS.length];
+            return {
+                ...trace,
+                marker: {
+                    ...trace.marker,
+                    color: color
+                }
+            };
+        });
+
+    // Create layout (hide built-in legend since we have custom sidebar)
+    const layout = {
+        ...visualizationData.layout,
+        showlegend: false
+    };
+
+    // Clear any existing content before rendering
+    plotContainer.innerHTML = '';
+
+    // Create the 3D plot
+    Plotly.newPlot(plotContainer, filteredTraces, layout, {
+        responsive: true,
+        displayModeBar: true,
+        modeBarButtonsToRemove: ['pan2d', 'lasso2d', 'select2d'],
+        displaylogo: false
+    }).then(function() {
+        currentPlot = plotContainer;
+
+        // Hide loading overlay after plot is rendered
+        loadingOverlay.style.display = 'none';
+
+        // Add click event listener for chunk content
+        plotContainer.on('plotly_click', function(eventData) {
+            if (eventData.points && eventData.points.length > 0) {
+                const point = eventData.points[0];
+                const customData = point.customdata;
+
+                if (customData) {
+                    showChunkModal(customData, true);
+                }
+            }
+        });
+    }).catch(function(error) {
+        console.error('Plotly rendering error:', error);
+        loadingOverlay.style.display = 'none';
+        plotContainer.innerHTML = `
+            <div class="has-text-centered py-5">
+                <span class="icon is-large has-text-danger">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </span>
+                <p class="has-text-danger mt-2">Error rendering visualization</p>
+            </div>
+        `;
+    });
+}
+
+function toggleDocument(docName) {
+    const legendItem = document.querySelector(`[data-doc-name="${docName}"]`);
+
+    if (visibleDocuments.has(docName)) {
+        visibleDocuments.delete(docName);
+        if (legendItem) {
+            legendItem.classList.remove('active');
+            legendItem.classList.add('hidden');
+        }
+    } else {
+        visibleDocuments.add(docName);
+        if (legendItem) {
+            legendItem.classList.add('active');
+            legendItem.classList.remove('hidden');
+        }
+    }
+
+    renderPlot();
+}
+
+function showAllDocuments() {
+    if (!visualizationData || !visualizationData.traces) return;
+
+    visibleDocuments.clear();
+    visualizationData.traces.forEach(trace => {
+        visibleDocuments.add(trace.name);
+    });
+
+    document.querySelectorAll('.legend-item').forEach(item => {
+        item.classList.add('active');
+        item.classList.remove('hidden');
+    });
+
+    renderPlot();
+}
+
+function hideAllDocuments() {
+    visibleDocuments.clear();
+
+    document.querySelectorAll('.legend-item').forEach(item => {
+        item.classList.remove('active');
+        item.classList.add('hidden');
+    });
+
+    renderPlot();
+}
+
+function formatChunkId(chunkId) {
+    if (!chunkId) return 'N/A';
+
+    // If chunk ID is short enough, return as-is
+    if (chunkId.length <= 40) return chunkId;
+
+    // Try to extract meaningful parts from the chunk ID
+    // Format is often: uuid_shortid_method_shortid_method_index
+    // We want to show: first uuid (truncated) + method + index
+    const parts = chunkId.split('_');
+    if (parts.length >= 2) {
+        const uuid = parts[0].substring(0, 8);
+        const lastPart = parts[parts.length - 1];
+        const methodPart = parts.find(p => ['propositional', 'recursive', 'semantic', 'sentence'].includes(p.toLowerCase()));
+
+        if (methodPart) {
+            return `${uuid}...${methodPart}_${lastPart}`;
+        }
+        return `${uuid}..._${lastPart}`;
+    }
+
+    // Fallback: truncate with ellipsis
+    return chunkId.substring(0, 20) + '...' + chunkId.substring(chunkId.length - 15);
+}
+
+function showChunkModal(chunkData) {
+    // Populate modal with chunk data
+    document.getElementById('chunk-document-name').textContent = chunkData.document_name || 'Unknown';
+
+    // Use metadata chunk_id (original preprocessing ID) instead of ChromaDB document ID
+    const metadataChunkId = chunkData.metadata?.chunk_id;
+    document.getElementById('chunk-id').textContent = metadataChunkId || chunkData.chunk_id || 'N/A';
+
+    document.getElementById('chunk-index').textContent = (chunkData.chunk_index !== undefined && chunkData.chunk_index !== null) ? chunkData.chunk_index : 'N/A';
+    document.getElementById('chunk-content').textContent = chunkData.chunk_content || 'No content available';
+    
+    // Show metadata if available
+    const metadataSection = document.getElementById('chunk-metadata-section');
+    const metadataElement = document.getElementById('chunk-metadata');
+    
+    if (chunkData.metadata && Object.keys(chunkData.metadata).length > 0) {
+        metadataElement.textContent = JSON.stringify(chunkData.metadata, null, 2);
+        metadataSection.style.display = 'block';
+    } else {
+        metadataSection.style.display = 'none';
+    }
+    
+    // Show modal
+    document.getElementById('chunkModal').classList.add('is-active');
+}
+
+function closeChunkModal() {
+    document.getElementById('chunkModal').classList.remove('is-active');
+}
+
+function copyChunkContent() {
+    const content = document.getElementById('chunk-content').textContent;
+    navigator.clipboard.writeText(content).then(() => {
+        // Show success feedback
+        const button = document.getElementById('copy-chunk-content');
+        const originalText = button.innerHTML;
+        button.innerHTML = '<span class="icon"><i class="fas fa-check"></i></span><span>Copied!</span>';
+        button.classList.add('is-success');
+        
+        setTimeout(() => {
+            button.innerHTML = originalText;
+            button.classList.remove('is-success');
+        }, 2000);
+    }).catch(err => {
+        console.error('Failed to copy content:', err);
+        showAlert('Failed to copy content to clipboard', 'danger');
+    });
+}
+
+function resetView() {
+    if (currentPlot && currentModel) {
+        // Reset the camera view to default
+        Plotly.relayout(currentPlot, {
+            'scene.camera.eye': {'x': 1.8, 'y': 1.8, 'z': 1.8},
+            'scene.camera.center': {'x': 0, 'y': 0, 'z': 0},
+            'scene.camera.up': {'x': 0, 'y': 0, 'z': 1}
+        });
+    }
+}
+
+async function generateAllVisualizations() {
+    if (!confirm('This will generate visualizations for all available models and chunking methods. This may take some time. Continue?')) {
+        return;
+    }
+    
+    showAlert('Generating visualizations...', 'info');
+    
+    try {
+        const response = await fetch('/api/generate_all_visualizations', {
+            method: 'POST'
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            showAlert('Visualizations generated successfully', 'success');
+            loadAvailableModels(); // Reload models
+        } else {
+            const error = await response.json();
+            showAlert('Error generating visualizations: ' + error.error, 'danger');
+        }
+    } catch (error) {
+        showAlert('Error generating visualizations: ' + error.message, 'danger');
+    }
+}
+
+function showAlert(message, type) {
+    // Create a simple alert notification
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `notification is-${type} is-light`;
+    alertDiv.style.position = 'fixed';
+    alertDiv.style.top = '20px';
+    alertDiv.style.right = '20px';
+    alertDiv.style.zIndex = '9999';
+    alertDiv.style.maxWidth = '400px';
+    
+    alertDiv.innerHTML = `
+        <button class="delete" onclick="this.parentElement.remove()"></button>
+        ${message}
+    `;
+    
+    document.body.appendChild(alertDiv);
+    
+    // Auto-remove after 5 seconds
+    setTimeout(() => {
+        if (alertDiv.parentElement) {
+            alertDiv.remove();
+        }
+    }, 5000);
+}
+</script>
+{% endblock %}

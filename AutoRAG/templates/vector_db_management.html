@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Vector Database Management - AutoRAG{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="columns is-centered">
+        <div class="column is-10">
+            <div class="box">
+                <div class="level">
+                    <div class="level-left">
+                        <div class="level-item">
+                            <div>
+                                <h1 class="title is-3 mb-1">
+                                    <span class="icon has-text-primary">
+                                        <i class="fas fa-database"></i>
+                                    </span>
+                                    Vector Database Overview
+                                </h1>
+                                <p class="subtitle is-6 has-text-grey">
+                                    Inspect the persisted registry for the shared vector database used by the workflows.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if not manager_available %}
+                    <div class="notification is-warning is-light">
+                        <p class="mb-2"><strong>Vector database unavailable</strong></p>
+                        <p>{{ error_message or 'Vector database access is disabled for the current workflow instance.' }}</p>
+                    </div>
+                {% else %}
+                    {% if error_message %}
+                        <div class="notification is-warning is-light">
+                            {{ error_message }}
+                        </div>
+                    {% endif %}
+
+                    <div class="columns is-multiline mt-2">
+                        <div class="column is-4">
+                            <div class="box has-background-white-ter">
+                                <p class="heading">Total Documents</p>
+                                <p class="title is-4">{{ summary.total_documents }}</p>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="box has-background-white-ter">
+                                <p class="heading">Tracked Workflows</p>
+                                <p class="title is-4">{{ summary.total_workflows }}</p>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="box has-background-white-ter">
+                                <p class="heading">Database Size</p>
+                                <p class="title is-4">{{ '%.2f'|format(summary.database_size_mb) }} MB</p>
+                                <p class="subtitle is-7 has-text-grey">({{ summary.database_size_bytes }} bytes)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content">
+                        <p class="has-text-grey">
+                            <strong>Storage path:</strong>
+                            <code>{{ db_path }}</code>
+                        </p>
+                        <p class="has-text-grey">
+                            <strong>Registry updated:</strong>
+                            {{ summary.last_updated }}
+                        </p>
+                    </div>
+
+                    <h2 class="title is-5 mt-5">Collections</h2>
+                    {% if collections %}
+                        <div class="table-container">
+                            <table class="table is-fullwidth is-striped is-hoverable">
+                                <thead>
+                                    <tr>
+                                        <th>Collection</th>
+                                        <th>Model</th>
+                                        <th>Documents</th>
+                                        <th>Chunks</th>
+                                        <th>Status</th>
+                                        <th>Dimensions</th>
+                                        <th>Created</th>
+                                        <th>Updated</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for collection in collections %}
+                                        <tr>
+                                            <td><code>{{ collection.name }}</code></td>
+                                            <td>{{ collection.display_name }}</td>
+                                            <td>{{ collection.document_count }}</td>
+                                            <td>{{ collection.chunk_count }}</td>
+                                            <td>
+                                                <span class="tag is-light {% if collection.status == 'ready' %}is-success{% elif collection.status == 'empty' %}is-info{% else %}is-warning{% endif %}">
+                                                    {{ collection.status|capitalize }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                {% if collection.actual_dimension %}
+                                                    {{ collection.actual_dimension }} {% if not collection.dimension_compatible %}<span class="tag is-danger is-light">mismatch</span>{% endif %}
+                                                {% elif collection.expected_dimension %}
+                                                    {{ collection.expected_dimension }}
+                                                {% else %}
+                                                    &mdash;
+                                                {% endif %}
+                                            </td>
+                                            <td>{{ collection.created_at or 'Unknown' }}</td>
+                                            <td>{{ collection.updated_at or 'Unknown' }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="notification is-info is-light">
+                            No collections found. Run a workflow that stores embeddings to populate the database.
+                        </div>
+                    {% endif %}
+
+                    {% if summary.dimension_issues %}
+                        <h2 class="title is-5 mt-6">Dimension Warnings</h2>
+                        <div class="notification is-warning is-light">
+                            <ul>
+                                {% for issue in summary.dimension_issues %}
+                                    <li>
+                                        <strong>{{ issue.collection }}</strong> &mdash;
+                                        {{ issue.issue }}
+                                        (expected {{ issue.expected_dim }}, found {{ issue.actual_dim }})
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% endblock %}

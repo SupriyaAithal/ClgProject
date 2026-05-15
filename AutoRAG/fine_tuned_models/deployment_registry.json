@@ -1,0 +1,20 @@
+{
+  "624c5668-e7a2-4fbb-a0b6-0637fd02198c_Alibaba-NLP/gte-large-en-v1.5": {
+    "workflow_id": "624c5668-e7a2-4fbb-a0b6-0637fd02198c",
+    "base_model": "Alibaba-NLP/gte-large-en-v1.5",
+    "model_path": "fine_tuned_models/624c5668-e7a2-4fbb-a0b6-0637fd02198c_Alibaba-NLP_gte-large-en-v1.5_20260316_221809/best_model",
+    "registered_at": "2026-03-16T22:23:45.528745"
+  },
+  "624c5668-e7a2-4fbb-a0b6-0637fd02198c_BAAI/bge-large-en-v1.5": {
+    "workflow_id": "624c5668-e7a2-4fbb-a0b6-0637fd02198c",
+    "base_model": "BAAI/bge-large-en-v1.5",
+    "model_path": "fine_tuned_models/624c5668-e7a2-4fbb-a0b6-0637fd02198c_BAAI_bge-large-en-v1.5_20260316_222103/best_model",
+    "registered_at": "2026-03-16T22:23:45.528765"
+  },
+  "624c5668-e7a2-4fbb-a0b6-0637fd02198c_neuml/pubmedbert-base-embeddings": {
+    "workflow_id": "624c5668-e7a2-4fbb-a0b6-0637fd02198c",
+    "base_model": "neuml/pubmedbert-base-embeddings",
+    "model_path": "fine_tuned_models/624c5668-e7a2-4fbb-a0b6-0637fd02198c_neuml_pubmedbert-base-embeddings_20260316_222303/best_model",
+    "registered_at": "2026-03-16T22:23:45.528768"
+  }
+}

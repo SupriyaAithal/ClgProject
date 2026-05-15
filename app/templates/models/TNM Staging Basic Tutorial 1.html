@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 1000px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"all_labels": "present, absent", "color": "#FFFFFF", "description": "Laryngeal Cancer", "font": {"color": "white"}, "id": "1", "label": "1 - Laryngeal Cancer", "name": "Laryngeal Cancer", "shape": "dot", "type": "Root Node", "x": -24, "y": -34}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "Describes the size and extent of the primary tumor in laryngeal cancer.", "font": {"color": "white"}, "id": "2", "label": "2 - Tumor Stage (T)", "name": "Tumor Stage (T)", "shape": "dot", "type": "Staging", "x": -103, "y": 107}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "Describes the spread of laryngeal cancer to nearby lymph nodes.", "font": {"color": "white"}, "id": "3", "label": "3 - Node Stage (N)", "name": "Node Stage (N)", "shape": "dot", "type": "Staging", "x": -32, "y": 107}, {"all_labels": "M0, M1", "color": "#bf2d13", "description": "Describes the presence of distant metastasis in laryngeal cancer.", "font": {"color": "white"}, "id": "4", "label": "4 - Metastasis Stage (M)", "name": "Metastasis Stage (M)", "shape": "dot", "type": "Staging", "x": 55, "y": 101}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "No distant metastasis", "font": {"color": "white"}, "id": "5", "label": "5 - M0", "name": "M0", "shape": "dot", "type": "Staging", "x": 131, "y": 214}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "Distant metastasis (e.g. spread to lungs, bones, or other organs)", "font": {"color": "white"}, "id": "6", "label": "6 - M1", "name": "M1", "shape": "dot", "type": "Staging", "x": 205, "y": 184}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "Refers to the presence or absence of cancer in the lymph nodes. In general, if there is no evidence of cancer in the lymph nodes, it suggests that the cancer has not spread and supports the classification of M0 stage.", "font": {"color": "white"}, "id": "7", "label": "7 - Lymph Node Status", "name": "Lymph Node Status", "shape": "dot", "type": "Staging", "x": 120, "y": 295}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Imaging tests, such as CT scans, PET scans, and MRI scans, can also be used to determine the presence or absence of cancer in the lymph nodes. These tests can help identify enlarged or abnormal lymph nodes, which may indicate the presence of cancer.", "font": {"color": "white"}, "id": "8", "label": "8 - Imaging Tests", "name": "Imaging Tests", "shape": "dot", "type": "Diagnostics", "x": 169, "y": 362}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "FNA biopsy is a common diagnostic test used to determine the presence or absence of cancer in the lymph nodes. It involves using a thin needle to extract cells from the lymph node, which are then examined for signs of cancer.", "font": {"color": "white"}, "id": "9", "label": "9 - Fine Needle Aspiration (FNA) Biopsy", "name": "Fine Needle Aspiration (FNA) Biopsy", "shape": "dot", "type": "Diagnostics", "x": 111, "y": 364}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Blood tests, such as complete blood count (CBC) and lactate dehydrogenase (LDH) levels, can provide additional information about the presence or absence of cancer in the lymph nodes. However, these tests are not typically used as the primary diagnostic tool for lymph node cancer.", "font": {"color": "white"}, "id": "10", "label": "10 - Blood Tests", "name": "Blood Tests", "shape": "dot", "type": "Diagnostics", "x": 58, "y": 363}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "Indicates whether the cancer has spread to the lungs.", "font": {"color": "white"}, "id": "11", "label": "11 - Presence of Lung Metastasis", "name": "Presence of Lung Metastasis", "shape": "dot", "type": "Staging", "x": 236, "y": 321}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "Indicates whether the cancer has spread to the bones.", "font": {"color": "white"}, "id": "12", "label": "12 - Presence of Bone Metastasis", "name": "Presence of Bone Metastasis", "shape": "dot", "type": "Staging", "x": 296, "y": 355}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "Indicates whether the cancer has spread to other organs.", "font": {"color": "white"}, "id": "13", "label": "13 - Presence of Other Organ Metastasis", "name": "Presence of Other Organ Metastasis", "shape": "dot", "type": "Staging", "x": 359, "y": 321}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "Refers to the total number of organs or sites to which the cancer has spread.", "font": {"color": "white"}, "id": "14", "label": "14 - Number of Metastatic Sites", "name": "Number of Metastatic Sites", "shape": "dot", "type": "Staging", "x": 352, "y": 276}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "Refers to the size or extent of the metastatic tumors in the affected organs.", "font": {"color": "white"}, "id": "15", "label": "15 - Size of Metastatic Lesions", "name": "Size of Metastatic Lesions", "shape": "dot", "type": "Staging", "x": 413, "y": 242}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Biopsy may also be used to determine the size of metastatic lesions, as well as to identify the type of cancer and its characteristics.", "font": {"color": "white"}, "id": "16", "label": "16 - Biopsy", "name": "Biopsy", "shape": "dot", "type": "Diagnostics", "x": 636, "y": 299}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Imaging tests such as CT scans, MRI, and PET scans are typically used to determine the size of metastatic lesions.", "font": {"color": "white"}, "id": "17", "label": "17 - Imaging tests", "name": "Imaging tests", "shape": "dot", "type": "Diagnostics", "x": 643, "y": 253}, {"all_labels": "present, absent", "color": "#7d3e00", "description": "Alterations in DNA methylation and histone modification patterns can result in the silencing of tumor suppressor genes and the activation of oncogenes, promoting the growth of laryngeal cancer cells.", "font": {"color": "white"}, "id": "18", "label": "18 - Epigenetic changes", "name": "Epigenetic changes", "shape": "dot", "type": "Pathogenesis", "x": -8, "y": -207}, {"all_labels": "present, absent", "color": "#7d3e00", "description": "The formation of new blood vessels (angiogenesis) in the larynx provides nutrients and oxygen to cancer cells, facilitating their growth and proliferation during the early stages of laryngeal cancer.", "font": {"color": "white"}, "id": "19", "label": "19 - Angiogenesis", "name": "Angiogenesis", "shape": "dot", "type": "Pathogenesis", "x": 118, "y": -141}, {"all_labels": "present, absent", "color": "#7d3e00", "description": "Dysregulation of cell cycle checkpoints and regulators, such as cyclin D1 and p21, can lead to uncontrolled cell division and the development of laryngeal cancer.", "font": {"color": "white"}, "id": "20", "label": "20 - Altered cell cycle regulation", "name": "Altered cell cycle regulation", "shape": "dot", "type": "Pathogenesis", "x": 73, "y": -184}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Epigenetic changes accumulate over time, making older individuals more susceptible to laryngeal cancer.", "font": {"color": "white"}, "id": "21", "label": "21 - Age", "name": "Age", "shape": "dot", "type": "Risk Factor", "x": 213, "y": -265}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Tobacco smoke contains carcinogens that can induce epigenetic alterations, such as DNA methylation and histone modification, leading to the silencing of tumor suppressor genes and the activation of oncogenes in laryngeal cells.", "font": {"color": "white"}, "id": "22", "label": "22 - Tobacco Use", "name": "Tobacco Use", "shape": "dot", "type": "Risk Factor", "x": 145, "y": -271}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Alcohol can enhance the penetration of tobacco carcinogens into the laryngeal mucosa, promoting epigenetic changes and increasing the risk of laryngeal cancer.", "font": {"color": "white"}, "id": "23", "label": "23 - Alcohol Consumption", "name": "Alcohol Consumption", "shape": "dot", "type": "Risk Factor", "x": 108, "y": -302}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Exposure to certain environmental pollutants, such as airborne particulate matter and polycyclic aromatic hydrocarbons, can induce epigenetic alterations and contribute to laryngeal cancer risk.", "font": {"color": "white"}, "id": "24", "label": "24 - Environmental Pollutants", "name": "Environmental Pollutants", "shape": "dot", "type": "Risk Factor", "x": 82, "y": -328}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Prolonged exposure to occupational hazards, such as asbestos, coal dust, and diesel exhaust, can induce epigenetic alterations and increase the risk of laryngeal cancer.", "font": {"color": "white"}, "id": "25", "label": "25 - Occupational Exposures", "name": "Occupational Exposures", "shape": "dot", "type": "Risk Factor", "x": 22, "y": -320}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Individuals with certain genetic polymorphisms may have an increased susceptibility to epigenetic alterations and, consequently, an elevated risk of laryngeal cancer.", "font": {"color": "white"}, "id": "26", "label": "26 - Genetic Predisposition", "name": "Genetic Predisposition", "shape": "dot", "type": "Risk Factor", "x": -37, "y": -312}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Deficiencies in essential nutrients, such as folate, vitamin B12, and vitamin B6, can affect DNA methylation patterns and increase the risk of laryngeal cancer.", "font": {"color": "white"}, "id": "27", "label": "27 - Poor Nutrition", "name": "Poor Nutrition", "shape": "dot", "type": "Risk Factor", "x": -103, "y": -294}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Chemotherapy uses drugs to kill cancer cells. It is often used in combination with radiation therapy for more advanced laryngeal cancers.", "font": {"color": "white"}, "id": "28", "label": "28 - Chemotherapy", "name": "Chemotherapy", "shape": "dot", "type": "Treatment", "x": -319, "y": 236}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Radiation therapy uses high-energy rays to kill cancer cells. It is often used as the primary treatment for early-stage laryngeal cancer, or in combination with surgery or chemotherapy for more advanced cancers.", "font": {"color": "white"}, "id": "29", "label": "29 - Radiation Therapy", "name": "Radiation Therapy", "shape": "dot", "type": "Treatment", "x": -427, "y": 108}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Surgical removal of the tumor is a common treatment for early-stage laryngeal cancer. This may include removing the tumor and a small margin of healthy tissue, or removing the entire larynx (laryngectomy).", "font": {"color": "white"}, "id": "30", "label": "30 - Surgery", "name": "Surgery", "shape": "dot", "type": "Treatment", "x": -427, "y": 169}, {"all_labels": "present, absent", "color": "#f578ae", "description": "Targeted therapy uses drugs that specifically target the genetic changes in cancer cells. It is a relatively new approach for the treatment of laryngeal cancer and is still being studied.", "font": {"color": "white"}, "id": "31", "label": "31 - Targeted Therapy", "name": "Targeted Therapy", "shape": "dot", "type": "Treatment", "x": -372, "y": 209}, {"all_labels": "present, absent", "color": "#bf4413", "description": "A type of pneumonia that occurs when food, stomach acid, or saliva enters the lungs, often due to dysphagia.", "font": {"color": "white"}, "id": "32", "label": "32 - Aspiration Pneumonia", "name": "Aspiration Pneumonia", "shape": "dot", "type": "Complications", "x": -494, "y": -163}, {"all_labels": "present, absent", "color": "#bf4413", "description": "Difficulty swallowing due to damage or narrowing of the esophagus caused by radiation therapy or surgical intervention.", "font": {"color": "white"}, "id": "33", "label": "33 - Dysphagia", "name": "Dysphagia", "shape": "dot", "type": "Complications", "x": -533, "y": -143}, {"all_labels": "present, absent", "color": "#bf4413", "description": "Narrowing or stricture of the tracheostomy stoma, a potential complication following total laryngectomy.", "font": {"color": "white"}, "id": "34", "label": "34 - Laryngectomy Stenosis", "name": "Laryngectomy Stenosis", "shape": "dot", "type": "Complications", "x": -545, "y": -103}, {"all_labels": "present, absent", "color": "#bf4413", "description": "Swelling in the neck and face due to the removal of lymph nodes during surgery, which can disrupt the lymphatic system.", "font": {"color": "white"}, "id": "35", "label": "35 - Lymphedema", "name": "Lymphedema", "shape": "dot", "type": "Complications", "x": -479, "y": -78}, {"all_labels": "present, absent", "color": "#bf4413", "description": "A severe side effect of radiation therapy that can cause bone death in the jaw, leading to pain, infection, and difficulty eating.", "font": {"color": "white"}, "id": "36", "label": "36 - Osteoradionecrosis", "name": "Osteoradionecrosis", "shape": "dot", "type": "Complications", "x": -508, "y": -27}, {"all_labels": "present, absent", "color": "#bf4413", "description": "Dry mouth due to reduced saliva production, a common side effect of radiation therapy.", "font": {"color": "white"}, "id": "37", "label": "37 - Xerostomia", "name": "Xerostomia", "shape": "dot", "type": "Complications", "x": -528, "y": 50}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "1", "to": "2"}, {"arrows": "to", "from": "1", "to": "3"}, {"arrows": "to", "from": "1", "to": "4"}, {"arrows": "to", "from": "4", "to": "5"}, {"arrows": "to", "from": "4", "to": "6"}, {"arrows": "to", "from": "5", "to": "7"}, {"arrows": "to", "from": "7", "to": "8"}, {"arrows": "to", "from": "7", "to": "9"}, {"arrows": "to", "from": "7", "to": "10"}, {"arrows": "to", "from": "6", "to": "11"}, {"arrows": "to", "from": "6", "to": "12"}, {"arrows": "to", "from": "6", "to": "13"}, {"arrows": "to", "from": "6", "to": "14"}, {"arrows": "to", "from": "6", "to": "15"}, {"arrows": "to", "from": "15", "to": "16"}, {"arrows": "to", "from": "15", "to": "17"}, {"arrows": "to", "from": "18", "to": "1"}, {"arrows": "to", "from": "19", "to": "1"}, {"arrows": "to", "from": "20", "to": "1"}, {"arrows": "to", "from": "21", "to": "18"}, {"arrows": "to", "from": "22", "to": "18"}, {"arrows": "to", "from": "23", "to": "18"}, {"arrows": "to", "from": "24", "to": "18"}, {"arrows": "to", "from": "25", "to": "18"}, {"arrows": "to", "from": "26", "to": "18"}, {"arrows": "to", "from": "27", "to": "18"}, {"arrows": "to", "from": "1", "to": "28"}, {"arrows": "to", "from": "1", "to": "29"}, {"arrows": "to", "from": "1", "to": "30"}, {"arrows": "to", "from": "1", "to": "31"}, {"arrows": "to", "from": "2", "to": "28"}, {"arrows": "to", "from": "3", "to": "28"}, {"arrows": "to", "from": "4", "to": "28"}, {"arrows": "to", "from": "1", "to": "32"}, {"arrows": "to", "from": "1", "to": "33"}, {"arrows": "to", "from": "1", "to": "34"}, {"arrows": "to", "from": "1", "to": "35"}, {"arrows": "to", "from": "1", "to": "36"}, {"arrows": "to", "from": "1", "to": "37"}, {"arrows": "to", "from": "29", "to": "37"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": false, "solver": "barnesHut", "stabilization": {"enabled": true, "fit": true}}, "interaction": {"multiselect": true, "selectable": true, "dragNodes": true, "dragView": true, "zoomView": true, "navigationButtons": true}, "edges": {"color": {"inherit": true}, "smooth": {"type": "continuous"}}, "nodes": {"fixed": {"x": false, "y": false}, "shape": "dot", "size": 10, "borderWidth": 0, "font": {"size": 6, "align": "middle"}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

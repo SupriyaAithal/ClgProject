@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinician Interface - AutoRAG</title>
+    <link href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            background: #48c78e !important;
+        }
+
+        .navbar-brand .navbar-item {
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: white !important;
+        }
+
+        .navbar-item, .navbar-link {
+            color: white !important;
+        }
+
+        .navbar-item:hover, .navbar-link:hover {
+            background-color: rgba(255,255,255,0.1) !important;
+            color: white !important;
+        }
+
+        .navbar-burger {
+            color: white;
+        }
+
+        .navbar-burger span {
+            background-color: white;
+        }
+
+        .mode-indicator {
+            pointer-events: none;
+        }
+
+        .mode-indicator .tag {
+            border-radius: 999px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            padding: 0.4rem 0.75rem;
+        }
+
+        .mode-indicator .icon {
+            margin-right: 0.35rem;
+        }
+
+        .clinician-mode-tag {
+            background-color: #e8fff4;
+            color: #1f7a58;
+            border: 1px solid #8de0bd;
+        }
+
+        /* Icon-text alignment */
+        .icon-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Card layout fixes */
+        .interface-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header-custom {
+            background: linear-gradient(135deg, #48c78e 0%, #3ec786 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px 10px 0 0;
+            margin: -2rem -2rem 2rem -2rem;
+        }
+
+        .upload-area {
+            border: 2px dashed #dbdbdb;
+            border-radius: 10px;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: #f5f5f5;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: #48c78e;
+            background: #e8f5e8;
+        }
+
+        .upload-area.dragover {
+            border-color: #48c78e;
+            background: #e8f5e8;
+            transform: scale(1.02);
+        }
+
+        .file-list {
+            margin-top: 1rem;
+        }
+
+        .file-item {
+            background: #f5f5f5;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .file-item .file-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-grow: 1;
+        }
+
+        .file-item .file-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .btn-remove {
+            background: #f14668;
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-remove:hover {
+            background: #d63f5e;
+        }
+
+        .pubmed-section {
+            background: #e8f4fd;
+            border: 1px solid #b5dbf5;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .status-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .progress-section {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .btn-start-workflow {
+            background: linear-gradient(135deg, #48c78e 0%, #3ec786 100%);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-start-workflow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(72, 199, 142, 0.3);
+            color: white;
+        }
+
+        .btn-start-workflow:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Navbar dropdown fix */
+        .navbar-dropdown {
+            border-top: 2px solid #48c78e;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-dropdown .navbar-item {
+            color: #4a4a4a !important;
+        }
+
+        .navbar-dropdown .navbar-item:hover {
+            background-color: #f5f5f5 !important;
+            color: #48c78e !important;
+        }
+
+        /* Mobile navbar fix */
+        @media screen and (max-width: 1023px) {
+            .navbar-menu {
+                background-color: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            }
+
+            .navbar-menu .navbar-item {
+                color: #4a4a4a !important;
+            }
+
+            .navbar-menu .navbar-item:hover {
+                background-color: #f5f5f5 !important;
+                color: #48c78e !important;
+            }
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            border: 1px solid #b5dbf5;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-box h6 {
+            color: #0c5460;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box p {
+            color: #0c5460;
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        .clinician-content {
+            /* Fixed navbar height (3.25rem) + extra breathing room */
+            padding-top: calc(3.25rem + 1.75rem);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary is-fixed-top" role="navigation" aria-label="main navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item has-text-weight-bold" href="{{ url_for('index') }}">
+                    <span class="icon is-medium mr-2">
+                        <i class="fas fa-microchip"></i>
+                    </span>
+                    <span>AutoRAG</span>
+                </a>
+
+                <div class="navbar-item mode-indicator">
+                    <span class="tag clinician-mode-tag">
+                        <span class="icon is-small">
+                            <i class="fas fa-user-md"></i>
+                        </span>
+                        <span>Clinician Mode</span>
+                    </span>
+                </div>
+
+                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+
+            <div id="navbarMenu" class="navbar-menu">
+                <div class="navbar-start">
+                    <a class="navbar-item" href="{{ url_for('scientist_interface') }}">
+                        <span class="icon">
+                            <i class="fas fa-play-circle"></i>
+                        </span>
+                        <span>Start Workflow</span>
+                    </a>
+                    <a class="navbar-item" href="{{ url_for('list_workflows') }}">
+                        <span class="icon">
+                            <i class="fas fa-list-check"></i>
+                        </span>
+                        <span>Workflows</span>
+                    </a>
+                    <a class="navbar-item" href="{{ url_for('visualizations_page') }}">
+                        <span class="icon">
+                            <i class="fas fa-cube"></i>
+                        </span>
+                        <span>3D Visualizations</span>
+                    </a>
+                    <a class="navbar-item" href="{{ url_for('vector_db_management') }}">
+                        <span class="icon">
+                            <i class="fas fa-database"></i>
+                        </span>
+                        <span>Vector DB</span>
+                    </a>
+                    <a class="navbar-item" href="{{ url_for('document_management') }}">
+                        <span class="icon">
+                            <i class="fas fa-file-alt"></i>
+                        </span>
+                        <span>Documents</span>
+                    </a>
+                </div>
+
+                <div class="navbar-end">
+                    <div class="navbar-item has-dropdown is-hoverable">
+                        <a class="navbar-link">
+                            <span class="icon">
+                                <i class="fas fa-tools"></i>
+                            </span>
+                            <span>Advanced</span>
+                        </a>
+                        <div class="navbar-dropdown">
+                            <a class="navbar-item" href="{{ url_for('evaluation_page') }}">
+                                <span class="icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </span>
+                                <span>Evaluation</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Status Indicator -->
+    <div class="status-indicator" id="statusIndicator" style="display: none;">
+        <div class="notification is-info">
+            <button class="delete"></button>
+            <span class="icon">
+                <i class="fas fa-info-circle"></i>
+            </span>
+            <span id="statusMessage">Processing...</span>
+        </div>
+    </div>
+
+    <div class="container clinician-content">
+        <!-- Information Box -->
+        <!-- <div class="info-box">
+            <h6>
+                <span class="icon">
+                    <i class="fas fa-info-circle"></i>
+                </span>
+                <span>Clinician Mode - Simplified Interface</span>
+            </h6>
+            <p>This interface is optimized for medical professionals. Documents will be processed automatically using recursive chunking and the GTE-Large embedding model for optimal medical document understanding.</p>
+        </div> -->
+
+        <!-- Document Upload Section -->
+        <div class="interface-card">
+            <div class="card-header-custom">
+                <h4 class="is-size-4 mb-0">
+                    <span class="icon">
+                        <i class="fas fa-upload"></i>
+                    </span>
+                    <span>Document Upload</span>
+                </h4>
+            </div>
+
+            <div class="upload-area" id="uploadArea">
+                <span class="icon is-large has-text-grey-light">
+                    <i class="fas fa-cloud-upload-alt fa-3x"></i>
+                </span>
+                <h5 class="is-size-5 mt-3">Drag & Drop Files Here</h5>
+                <p class="has-text-grey">or click to browse</p>
+                <input type="file" id="fileInput" multiple accept=".pdf,.docx" style="display: none;">
+                <button class="button is-success is-outlined mt-3" onclick="document.getElementById('fileInput').click()">
+                    <span class="icon">
+                        <i class="fas fa-folder-open"></i>
+                    </span>
+                    <span>Browse Files</span>
+                </button>
+            </div>
+
+            <div class="file-list" id="fileList"></div>
+        </div>
+
+        <!-- PubMed Integration Section -->
+        <div class="interface-card">
+            <div class="card-header-custom">
+                <h4 class="is-size-4 mb-0">
+                    <span class="icon">
+                        <i class="fas fa-search"></i>
+                    </span>
+                    <span>PubMed Document Integration</span>
+                </h4>
+            </div>
+
+            <div class="pubmed-section">
+                <div class="columns">
+                    <div class="column is-half">
+                        <div class="field">
+                            <label class="label" for="pubmedQuery">Search Query</label>
+                            <div class="control">
+                                <input class="input" type="text" id="pubmedQuery"
+                                       placeholder="e.g., laryngeal cancer treatment guidelines">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-one-quarter">
+                        <div class="field">
+                            <label class="label" for="pubmedCount">Number of Documents</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="pubmedCount">
+                                        <option value="5">5</option>
+                                        <option value="10" selected>10</option>
+                                        <option value="15">15</option>
+                                        <option value="20">20</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-one-quarter">
+                        <div class="field">
+                            <label class="label" for="pubmedSearchField">Search Field</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="pubmedSearchField">
+                                        <option value="TITLE_ABSTRACT" selected>Title/Abstract</option>
+                                        <option value="TITLE">Title Only</option>
+                                        <option value="ABSTRACT">Abstract Only</option>
+                                        <option value="ALL_FIELDS">All Fields</option>
+                                        <option value="AUTHOR">Author</option>
+                                        <option value="JOURNAL">Journal</option>
+                                        <option value="MESH_TERMS">MeSH Terms</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="columns">
+                    <div class="column is-half">
+                        <div class="field">
+                            <label class="label" for="pubmedDateRange">Date Range (Optional)</label>
+                            <div class="control">
+                                <input class="input" type="text" id="pubmedDateRange"
+                                       placeholder="e.g., 2020:2024">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-half">
+                        <div class="field">
+                            <label class="label">&nbsp;</label>
+                            <div class="control">
+                                <button class="button is-primary" id="searchPubMedBtn">
+                                    <span class="icon">
+                                        <i class="fas fa-search"></i>
+                                    </span>
+                                    <span>Search PubMed</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pubmedResults" class="mt-3" style="display: none;">
+                <h6 class="is-size-6 has-text-weight-semibold">Search Results:</h6>
+                <div id="pubmedResultsList"></div>
+            </div>
+        </div>
+
+        <!-- Start Workflow Section -->
+        <div class="interface-card has-text-centered">
+            <button class="button is-large is-success btn-start-workflow" id="startWorkflowBtn" disabled>
+                <span class="icon">
+                    <i class="fas fa-play"></i>
+                </span>
+                <span>Start Document Processing</span>
+            </button>
+            <p class="has-text-grey mt-2">Upload at least one document to enable processing</p>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section" id="progressSection">
+            <div class="interface-card">
+                <h5 class="is-size-5">
+                    <span class="icon">
+                        <i class="fas fa-cogs"></i>
+                    </span>
+                    <span>Processing Progress</span>
+                </h5>
+                <progress class="progress is-success is-medium mt-3" value="0" max="100" id="progressBar">0%</progress>
+                <p id="progressMessage" class="mt-2">Initializing...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Burger menu toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+            $navbarBurgers.forEach( el => {
+                el.addEventListener('click', () => {
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+                });
+            });
+        });
+
+        let uploadedFiles = [];
+        let selectedPubMedDocs = [];
+
+        // File upload handling
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        const startWorkflowBtn = document.getElementById('startWorkflowBtn');
+
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = Array.from(e.dataTransfer.files);
+            handleFiles(files);
+        });
+
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            handleFiles(files);
+        });
+
+        function handleFiles(files) {
+            files.forEach(file => {
+                if (file.type === 'application/pdf' ||
+                    file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+                    if (!uploadedFiles.find(f => f.name === file.name)) {
+                        uploadedFiles.push(file);
+                        updateFileList();
+                        updateStartButton();
+                    }
+                }
+            });
+        }
+
+        function updateFileList() {
+            fileList.innerHTML = '';
+            uploadedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <div class="file-info">
+                        <span class="icon has-text-danger">
+                            <i class="fas fa-file-${file.type.includes('pdf') ? 'pdf' : 'word'}"></i>
+                        </span>
+                        <span>${file.name}</span>
+                        <small class="has-text-grey">(${(file.size / 1024 / 1024).toFixed(2)} MB)</small>
+                    </div>
+                    <div class="file-actions">
+                        <button class="btn-remove" onclick="removeFile(${index})">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+                fileList.appendChild(fileItem);
+            });
+        }
+
+        function removeFile(index) {
+            uploadedFiles.splice(index, 1);
+            updateFileList();
+            updateStartButton();
+        }
+
+        function updateStartButton() {
+            startWorkflowBtn.disabled = uploadedFiles.length === 0;
+        }
+
+        // PubMed search functionality
+        document.getElementById('searchPubMedBtn').addEventListener('click', async () => {
+            const query = document.getElementById('pubmedQuery').value.trim();
+            const count = document.getElementById('pubmedCount').value;
+            const searchField = document.getElementById('pubmedSearchField').value;
+            const dateRange = document.getElementById('pubmedDateRange').value.trim();
+
+            if (!query) {
+                alert('Please enter a search query');
+                return;
+            }
+
+            try {
+                showStatus('Searching PubMed...', 'info');
+
+                const response = await fetch('/api/pubmed/preview', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        query: query,
+                        count: parseInt(count),
+                        search_field: searchField,
+                        date_range: dateRange
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayPubMedResults(data.results);
+                    showStatus(`Found ${data.results.length} PubMed documents`, 'success');
+                } else {
+                    throw new Error('PubMed search failed');
+                }
+            } catch (error) {
+                console.error('PubMed search error:', error);
+                showStatus('PubMed search failed. Please try again.', 'error');
+            }
+        });
+
+        function displayPubMedResults(results) {
+            const resultsDiv = document.getElementById('pubmedResults');
+            const resultsList = document.getElementById('pubmedResultsList');
+
+            resultsList.innerHTML = '';
+            results.forEach((doc, index) => {
+                const docItem = document.createElement('div');
+                docItem.className = 'file-item';
+                docItem.innerHTML = `
+                    <div class="file-info">
+                        <span class="icon has-text-primary">
+                            <i class="fas fa-file-medical"></i>
+                        </span>
+                        <div>
+                            <strong>${doc.title}</strong><br>
+                            <small class="has-text-grey">${doc.authors.join(', ')} (${doc.publication_date})</small>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <label class="checkbox">
+                            <input type="checkbox" id="pubmed_${index}" onchange="togglePubMedDoc(${index}, this.checked)">
+                            Select
+                        </label>
+                    </div>
+                `;
+                resultsList.appendChild(docItem);
+            });
+
+            resultsDiv.style.display = 'block';
+        }
+
+        function togglePubMedDoc(index, selected) {
+            if (selected) {
+                selectedPubMedDocs.push(index);
+            } else {
+                selectedPubMedDocs = selectedPubMedDocs.filter(i => i !== index);
+            }
+        }
+
+        // Start workflow functionality
+        startWorkflowBtn.addEventListener('click', async () => {
+            if (uploadedFiles.length === 0) {
+                alert('Please upload at least one document');
+                return;
+            }
+
+            try {
+                showProgress();
+                showStatus('Starting document processing...', 'info');
+
+                // Create FormData for file upload
+                const formData = new FormData();
+                uploadedFiles.forEach(file => {
+                    formData.append('files', file);
+                });
+
+                // Add PubMed documents if selected
+                if (selectedPubMedDocs.length > 0) {
+                    formData.append('selected_pubmed_docs', JSON.stringify(selectedPubMedDocs));
+                }
+
+                // Add clinician mode parameters
+                formData.append('clinician_mode', 'true');
+                formData.append('chunking_methods', 'recursive');
+                formData.append('embedding_models', 'gte-large');
+
+                const response = await fetch('/clinician-upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    showStatus('Workflow started successfully!', 'success');
+                    // Redirect to workflow status page
+                    window.location.href = `/clinician-workflow-status/${data.workflow_id}`;
+                } else {
+                    throw new Error('Failed to start workflow');
+                }
+            } catch (error) {
+                console.error('Workflow start error:', error);
+                showStatus('Failed to start workflow. Please try again.', 'error');
+                hideProgress();
+            }
+        });
+
+        function showProgress() {
+            document.getElementById('progressSection').style.display = 'block';
+            startWorkflowBtn.disabled = true;
+        }
+
+        function hideProgress() {
+            document.getElementById('progressSection').style.display = 'none';
+            startWorkflowBtn.disabled = false;
+        }
+
+        function showStatus(message, type) {
+            const statusIndicator = document.getElementById('statusIndicator');
+            const statusMessage = document.getElementById('statusMessage');
+            const notification = statusIndicator.querySelector('.notification');
+
+            notification.className = `notification is-${type}`;
+            statusMessage.textContent = message;
+            statusIndicator.style.display = 'block';
+
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                statusIndicator.style.display = 'none';
+            }, 5000);
+        }
+
+        // Initialize
+        updateStartButton();
+    </script>
+</body>
+</html>

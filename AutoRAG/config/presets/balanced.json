@@ -1,0 +1,14 @@
+{
+  "technology": "chromadb",
+  "distance_metric": "cosine",
+  "technology_params": {
+    "persist_directory": "./chromadb_balanced"
+  },
+  "enable_parallel_indexing": true,
+  "index_batch_size": 1000,
+  "search_timeout_seconds": 30,
+  "enable_quality_monitoring": true,
+  "auto_rebuild_threshold": 0.1,
+  "enable_backup": true,
+  "backup_frequency_hours": 24
+}

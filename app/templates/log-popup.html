@@ -1,0 +1,77 @@
+
+<div class="adjustable-box hidden" id="adjustable-box-server-log" style="right:0;">
+    <div class="box-header" onmousedown="startDrag(event)">
+        <h2>Server Log</h2>
+        <div>
+            <button class="toggle-button" onclick="hideServerLogBox(this)">Hide</button>
+        </div>
+    </div>  
+    <div class="box-content" id="log-content">
+        <div id="log-messages"></div>
+    </div>
+    <div class="resizer"></div>
+</div>
+
+<script>
+    
+function hideServerLogBox(){
+    document.getElementById('adjustable-box-server-log').style.display = 'none';
+}
+
+function fetchLogs() {
+    fetch('/get-logs')
+        .then(response => response.json())
+        .then(data => {
+            const logContent = document.getElementById('log-messages');
+            logContent.innerHTML = ''; // Clear current content
+            data.logs.forEach(log => {
+                const newLog = document.createElement('div');
+                newLog.textContent = log;
+                logContent.appendChild(newLog);
+            });
+            logContent.scrollTop = logContent.scrollHeight; // Scroll to the bottom
+        })
+        .catch(error => console.error('Error fetching logs:', error));
+}
+
+// Call fetchLogs periodically to update the log content
+setInterval(fetchLogs, 5000);
+
+
+// Existing functions and code for dragging, minimizing, etc.
+let offsetX, offsetY;
+
+function startDrag(event) {
+    var box = event.target.closest('.adjustable-box');
+    offsetX = event.clientX - box.getBoundingClientRect().left;
+    offsetY = event.clientY - box.getBoundingClientRect().top;
+    document.addEventListener('mousemove', dragMove);
+    document.addEventListener('mouseup', stopDrag);
+}
+
+function dragMove(event) {
+    var box = document.querySelector('.adjustable-box.dragging');
+    if (box) {
+        box.style.left = (event.clientX - offsetX) + 'px';
+        box.style.top = (event.clientY - offsetY) + 'px';
+    }
+}
+
+function stopDrag() {
+    document.removeEventListener('mousemove', dragMove);
+    document.removeEventListener('mouseup', stopDrag);
+}
+
+// Add 'dragging' class to the box being dragged
+document.querySelectorAll('.adjustable-box').forEach(box => {
+    box.addEventListener('mousedown', (event) => {
+        if (event.target.classList.contains('box-header')) {
+            box.classList.add('dragging');
+        }
+    });
+    box.addEventListener('mouseup', () => {
+        box.classList.remove('dragging');
+    });
+});
+
+</script>

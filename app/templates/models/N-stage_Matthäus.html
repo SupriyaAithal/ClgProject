@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 1000px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"all_labels": "NX, N3, N2c, N2b, N2a, N2, N1, N0", "color": "#bf2d13", "description": "N-State", "font": {"color": "white"}, "id": "1", "label": "1 - N-State", "name": "N-State", "shape": "dot", "type": "Staging", "x": 359, "y": -268}, {"all_labels": "Zero Involved Lymph Nodes, 1-3 Involved Lymph Nodes, 4 or more Involved Lymph Nodes", "color": "#FFFFFF", "description": "The number of involved lymph nodes can provide information about the extent of the disease and help determine the appropriate treatment approach.", "font": {"color": "white"}, "id": "3", "label": "3 - Number of Involved Lymph Nodes", "name": "Number of Involved Lymph Nodes", "shape": "dot", "type": "Condition", "x": 242, "y": -294}, {"all_labels": "Ipsilateral, Bilateral, Contralateral", "color": "#FFFFFF", "description": "The location of involved lymph nodes can help determine the stage of the cancer and the risk of spread to other parts of the body. This information can also inform surgical planning and the need for additional treatments such as radiation or chemotherapy.", "font": {"color": "white"}, "id": "4", "label": "4 - Location of Involved Lymph Nodes", "name": "Location of Involved Lymph Nodes", "shape": "dot", "type": "Condition", "x": 409, "y": -353}, {"all_labels": "unknown, present, absent", "color": "#FFFFFF", "description": "The presence of metastasis in lymph nodes is an important prognostic factor in laryngeal cancer. This information can help guide treatment decisions and predict patient outcomes.", "font": {"color": "white"}, "id": "5", "label": "5 - Presence of Metastasis in Lymph Nodes", "name": "Presence of Metastasis in Lymph Nodes", "shape": "dot", "type": "Condition", "x": 294, "y": -353}, {"all_labels": "more than 6 cm, 3 cm to 6 cm, smaller than 3 cm, absent", "color": "#FFFFFF", "description": "The size of involved lymph nodes can provide information about the aggressiveness of the cancer and help determine the appropriate treatment approach.", "font": {"color": "white"}, "id": "6", "label": "6 - Size of Involved Lymph Nodes", "name": "Size of Involved Lymph Nodes", "shape": "dot", "type": "Condition", "x": 451, "y": -297}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Computed tomography (CT) scans are commonly used to examine the neck lymph nodes in patients with laryngeal cancer. They provide detailed images of the neck region, allowing for accurate assessment of lymph node size, shape, and location. CT scans use X-rays to generate images. [8202], [8203]", "font": {"color": "white"}, "id": "8", "label": "8 - Computed Tomography (CT) Scans", "name": "Computed Tomography (CT) Scans", "shape": "dot", "type": "Diagnostics", "x": 257, "y": -471}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Magnetic resonance imaging (MRI) is another common imaging technique used to examine the neck lymph nodes in patients with laryngeal cancer. MRI uses magnetic fields and radio waves to provide detailed images of the neck region, aiding in the assessment of lymph node size, shape, and location. [8203]", "font": {"color": "white"}, "id": "9", "label": "9 - Magnetic Resonance Imaging (MRI)", "name": "Magnetic Resonance Imaging (MRI)", "shape": "dot", "type": "Diagnostics", "x": 233, "y": -429}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Positron emission tomography (PET) scans can provide additional information on the metabolic activity of suspected lesions in the neck lymph nodes, aiding in the detection and staging of cancer. [8203]", "font": {"color": "white"}, "id": "10", "label": "10 - Positron Emission Tomography (PET) Scans", "name": "Positron Emission Tomography (PET) Scans", "shape": "dot", "type": "Diagnostics", "x": 165, "y": -445}, {"all_labels": "present, absent", "color": "#F6FF00", "description": "Ultrasound may be used to examine the neck lymph nodes in patients with laryngeal cancer, particularly for image-guided biopsies. However, it has limited ability to assess deeper lymph nodes. [8203]", "font": {"color": "white"}, "id": "11", "label": "11 - Ultrasound", "name": "Ultrasound", "shape": "dot", "type": "Diagnostics", "x": 162, "y": -394}, {"all_labels": "Bilateral Lymph Node Metastasis, Ipsilateral Lymph Node Metastasis, Contralateral Lymph Node Metastasis", "color": "#F6FF00", "description": "Can be used to locate the position of affected lymph nodes. [7119]", "font": {"color": "white"}, "id": "12", "label": "12 - Computerized Tomography (CT)", "name": "Computerized Tomography (CT)", "shape": "dot", "type": "Diagnostics", "x": 438, "y": -438}, {"all_labels": "Bilateral Lymph Node Metastasis, Ipsilateral Lymph Node Metastasis, Contralateral Lymph Node Metastasis", "color": "#F6FF00", "description": "Includes the location or level of the lymph node(s) involved, the number of nodes that contain metastases, and the presence or absence of ECS of tumor. [7344]", "font": {"color": "white"}, "id": "13", "label": "13 - Examination", "name": "Examination", "shape": "dot", "type": "Diagnostics", "x": 360, "y": -407}, {"all_labels": "Bilateral Lymph Node Metastasis, Ipsilateral Lymph Node Metastasis, Contralateral Lymph Node Metastasis", "color": "#F6FF00", "description": "Can be used to locate the position of affected lymph nodes. [7119]", "font": {"color": "white"}, "id": "14", "label": "14 - Magnetic Resonance Imaging (MRI)", "name": "Magnetic Resonance Imaging (MRI)", "shape": "dot", "type": "Diagnostics", "x": 510, "y": -450}, {"all_labels": "Bilateral Lymph Node Metastasis, Ipsilateral Lymph Node Metastasis, Contralateral Lymph Node Metastasis", "color": "#F6FF00", "description": "Can be used to locate the position of affected lymph nodes. [7119]", "font": {"color": "white"}, "id": "15", "label": "15 - Positron Emission Tomography (PET)", "name": "Positron Emission Tomography (PET)", "shape": "dot", "type": "Diagnostics", "x": 517, "y": -412}, {"all_labels": "Bilateral Lymph Node Metastasis, Ipsilateral Lymph Node Metastasis, Contralateral Lymph Node Metastasis", "color": "#F6FF00", "description": "Can be used to locate the position of affected lymph nodes. [7119]", "font": {"color": "white"}, "id": "16", "label": "16 - Ultrasonography", "name": "Ultrasonography", "shape": "dot", "type": "Diagnostics", "x": 391, "y": -446}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "3", "to": "1"}, {"arrows": "to", "from": "4", "to": "1"}, {"arrows": "to", "from": "5", "to": "1"}, {"arrows": "to", "from": "6", "to": "1"}, {"arrows": "to", "from": "8", "to": "5"}, {"arrows": "to", "from": "9", "to": "5"}, {"arrows": "to", "from": "10", "to": "5"}, {"arrows": "to", "from": "11", "to": "5"}, {"arrows": "to", "from": "12", "to": "4"}, {"arrows": "to", "from": "13", "to": "4"}, {"arrows": "to", "from": "14", "to": "4"}, {"arrows": "to", "from": "15", "to": "4"}, {"arrows": "to", "from": "16", "to": "4"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": false, "solver": "barnesHut", "stabilization": {"enabled": true, "fit": true}}, "interaction": {"multiselect": true, "selectable": true, "dragNodes": true, "dragView": true, "zoomView": true, "navigationButtons": true}, "edges": {"color": {"inherit": true}, "smooth": {"type": "continuous"}}, "nodes": {"fixed": {"x": false, "y": false}, "shape": "dot", "size": 10, "borderWidth": 0, "font": {"size": 6, "align": "middle"}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

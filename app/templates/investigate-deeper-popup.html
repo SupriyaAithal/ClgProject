@@ -1,0 +1,123 @@
+
+<div id="investigate-deeper-node-popup" class="popup">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h3>Breakdown Node State</h3>
+            <p>This function will add child to the clicked node and its main purpose is to detail the necessary critical information.</p>
+            <span class="close" onclick="closeInvestigateDeeperNodePopup()">&times;</span>
+        </div>
+        <div id="node-info" class="node-info">
+            <h4 class="node-title"></h4>
+            <p class="node-description"></p>
+        </div>
+        <div class="popup-body">
+            <div class="column-left">
+                
+                <label for="investigate-deeper-prompt-details">Prompt Details:</label>
+                <span style="font-size: 10px;">(Tips: You can manually refine the output by changing the prompt or incorporating previous llm answer)</span>
+                <textarea id="investigate-deeper-prompt-details" placeholder="Prompt details..."></textarea>
+
+                <label for="investigate-deeper-extracted-llm-output">Current State / Extracted LLM Output:</label>
+                <textarea id="investigate-deeper-extracted-llm-output" placeholder="Extracted LLM output..."></textarea>
+            </div>
+            <div class="column-right">
+                <label for="investigate-deeper-prompt-select">Choose a prompt:</label>
+                <select id="investigate-deeper-prompt-select" onchange="investigateDeeperUpdatePromptDetails()">
+                    <option value="">--Select a prompt--</option>
+                    <!-- Options will be populated dynamically -->
+                </select>
+
+                <label for="investigate-deeper-state-select">Choose a state:</label>
+                <select id="investigate-deeper-state-select">
+                    <option value="">--Select a state--</option>
+                    <!-- Options will be populated dynamically -->
+                </select>
+
+                <button class="big-button" onclick="investigateDeeperUpdateLLMQuery()">Format Query</button>
+                <button class="big-button" onclick="investigateDeeperQueryLLM()">Query LLM</button>
+                <button class="big-button" onclick="addDeeperNode()">Confirm State</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    
+// Close the Expand Node popup
+function closeInvestigateDeeperNodePopup(){
+    document.getElementById("investigate-deeper-node-popup").style.display = "none";
+}
+
+
+function investigateDeeperUpdatePromptDetails() {
+    var select = document.getElementById('investigate-deeper-prompt-select');
+    var promptDetailsTextarea = document.getElementById('investigate-deeper-prompt-details');
+    var selectedOption = select.options[select.selectedIndex].value;
+
+    if (selectedOption) {
+        var selectedPrompt = JSON.parse(selectedOption);  // Parse the selected option's value back to JSON
+        promptDetailsTextarea.value = selectedPrompt.prompt;  // Update the textarea with the prompt text
+    } else {
+        promptDetailsTextarea.value = '';  // Clear the textarea if no prompt is selected
+    }
+}
+
+// Function to update the LLM query with the values from the input fields
+function investigateDeeperUpdateLLMQuery() {
+    var select = document.getElementById("investigate-deeper-prompt-select");
+    var selectedPromptData = JSON.parse(select.value);
+    var promptDetails = selectedPromptData.prompt;
+    var term = document.getElementById("investigate-deeper-state-select").value;
+    promptDetails = promptDetails.replace(new RegExp('{term}', 'g'), term);
+    document.getElementById("investigate-deeper-prompt-details").value = promptDetails;
+}
+
+
+function investigateDeeperQueryLLM() {
+    var select = document.getElementById("investigate-deeper-prompt-select");
+    var selectedPromptData = JSON.parse(select.value);
+    var promptDetails = document.getElementById("investigate-deeper-prompt-details").value;
+
+    // Assuming expandNodeQueryLLM interacts with the backend and fetches the LLM output
+    fetch('/llm_query', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        
+        body: JSON.stringify({
+            prompt_id: selectedPromptData.id,
+            prompt_text: promptDetails
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data)
+        // Populate the raw LLM output textarea with the response from LLM
+        // document.getElementById("raw-llm-output").value = JSON.stringify(data.raw_output, null, 2);
+
+        // Optionally, also populate the extracted output if applicable
+        document.getElementById("investigate-deeper-extracted-llm-output").value = JSON.stringify(data['extracted_json'], null, 2);
+    })
+    .catch(error => console.error('Error querying LLM:', error));
+}
+    
+
+function addDeeperNode(){
+    // Get the JSON text from the textarea
+    const jsonText = document.getElementById('investigate-deeper-extracted-llm-output').value;
+
+    // Parse the JSON text into a JavaScript object
+    let extractedData;
+    try {
+        extractedData = JSON.parse(jsonText);
+        console.log(extractedData)
+    } catch (error) {
+        alert('Invalid JSON format. Please check your input.');
+        return;
+    }
+
+    // Define the API endpoint URL (assuming the API uses PUT for updates)
+    const apiUrl = `/nodes/state/${nodeId}`;
+}
+</script>

@@ -1,0 +1,22 @@
+{
+    "id": "3",
+    "name": "Breakdown Deeper Prompt",
+    "type": "Breakdown Extraction",
+    "description": "Investigate the node further by getting its detailed types, characteristics, classification, until granular level.",
+    "prompt": "As an expert in medical field for bayesian network. \nYour task is to investigate step-by-step if {term} can be further detailed by breaking it down to its granular components, classification, types, or characteristics.\n1. Format your output as a JSON file like the example below: \n\noutput = [\n    {\n        \"classification 1\": {\n            \"description\": \"short description\"\n        },\n        \"classification 2\": {\n            \"description\": \"short description\"\n        }\n    }\n]\n",
+    "required_parameters": [
+        "term"
+    ]
+},
+
+{
+    "id": "5",
+    "name": "General Diagnostics Prompt",
+    "type": "Diagnostic Extraction",
+    "description": "Explore the possibility of diagnostic tools given a term.",
+    "prompt": "As a medical diagnostic expert for bayesian network. \nYour task is to investigate step-by-step if there is available diagnostic methods, tests, or tools to quantitatively measure {term}. \n1. {term} is {description}\n2. Format your output as a JSON file like the example below: \n\noutput = [\n    {\n                \"diagnostic test name\": {\n                      \"description\": \"short description\"\n                  },\n                \"diagnostic test name\": {\n                      \"description\": \"short description\"\n                  }\n    }\n]\n",
+    "required_parameters": [
+        "term",
+        "description"
+    ]
+},

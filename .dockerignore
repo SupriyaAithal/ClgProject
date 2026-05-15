@@ -1,0 +1,40 @@
+# VCS and local env
+.git
+.gitignore
+.cursor
+**/.env
+**/.env.*
+!.env.example
+
+# Python
+**/__pycache__
+**/*.py[cod]
+**/*.egg-info
+.mypy_cache
+.pytest_cache
+.ruff_cache
+myenv
+venv
+.venv
+
+# Large local data (recreated at runtime via volumes)
+AutoRAG/workflow_results
+AutoRAG/evaluation_results
+AutoRAG/simple_uploads
+AutoRAG/simple_vector_db
+AutoRAG/fine_tuned_models
+AutoRAG/fine_tuning_jobs
+AutoRAG/**/*.sqlite3
+app/chroma
+**/embedding_models/hub
+
+# Docs and misc
+*.md
+!README.md
+
+# IDE
+.vscode
+.idea
+
+# Agent / tooling
+agent-transcripts

@@ -1,0 +1,263 @@
+{
+  "test_config": {
+    "data_dir": "/Users/dara/Documents/MasterThesis/semi-automated-graph-modelling/data",
+    "output_dir": "embedding_determinism_test_results",
+    "embedding_model_name": "Alibaba-NLP/gte-large-en-v1.5",
+    "chunk_size": 512,
+    "chunk_overlap": 100,
+    "num_runs": 5,
+    "max_documents": null,
+    "max_pages_per_doc": null,
+    "cosine_similarity_threshold": 0.95,
+    "tolerance": 1e-06
+  },
+  "runs": [
+    {
+      "run_id": 0,
+      "timestamp": 1751204977.335094,
+      "duration": 2175.0057289600372,
+      "num_chunks": 8364,
+      "embedding_shape": [
+        8364,
+        1024
+      ],
+      "chunks_sample": [
+        "Version 2.2024, 12/08/2023 \u00a9 2023 National Comprehensive Cancer Network\u00ae (NCCN\u00ae), All rights reserved. NCCN Guidelines\u00ae and this illustration may not be reproduced in any form without the express written permission of NCCN.\nNCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines\u00ae)\nHead and Neck Cancers\nVersion 2.2024 \u2014 December 08, 2023\nContinue\nNCCN.org\nNCCN Guidelines for Patients\u00ae available at www.nccn.org/patients",
+        "NCCN Guidelines Version 2.2024\nHead and Neck Cancers\nVersion 2.2024, 12/08/2023 \u00a9 2023 National Comprehensive Cancer Network\u00ae (NCCN\u00ae), All rights reserved. NCCN Guidelines\u00ae and this illustration may not be reproduced in any form without the express written permission of NCCN.\nNCCN Guidelines Index\nTable of Contents\nDiscussion\n*Robert I. Haddad, MD \u2020 \nDana-Farber/Brigham and Women\u2019s  \nCancer Center\nWesley L. Hicks, Jr., MD \u00b6 \nRoswell Park Cancer Institute\nYing J. Hitchcock, MD \u00a7 \nHuntsman Cancer Institute",
+        "Roswell Park Cancer Institute\nYing J. Hitchcock, MD \u00a7 \nHuntsman Cancer Institute \nat the University of Utah\n*Antonio Jimeno, MD, PhD \u2020 \nUniversity of Colorado Cancer Center\nDebra Leizman, MD \u00de \nCase Comprehensive Cancer Center/ \nUniversity Hospitals Seidman Cancer Center  \nand Cleveland Clinic Taussig Cancer Institute\n*Ellie Maghami, MD \u00b6 \u03be \nCity of Hope  \nNational Medical Center\nLoren K. Mell, MD \u00a7 \nUC San Diego Moores Cancer Center\nBharat B. Mittal, MD \u00a7 \nRobert H. Lurie Comprehensive Cancer"
+      ]
+    },
+    {
+      "run_id": 1,
+      "timestamp": 1751206803.873445,
+      "duration": 1826.3630740642548,
+      "num_chunks": 8364,
+      "embedding_shape": [
+        8364,
+        1024
+      ],
+      "chunks_sample": [
+        "Version 2.2024, 12/08/2023 \u00a9 2023 National Comprehensive Cancer Network\u00ae (NCCN\u00ae), All rights reserved. NCCN Guidelines\u00ae and this illustration may not be reproduced in any form without the express written permission of NCCN.\nNCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines\u00ae)\nHead and Neck Cancers\nVersion 2.2024 \u2014 December 08, 2023\nContinue\nNCCN.org\nNCCN Guidelines for Patients\u00ae available at www.nccn.org/patients",
+        "NCCN Guidelines Version 2.2024\nHead and Neck Cancers\nVersion 2.2024, 12/08/2023 \u00a9 2023 National Comprehensive Cancer Network\u00ae (NCCN\u00ae), All rights reserved. NCCN Guidelines\u00ae and this illustration may not be reproduced in any form without the express written permission of NCCN.\nNCCN Guidelines Index\nTable of Contents\nDiscussion\n*Robert I. Haddad, MD \u2020 \nDana-Farber/Brigham and Women\u2019s  \nCancer Center\nWesley L. Hicks, Jr., MD \u00b6 \nRoswell Park Cancer Institute\nYing J. Hitchcock, MD \u00a7 \nHuntsman Cancer Institute",
+        "Roswell Park Cancer Institute\nYing J. Hitchcock, MD \u00a7 \nHuntsman Cancer Institute \nat the University of Utah\n*Antonio Jimeno, MD, PhD \u2020 \nUniversity of Colorado Cancer Center\nDebra Leizman, MD \u00de \nCase Comprehensive Cancer Center/ \nUniversity Hospitals Seidman Cancer Center  \nand Cleveland Clinic Taussig Cancer Institute\n*Ellie Maghami, MD \u00b6 \u03be \nCity of Hope  \nNational Medical Center\nLoren K. Mell, MD \u00a7 \nUC San Diego Moores Cancer Center\nBharat B. Mittal, MD \u00a7 \nRobert H. Lurie Comprehensive Cancer"
+      ]
+    },
+    {
+      "run_id": 2,
+      "timestamp": 1751210334.5287838,
+      "duration": 3530.502771139145,
+      "num_chunks": 8364,
+      "embedding_shape": [
+        8364,
+        1024
+      ],
+      "chunks_sample": [
+        "Version 2.2024, 12/08/2023 \u00a9 2023 National Comprehensive Cancer Network\u00ae (NCCN\u00ae), All rights reserved. NCCN Guidelines\u00ae and this illustration may not be reproduced in any form without the express written permission of NCCN.\nNCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines\u00ae)\nHead and Neck Cancers\nVersion 2.2024 \u2014 December 08, 2023\nContinue\nNCCN.org\nNCCN Guidelines for Patients\u00ae available at www.nccn.org/patients",
+        "NCCN Guidelines Version 2.2024\nHead and Neck Cancers\nVersion 2.2024, 12/08/2023 \u00a9 2023 National Comprehensive Cancer Network\u00ae (NCCN\u00ae), All rights reserved. NCCN Guidelines\u00ae and this illustration may not be reproduced in any form without the express written permission of NCCN.\nNCCN Guidelines Index\nTable of Contents\nDiscussion\n*Robert I. Haddad, MD \u2020 \nDana-Farber/Brigham and Women\u2019s  \nCancer Center\nWesley L. Hicks, Jr., MD \u00b6 \nRoswell Park Cancer Institute\nYing J. Hitchcock, MD \u00a7 \nHuntsman Cancer Institute",
+        "Roswell Park Cancer Institute\nYing J. Hitchcock, MD \u00a7 \nHuntsman Cancer Institute \nat the University of Utah\n*Antonio Jimeno, MD, PhD \u2020 \nUniversity of Colorado Cancer Center\nDebra Leizman, MD \u00de \nCase Comprehensive Cancer Center/ \nUniversity Hospitals Seidman Cancer Center  \nand Cleveland Clinic Taussig Cancer Institute\n*Ellie Maghami, MD \u00b6 \u03be \nCity of Hope  \nNational Medical Center\nLoren K. Mell, MD \u00a7 \nUC San Diego Moores Cancer Center\nBharat B. Mittal, MD \u00a7 \nRobert H. Lurie Comprehensive Cancer"
+      ]
+    },
+    {
+      "run_id": 3,
+      "timestamp": 1751212119.696224,
+      "duration": 1784.992043018341,
+      "num_chunks": 8364,
+      "embedding_shape": [
+        8364,
+        1024
+      ],
+      "chunks_sample": [
+        "Version 2.2024, 12/08/2023 \u00a9 2023 National Comprehensive Cancer Network\u00ae (NCCN\u00ae), All rights reserved. NCCN Guidelines\u00ae and this illustration may not be reproduced in any form without the express written permission of NCCN.\nNCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines\u00ae)\nHead and Neck Cancers\nVersion 2.2024 \u2014 December 08, 2023\nContinue\nNCCN.org\nNCCN Guidelines for Patients\u00ae available at www.nccn.org/patients",
+        "NCCN Guidelines Version 2.2024\nHead and Neck Cancers\nVersion 2.2024, 12/08/2023 \u00a9 2023 National Comprehensive Cancer Network\u00ae (NCCN\u00ae), All rights reserved. NCCN Guidelines\u00ae and this illustration may not be reproduced in any form without the express written permission of NCCN.\nNCCN Guidelines Index\nTable of Contents\nDiscussion\n*Robert I. Haddad, MD \u2020 \nDana-Farber/Brigham and Women\u2019s  \nCancer Center\nWesley L. Hicks, Jr., MD \u00b6 \nRoswell Park Cancer Institute\nYing J. Hitchcock, MD \u00a7 \nHuntsman Cancer Institute",
+        "Roswell Park Cancer Institute\nYing J. Hitchcock, MD \u00a7 \nHuntsman Cancer Institute \nat the University of Utah\n*Antonio Jimeno, MD, PhD \u2020 \nUniversity of Colorado Cancer Center\nDebra Leizman, MD \u00de \nCase Comprehensive Cancer Center/ \nUniversity Hospitals Seidman Cancer Center  \nand Cleveland Clinic Taussig Cancer Institute\n*Ellie Maghami, MD \u00b6 \u03be \nCity of Hope  \nNational Medical Center\nLoren K. Mell, MD \u00a7 \nUC San Diego Moores Cancer Center\nBharat B. Mittal, MD \u00a7 \nRobert H. Lurie Comprehensive Cancer"
+      ]
+    },
+    {
+      "run_id": 4,
+      "timestamp": 1751213903.669048,
+      "duration": 1783.809510231018,
+      "num_chunks": 8364,
+      "embedding_shape": [
+        8364,
+        1024
+      ],
+      "chunks_sample": [
+        "Version 2.2024, 12/08/2023 \u00a9 2023 National Comprehensive Cancer Network\u00ae (NCCN\u00ae), All rights reserved. NCCN Guidelines\u00ae and this illustration may not be reproduced in any form without the express written permission of NCCN.\nNCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines\u00ae)\nHead and Neck Cancers\nVersion 2.2024 \u2014 December 08, 2023\nContinue\nNCCN.org\nNCCN Guidelines for Patients\u00ae available at www.nccn.org/patients",
+        "NCCN Guidelines Version 2.2024\nHead and Neck Cancers\nVersion 2.2024, 12/08/2023 \u00a9 2023 National Comprehensive Cancer Network\u00ae (NCCN\u00ae), All rights reserved. NCCN Guidelines\u00ae and this illustration may not be reproduced in any form without the express written permission of NCCN.\nNCCN Guidelines Index\nTable of Contents\nDiscussion\n*Robert I. Haddad, MD \u2020 \nDana-Farber/Brigham and Women\u2019s  \nCancer Center\nWesley L. Hicks, Jr., MD \u00b6 \nRoswell Park Cancer Institute\nYing J. Hitchcock, MD \u00a7 \nHuntsman Cancer Institute",
+        "Roswell Park Cancer Institute\nYing J. Hitchcock, MD \u00a7 \nHuntsman Cancer Institute \nat the University of Utah\n*Antonio Jimeno, MD, PhD \u2020 \nUniversity of Colorado Cancer Center\nDebra Leizman, MD \u00de \nCase Comprehensive Cancer Center/ \nUniversity Hospitals Seidman Cancer Center  \nand Cleveland Clinic Taussig Cancer Institute\n*Ellie Maghami, MD \u00b6 \u03be \nCity of Hope  \nNational Medical Center\nLoren K. Mell, MD \u00a7 \nUC San Diego Moores Cancer Center\nBharat B. Mittal, MD \u00a7 \nRobert H. Lurie Comprehensive Cancer"
+      ]
+    }
+  ],
+  "summary": {
+    "deterministic": true,
+    "num_runs": 5,
+    "num_consecutive_comparisons": 4,
+    "num_all_comparisons": 10,
+    "all_deterministic": true,
+    "cosine_similarity_threshold": 0.95,
+    "min_consecutive_similarity": 1.0000000000000004,
+    "mean_consecutive_similarity": 1.0000000000000004,
+    "max_consecutive_similarity": 1.0000000000000004,
+    "min_all_similarity": 1.0000000000000004,
+    "mean_all_similarity": 1.0000000000000004,
+    "max_all_similarity": 1.0000000000000004,
+    "consecutive_comparisons": [
+      {
+        "similarity": 1.0000000000000004,
+        "mean_similarity": 1.0000000000000004,
+        "min_similarity": 0.9999999999999993,
+        "max_similarity": 1.0000000000000022,
+        "shape_match": true,
+        "error": null,
+        "run1": 0,
+        "run2": 1,
+        "deterministic": true
+      },
+      {
+        "similarity": 1.0000000000000004,
+        "mean_similarity": 1.0000000000000004,
+        "min_similarity": 0.9999999999999993,
+        "max_similarity": 1.0000000000000022,
+        "shape_match": true,
+        "error": null,
+        "run1": 1,
+        "run2": 2,
+        "deterministic": true
+      },
+      {
+        "similarity": 1.0000000000000004,
+        "mean_similarity": 1.0000000000000004,
+        "min_similarity": 0.9999999999999993,
+        "max_similarity": 1.0000000000000022,
+        "shape_match": true,
+        "error": null,
+        "run1": 2,
+        "run2": 3,
+        "deterministic": true
+      },
+      {
+        "similarity": 1.0000000000000004,
+        "mean_similarity": 1.0000000000000004,
+        "min_similarity": 0.9999999999999993,
+        "max_similarity": 1.0000000000000022,
+        "shape_match": true,
+        "error": null,
+        "run1": 3,
+        "run2": 4,
+        "deterministic": true
+      }
+    ],
+    "all_comparisons": [
+      {
+        "similarity": 1.0000000000000004,
+        "mean_similarity": 1.0000000000000004,
+        "min_similarity": 0.9999999999999993,
+        "max_similarity": 1.0000000000000022,
+        "shape_match": true,
+        "error": null,
+        "run1": 0,
+        "run2": 1,
+        "deterministic": true
+      },
+      {
+        "similarity": 1.0000000000000004,
+        "mean_similarity": 1.0000000000000004,
+        "min_similarity": 0.9999999999999993,
+        "max_similarity": 1.0000000000000022,
+        "shape_match": true,
+        "error": null,
+        "run1": 0,
+        "run2": 2,
+        "deterministic": true
+      },
+      {
+        "similarity": 1.0000000000000004,
+        "mean_similarity": 1.0000000000000004,
+        "min_similarity": 0.9999999999999993,
+        "max_similarity": 1.0000000000000022,
+        "shape_match": true,
+        "error": null,
+        "run1": 0,
+        "run2": 3,
+        "deterministic": true
+      },
+      {
+        "similarity": 1.0000000000000004,
+        "mean_similarity": 1.0000000000000004,
+        "min_similarity": 0.9999999999999993,
+        "max_similarity": 1.0000000000000022,
+        "shape_match": true,
+        "error": null,
+        "run1": 0,
+        "run2": 4,
+        "deterministic": true
+      },
+      {
+        "similarity": 1.0000000000000004,
+        "mean_similarity": 1.0000000000000004,
+        "min_similarity": 0.9999999999999993,
+        "max_similarity": 1.0000000000000022,
+        "shape_match": true,
+        "error": null,
+        "run1": 1,
+        "run2": 2,
+        "deterministic": true
+      },
+      {
+        "similarity": 1.0000000000000004,
+        "mean_similarity": 1.0000000000000004,
+        "min_similarity": 0.9999999999999993,
+        "max_similarity": 1.0000000000000022,
+        "shape_match": true,
+        "error": null,
+        "run1": 1,
+        "run2": 3,
+        "deterministic": true
+      },
+      {
+        "similarity": 1.0000000000000004,
+        "mean_similarity": 1.0000000000000004,
+        "min_similarity": 0.9999999999999993,
+        "max_similarity": 1.0000000000000022,
+        "shape_match": true,
+        "error": null,
+        "run1": 1,
+        "run2": 4,
+        "deterministic": true
+      },
+      {
+        "similarity": 1.0000000000000004,
+        "mean_similarity": 1.0000000000000004,
+        "min_similarity": 0.9999999999999993,
+        "max_similarity": 1.0000000000000022,
+        "shape_match": true,
+        "error": null,
+        "run1": 2,
+        "run2": 3,
+        "deterministic": true
+      },
+      {
+        "similarity": 1.0000000000000004,
+        "mean_similarity": 1.0000000000000004,
+        "min_similarity": 0.9999999999999993,
+        "max_similarity": 1.0000000000000022,
+        "shape_match": true,
+        "error": null,
+        "run1": 2,
+        "run2": 4,
+        "deterministic": true
+      },
+      {
+        "similarity": 1.0000000000000004,
+        "mean_similarity": 1.0000000000000004,
+        "min_similarity": 0.9999999999999993,
+        "max_similarity": 1.0000000000000022,
+        "shape_match": true,
+        "error": null,
+        "run1": 3,
+        "run2": 4,
+        "deterministic": true
+      }
+    ]
+  }
+}

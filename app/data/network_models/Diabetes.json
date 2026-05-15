@@ -1,0 +1,300 @@
+{
+    "nodes": [
+        {
+            "id": "1",
+            "name": "Diabetes",
+            "node_type": "Root Node",
+            "description": "Endocrine diseases characterized by sustained high blood sugar levels.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6"
+                ],
+                "parents_state_amount": [
+                    2,
+                    2,
+                    2,
+                    2,
+                    2
+                ],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 0,
+            "y": 79,
+            "color": "#FFFFFF"
+        },
+        {
+            "id": "2",
+            "name": "Obesity",
+            "node_type": "Risk Factor",
+            "description": "Excess body weight, particularly abdominal obesity, is strongly associated with the development of insulin resistance and type 2 diabetes.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": -116,
+            "y": -110,
+            "color": "#26ff00"
+        },
+        {
+            "id": "3",
+            "name": "Polycystic Ovary Syndrome (PCOS)",
+            "node_type": "Risk Factor",
+            "description": "Women with PCOS are at increased risk of developing insulin resistance and type 2 diabetes due to hormonal imbalances.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 137,
+            "y": -109,
+            "color": "#26ff00"
+        },
+        {
+            "id": "4",
+            "name": "Sleep Disorders",
+            "node_type": "Risk Factor",
+            "description": "Sleep disorders, such as obstructive sleep apnea, have been linked to an increased risk of insulin resistance and diabetes.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": -56,
+            "y": -106,
+            "color": "#26ff00"
+        },
+        {
+            "id": "5",
+            "name": "Unhealthy Diet",
+            "node_type": "Risk Factor",
+            "description": "Consuming a diet high in processed foods, sugars, and unhealthy fats can contribute to obesity, insulin resistance, and the development of diabetes.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 62,
+            "y": -119,
+            "color": "#26ff00"
+        },
+        {
+            "id": "6",
+            "name": "Age",
+            "node_type": "Risk Factor",
+            "description": "Advancing age is a well-established risk factor for diabetes, with type 2 diabetes becoming more prevalent in adults over the age of 45.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 1,
+            "y": -113,
+            "color": "#26ff00"
+        }
+    ],
+    "edges": [
+        [
+            "2",
+            "1"
+        ],
+        [
+            "3",
+            "1"
+        ],
+        [
+            "4",
+            "1"
+        ],
+        [
+            "5",
+            "1"
+        ],
+        [
+            "6",
+            "1"
+        ]
+    ]
+}

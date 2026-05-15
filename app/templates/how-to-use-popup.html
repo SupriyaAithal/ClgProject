@@ -1,0 +1,230 @@
+<style>
+    /* Popup styling */
+    .modal {
+        display: none; /* Hidden by default */
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+        background-color: #fff;
+        margin: 5% auto;
+        padding: 20px;
+        border-radius: 10px;
+        width: 70%;
+        height: 70%;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .close {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        color: #aaa;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    .close:hover {
+        color: #000;
+    }
+
+     /* Styling for the tabbed content */
+     .tab-list {
+        flex: 1;
+        background-color: #f1f1f1;
+        padding: 20px;
+        border-right: 1px solid #ddd;
+        display: flex;
+        flex-direction: column;
+        height: 100%; /* Fill the full height */
+        overflow: hidden; 
+    }
+
+    .tab-list button {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+        border-radius: 5px;
+        flex-grow: 0;
+    }
+
+    .tab-list button:hover {
+        background-color: #45a049;
+    }
+
+    .tab-list button.active {
+        background-color: #218838;
+    }
+
+    .content {
+        flex: 4;
+        padding: 20px;
+        overflow-y: auto; /* Allow content scrolling */
+    }
+
+    /* Hide inactive content sections */
+    .content-section {
+        display: none;
+    }
+
+    .content-section.active {
+        display: block;
+        height: 100%;
+    }
+
+    /* Slideshow content */
+    .slide {
+        display: none;
+    }
+
+    .active {
+        display: block;
+    }
+
+    /* Buttons */
+    .prev, .next {
+        cursor: pointer;
+        padding: 10px 20px;
+        margin: 5px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+    }
+
+    .prev:hover, .next:hover {
+        background-color: #45a049;
+    }
+
+    .slide-number {
+        margin-top: 20px;
+        font-size: 18px;
+    }
+
+    .popup-content{
+        height: 100% !important;
+    }
+
+    iframe {
+        width: 100%;
+        height: 100%;
+        border: none; /* Optional: remove border */
+    }
+</style>
+
+<div id="how-to-use-popup" class="popup draggable">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h3>How to use?</h3>
+            <span id="how-to-use-close-popup" class="close" onclick="document.getElementById('how-to-use-popup').style.display='none';">&times;</span>
+        </div>
+        <div class="popup-body">
+            <!-- Tab List -->
+            <div class="tab-list">
+                <button class="tab-button active" onclick="showContent(0)">1. Introduction</button>
+                <button class="tab-button" onclick="showContent(1)">2. Modelling Tutorial</button>
+                <!-- <button class="tab-button" onclick="showContent(2)">Settings</button> -->
+                <!-- <button class="tab-button" onclick="showContent(3)">Reports</button> -->
+            </div>
+
+            <!-- Content Section -->
+            <div class="content">
+                <div class="content-section active">
+                    <!-- <div class="slider-container">
+                        <div class="slide active">
+                            <h2>Welcome to the Tutorial!</h2>
+                            <p>In this tutorial, you'll learn the basic features of the app.</p>
+                        </div>
+
+                        <div class="slide">
+                            <h2>Feature 1: Dashboard Overview</h2>
+                            <p>The dashboard gives you a quick overview of your data and tasks.</p>
+                        </div>
+
+                        <div class="slide">
+                            <h2>Feature 2: Settings</h2>
+                            <p>In settings, you can customize the app to suit your preferences.</p>
+                        </div>
+
+                        <div class="slide">
+                            <h2>Feature 3: Reports</h2>
+                            <p>The reports feature allows you to generate insights from your data.</p>
+                        </div>
+
+                        <button class="prev" onclick="changeSlide(-1)">&#10094; Prev</button>
+                        <button class="next" onclick="changeSlide(1)">Next &#10095;</button>
+                        
+                        <div class="slide-number">
+                            <span id="currentSlide">1</span> / <span id="totalSlides">4</span>
+                        </div>
+                    </div> -->
+                    <iframe 
+                    src="https://www.youtube.com/embed/GccxKijx2iU" 
+                    title="Introduction to BN Modelling for Clinical Decision" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
+                    allowfullscreen></iframe>
+                    
+                </div>
+                <div class="content-section">
+                    <iframe
+                        src="https://www.youtube.com/embed/H0c2xue1jOU" 
+                        title="Modelling Demo of TNM Staging using LLM RAG Tool" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" 
+                        allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Function to switch between content sections
+    function showContent(index) {
+        const tabs = document.querySelectorAll('.tab-button');
+        const contents = document.querySelectorAll('.content-section');
+
+        // Remove active class from all tabs and hide all content sections
+        tabs.forEach(tab => tab.classList.remove('active'));
+        contents.forEach(content => content.classList.remove('active'));
+
+        // Add active class to clicked tab and corresponding content
+        tabs[index].classList.add('active');
+        contents[index].classList.add('active');
+    }
+
+    
+    // Slideshow functionality
+    // let currentSlide = 0;
+    // const slides = document.querySelectorAll(".slide");
+    // const totalSlides = slides.length;
+
+    // // Display the current slide number
+    // document.getElementById("totalSlides").textContent = totalSlides;
+
+    // // Function to change slides
+    // function changeSlide(n) {
+    //     slides[currentSlide].classList.remove("active");
+    //     currentSlide = (currentSlide + n + totalSlides) % totalSlides; // Wrap around
+    //     slides[currentSlide].classList.add("active");
+
+    //     // Update the current slide number display
+    //     document.getElementById("currentSlide").textContent = currentSlide + 1;
+    // }
+</script>

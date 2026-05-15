@@ -1,0 +1,804 @@
+{
+    "nodes": [
+        {
+            "id": "1",
+            "name": "Laryngeal Cancer",
+            "node_type": "Root Node",
+            "description": "Laryngeal Cancer",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "state_labels_description": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -24,
+            "y": -34,
+            "color": "#FFFFFF"
+        },
+        {
+            "id": "2",
+            "name": "Tumor Stage (T)",
+            "node_type": "Staging",
+            "description": "Describes the size and extent of the primary tumor in laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -103,
+            "y": 107
+        },
+        {
+            "id": "3",
+            "name": "Node Stage (N)",
+            "node_type": "Staging",
+            "description": "Describes the spread of laryngeal cancer to nearby lymph nodes.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -32,
+            "y": 107
+        },
+        {
+            "id": "4",
+            "name": "Metastasis Stage (M)",
+            "node_type": "Staging",
+            "description": "Describes the presence of distant metastasis in laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "M0",
+                    "M1"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [],
+                "state_labels_description": [
+                    "No distant metastasis present",
+                    "Distant metastasis present"
+                ]
+            },
+            "x": 55,
+            "y": 101
+        },
+        {
+            "id": "5",
+            "name": "M0",
+            "node_type": "Staging",
+            "description": "No distant metastasis",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 131,
+            "y": 214
+        },
+        {
+            "id": "6",
+            "name": "M1",
+            "node_type": "Staging",
+            "description": "Distant metastasis (e.g. spread to lungs, bones, or other organs)",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 205,
+            "y": 184
+        },
+        {
+            "id": "7",
+            "name": "Lymph Node Status",
+            "node_type": "Staging",
+            "description": "Refers to the presence or absence of cancer in the lymph nodes. In general, if there is no evidence of cancer in the lymph nodes, it suggests that the cancer has not spread and supports the classification of M0 stage.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 120,
+            "y": 295
+        },
+        {
+            "id": "8",
+            "name": "Imaging Tests",
+            "node_type": "Diagnostics",
+            "description": "Imaging tests, such as CT scans, PET scans, and MRI scans, can also be used to determine the presence or absence of cancer in the lymph nodes. These tests can help identify enlarged or abnormal lymph nodes, which may indicate the presence of cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 169,
+            "y": 362
+        },
+        {
+            "id": "9",
+            "name": "Fine Needle Aspiration (FNA) Biopsy",
+            "node_type": "Diagnostics",
+            "description": "FNA biopsy is a common diagnostic test used to determine the presence or absence of cancer in the lymph nodes. It involves using a thin needle to extract cells from the lymph node, which are then examined for signs of cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 111,
+            "y": 364
+        },
+        {
+            "id": "10",
+            "name": "Blood Tests",
+            "node_type": "Diagnostics",
+            "description": "Blood tests, such as complete blood count (CBC) and lactate dehydrogenase (LDH) levels, can provide additional information about the presence or absence of cancer in the lymph nodes. However, these tests are not typically used as the primary diagnostic tool for lymph node cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 58,
+            "y": 363
+        },
+        {
+            "id": "11",
+            "name": "Presence of Lung Metastasis",
+            "node_type": "Staging",
+            "description": "Indicates whether the cancer has spread to the lungs.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 236,
+            "y": 321
+        },
+        {
+            "id": "12",
+            "name": "Presence of Bone Metastasis",
+            "node_type": "Staging",
+            "description": "Indicates whether the cancer has spread to the bones.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 296,
+            "y": 355
+        },
+        {
+            "id": "13",
+            "name": "Presence of Other Organ Metastasis",
+            "node_type": "Staging",
+            "description": "Indicates whether the cancer has spread to other organs.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 359,
+            "y": 321
+        },
+        {
+            "id": "14",
+            "name": "Number of Metastatic Sites",
+            "node_type": "Staging",
+            "description": "Refers to the total number of organs or sites to which the cancer has spread.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 352,
+            "y": 276
+        },
+        {
+            "id": "15",
+            "name": "Size of Metastatic Lesions",
+            "node_type": "Staging",
+            "description": "Refers to the size or extent of the metastatic tumors in the affected organs.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 413,
+            "y": 242
+        },
+        {
+            "id": "16",
+            "name": "Biopsy",
+            "node_type": "Diagnostics",
+            "description": "Biopsy may also be used to determine the size of metastatic lesions, as well as to identify the type of cancer and its characteristics.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 636,
+            "y": 299
+        },
+        {
+            "id": "17",
+            "name": "Imaging tests",
+            "node_type": "Diagnostics",
+            "description": "Imaging tests such as CT scans, MRI, and PET scans are typically used to determine the size of metastatic lesions.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 643,
+            "y": 253
+        },
+        {
+            "id": "18",
+            "name": "Epigenetic changes",
+            "node_type": "Pathogenesis",
+            "description": "Alterations in DNA methylation and histone modification patterns can result in the silencing of tumor suppressor genes and the activation of oncogenes, promoting the growth of laryngeal cancer cells.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -8,
+            "y": -207
+        },
+        {
+            "id": "19",
+            "name": "Angiogenesis",
+            "node_type": "Pathogenesis",
+            "description": "The formation of new blood vessels (angiogenesis) in the larynx provides nutrients and oxygen to cancer cells, facilitating their growth and proliferation during the early stages of laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 118,
+            "y": -141
+        },
+        {
+            "id": "20",
+            "name": "Altered cell cycle regulation",
+            "node_type": "Pathogenesis",
+            "description": "Dysregulation of cell cycle checkpoints and regulators, such as cyclin D1 and p21, can lead to uncontrolled cell division and the development of laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 73,
+            "y": -184
+        },
+        {
+            "id": "21",
+            "name": "Age",
+            "node_type": "Risk Factor",
+            "description": "Epigenetic changes accumulate over time, making older individuals more susceptible to laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 213,
+            "y": -265
+        },
+        {
+            "id": "22",
+            "name": "Tobacco Use",
+            "node_type": "Risk Factor",
+            "description": "Tobacco smoke contains carcinogens that can induce epigenetic alterations, such as DNA methylation and histone modification, leading to the silencing of tumor suppressor genes and the activation of oncogenes in laryngeal cells.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 145,
+            "y": -271
+        },
+        {
+            "id": "23",
+            "name": "Alcohol Consumption",
+            "node_type": "Risk Factor",
+            "description": "Alcohol can enhance the penetration of tobacco carcinogens into the laryngeal mucosa, promoting epigenetic changes and increasing the risk of laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 108,
+            "y": -302
+        },
+        {
+            "id": "24",
+            "name": "Environmental Pollutants",
+            "node_type": "Risk Factor",
+            "description": "Exposure to certain environmental pollutants, such as airborne particulate matter and polycyclic aromatic hydrocarbons, can induce epigenetic alterations and contribute to laryngeal cancer risk.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 82,
+            "y": -328
+        },
+        {
+            "id": "25",
+            "name": "Occupational Exposures",
+            "node_type": "Risk Factor",
+            "description": "Prolonged exposure to occupational hazards, such as asbestos, coal dust, and diesel exhaust, can induce epigenetic alterations and increase the risk of laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 22,
+            "y": -320
+        },
+        {
+            "id": "26",
+            "name": "Genetic Predisposition",
+            "node_type": "Risk Factor",
+            "description": "Individuals with certain genetic polymorphisms may have an increased susceptibility to epigenetic alterations and, consequently, an elevated risk of laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -37,
+            "y": -312
+        },
+        {
+            "id": "27",
+            "name": "Poor Nutrition",
+            "node_type": "Risk Factor",
+            "description": "Deficiencies in essential nutrients, such as folate, vitamin B12, and vitamin B6, can affect DNA methylation patterns and increase the risk of laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -103,
+            "y": -294
+        },
+        {
+            "id": "28",
+            "name": "Chemotherapy",
+            "node_type": "Treatment",
+            "description": "Chemotherapy uses drugs to kill cancer cells. It is often used in combination with radiation therapy for more advanced laryngeal cancers.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -319,
+            "y": 236
+        },
+        {
+            "id": "29",
+            "name": "Radiation Therapy",
+            "node_type": "Treatment",
+            "description": "Radiation therapy uses high-energy rays to kill cancer cells. It is often used as the primary treatment for early-stage laryngeal cancer, or in combination with surgery or chemotherapy for more advanced cancers.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -427,
+            "y": 108
+        },
+        {
+            "id": "30",
+            "name": "Surgery",
+            "node_type": "Treatment",
+            "description": "Surgical removal of the tumor is a common treatment for early-stage laryngeal cancer. This may include removing the tumor and a small margin of healthy tissue, or removing the entire larynx (laryngectomy).",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -427,
+            "y": 169
+        },
+        {
+            "id": "31",
+            "name": "Targeted Therapy",
+            "node_type": "Treatment",
+            "description": "Targeted therapy uses drugs that specifically target the genetic changes in cancer cells. It is a relatively new approach for the treatment of laryngeal cancer and is still being studied.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -372,
+            "y": 209
+        },
+        {
+            "id": "32",
+            "name": "Aspiration Pneumonia",
+            "node_type": "Complications",
+            "description": "A type of pneumonia that occurs when food, stomach acid, or saliva enters the lungs, often due to dysphagia.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -494,
+            "y": -163
+        },
+        {
+            "id": "33",
+            "name": "Dysphagia",
+            "node_type": "Complications",
+            "description": "Difficulty swallowing due to damage or narrowing of the esophagus caused by radiation therapy or surgical intervention.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -533,
+            "y": -143
+        },
+        {
+            "id": "34",
+            "name": "Laryngectomy Stenosis",
+            "node_type": "Complications",
+            "description": "Narrowing or stricture of the tracheostomy stoma, a potential complication following total laryngectomy.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -545,
+            "y": -103
+        },
+        {
+            "id": "35",
+            "name": "Lymphedema",
+            "node_type": "Complications",
+            "description": "Swelling in the neck and face due to the removal of lymph nodes during surgery, which can disrupt the lymphatic system.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -479,
+            "y": -78
+        },
+        {
+            "id": "36",
+            "name": "Osteoradionecrosis",
+            "node_type": "Complications",
+            "description": "A severe side effect of radiation therapy that can cause bone death in the jaw, leading to pain, infection, and difficulty eating.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -508,
+            "y": -27
+        },
+        {
+            "id": "37",
+            "name": "Xerostomia",
+            "node_type": "Complications",
+            "description": "Dry mouth due to reduced saliva production, a common side effect of radiation therapy.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -528,
+            "y": 50
+        }
+    ],
+    "edges": [
+        [
+            "1",
+            "2"
+        ],
+        [
+            "1",
+            "3"
+        ],
+        [
+            "1",
+            "4"
+        ],
+        [
+            "4",
+            "5"
+        ],
+        [
+            "4",
+            "6"
+        ],
+        [
+            "5",
+            "7"
+        ],
+        [
+            "7",
+            "8"
+        ],
+        [
+            "7",
+            "9"
+        ],
+        [
+            "7",
+            "10"
+        ],
+        [
+            "6",
+            "11"
+        ],
+        [
+            "6",
+            "12"
+        ],
+        [
+            "6",
+            "13"
+        ],
+        [
+            "6",
+            "14"
+        ],
+        [
+            "6",
+            "15"
+        ],
+        [
+            "15",
+            "16"
+        ],
+        [
+            "15",
+            "17"
+        ],
+        [
+            "18",
+            "1"
+        ],
+        [
+            "19",
+            "1"
+        ],
+        [
+            "20",
+            "1"
+        ],
+        [
+            "21",
+            "18"
+        ],
+        [
+            "22",
+            "18"
+        ],
+        [
+            "23",
+            "18"
+        ],
+        [
+            "24",
+            "18"
+        ],
+        [
+            "25",
+            "18"
+        ],
+        [
+            "26",
+            "18"
+        ],
+        [
+            "27",
+            "18"
+        ],
+        [
+            "1",
+            "28"
+        ],
+        [
+            "1",
+            "29"
+        ],
+        [
+            "1",
+            "30"
+        ],
+        [
+            "1",
+            "31"
+        ],
+        [
+            "2",
+            "28"
+        ],
+        [
+            "3",
+            "28"
+        ],
+        [
+            "4",
+            "28"
+        ],
+        [
+            "1",
+            "32"
+        ],
+        [
+            "1",
+            "33"
+        ],
+        [
+            "1",
+            "34"
+        ],
+        [
+            "1",
+            "35"
+        ],
+        [
+            "1",
+            "36"
+        ],
+        [
+            "1",
+            "37"
+        ],
+        [
+            "29",
+            "37"
+        ]
+    ]
+}

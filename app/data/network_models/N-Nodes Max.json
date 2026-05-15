@@ -1,0 +1,479 @@
+{
+    "nodes": [
+        {
+            "id": "1",
+            "name": "N-Stage",
+            "node_type": "Staging",
+            "description": "N-Stages",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "state_labels_description": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 464,
+            "y": -299,
+            "color": "#bf2d13"
+        },
+        {
+            "id": "2",
+            "name": "Lymph Node Involvement",
+            "node_type": "Diagnostics",
+            "description": "The number and size of lymph nodes affected and their location can impact the stage and prognosis.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "1"
+                ],
+                "parents_state_amount": [
+                    2
+                ],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 266,
+            "y": -247,
+            "color": "#F6FF00"
+        },
+        {
+            "id": "3",
+            "name": "Number of Positive Lymph Nodes",
+            "node_type": "Staging",
+            "description": "This variable represents the number of lymph nodes that contain cancer. It can provide additional information about the extent of the disease and help inform treatment decisions.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "1"
+                ],
+                "parents_state_amount": [
+                    2
+                ],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 604,
+            "y": -251,
+            "color": "#bf2d13"
+        },
+        {
+            "id": "4",
+            "name": "Size of Positive Lymph Nodes",
+            "node_type": "Staging",
+            "description": "The size of the positive lymph nodes can indicate the aggressiveness of the cancer and help determine the appropriate treatment. Larger nodes may be more likely to contain more aggressive or advanced cancers.",
+            "cpd": {
+                "state_labels": [
+                    "N0",
+                    "N1",
+                    "N2",
+                    "N3a",
+                    "N3b",
+                    "N3c",
+                    "Large Positive Lymph Nodes",
+                    "Small Positive Lymph Nodes",
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "1"
+                ],
+                "parents_state_amount": [
+                    2
+                ],
+                "probabilities_values": [
+                    [
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.1
+                    ],
+                    [
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.1
+                    ]
+                ],
+                "state_labels_description": [
+                    "No regional lymph node metastasis.",
+                    "Metastasis in 1-3 regional lymph nodes, with a largest diameter of 3 cm or less.",
+                    "Metastasis in 4 or more regional lymph nodes, with a largest diameter of 6 cm or less.",
+                    "Metastasis in a single regional lymph node with a largest diameter greater than 3 cm.",
+                    "Metastasis in multiple regional lymph nodes, with at least one lymph node having a largest diameter greater than 6 cm.",
+                    "Metastasis in a single or multiple regional lymph nodes, with extracapsular extension (ECE) or clinical evidence of ECE.",
+                    "The size of the positive lymph nodes is significantly larger than normal, suggesting a high level of aggressiveness or advanced-stage cancer.",
+                    "The size of the positive lymph nodes is within the normal range, suggesting a less aggressive or early-stage cancer.",
+                    "present",
+                    "absent"
+                ]
+            },
+            "x": 523,
+            "y": -232,
+            "color": "#bf2d13"
+        },
+        {
+            "id": "5",
+            "name": "Location of Positive Lymph Nodes",
+            "node_type": "Staging",
+            "description": "The location of the positive lymph nodes can provide information about the likely origin of the cancer and help guide treatment decisions. For example, positive nodes in the neck may indicate a head or neck cancer, while positive nodes in the groin may indicate a lower extremity cancer.",
+            "cpd": {
+                "state_labels": [
+                    "TNM Klassifikation 2017 - Lateralit\u00e4t einseitig (unilateral)",
+                    "TNM Klassifikation 2017 - Lateralit\u00e4t beidseitig (bilateral)",
+                    "TNM Klassifikation 2017 - Effekt auf n-Stage",
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "1"
+                ],
+                "parents_state_amount": [
+                    2
+                ],
+                "probabilities_values": [
+                    [
+                        0.2,
+                        0.2,
+                        0.2,
+                        0.2,
+                        0.2
+                    ],
+                    [
+                        0.2,
+                        0.2,
+                        0.2,
+                        0.2,
+                        0.2
+                    ]
+                ],
+                "state_labels_description": [
+                    "Die TNM-Klassifikation 2017 unterscheidet zwischen einseitiger (unilateral) und beidseitiger (bilateral) Ausbreitung von Krebs. Bei einseitiger Ausbreitung wird der Prim\u00e4rtumor mit dem Buchstaben 'T' und die regionale Lymphknotenmetastasierung mit dem Buchstaben 'N' beschrieben. Die Ausbreitung auf der kontralateralen Seite wird durch den Buchstaben 'M' gekennzeichnet.",
+                    "Bei beidseitiger Ausbreitung von Krebs wird der Prim\u00e4rtumor auf jeder Seite mit dem Buchstaben 'T' beschrieben. Die regionale Lymphknotenmetastasierung wird mit dem Buchstaben 'N' und einer entsprechenden Ziffer beschrieben, die die Anzahl und Lage der befallenen Lymphknoten angibt. Die Ausbreitung auf der kontralateralen Seite wird durch den Buchstaben 'M' gekennzeichnet.",
+                    "Die regionale Lymphknotenmetastasierung (N-Stage) wird durch die Anzahl und Lage der befallenen Lymphknoten bestimmt. Je h\u00f6her der N-Wert, desto weiter hat der Krebs sich in den Lymphknoten ausgebreitet. Die Lateralit\u00e4t (einseitig oder beidseitig) spielt bei der Bestimmung des N-Stadiums eine Rolle, da sie die Anzahl und Lage der befallenen Lymphknoten beeinflusst. Ein beidseitiger Befall von Lymphknoten f\u00fchrt in der Regel zu einem h\u00f6heren N-Wert als ein einseitiger Befall.",
+                    "present",
+                    "absent"
+                ]
+            },
+            "x": 420,
+            "y": -233,
+            "color": "#bf2d13"
+        },
+        {
+            "id": "6",
+            "name": "Number of Positive Lymph Nodes",
+            "node_type": "Diagnostics",
+            "description": "The number of positive lymph nodes is a crucial variable in determining the N-stage in clinical decision-making for cancer. In the TNM staging system, N-stage refers to the spread of cancer to the lymph nodes. The size of positive lymph nodes, along with the number, helps assess the extent of lymph node involvement.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "5"
+                ],
+                "parents_state_amount": [
+                    5
+                ],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 352,
+            "y": -126,
+            "color": "#F6FF00"
+        },
+        {
+            "id": "7",
+            "name": "Laterality of Lymph Nodes",
+            "node_type": "Diagnostics",
+            "description": "The laterality (unilateral or bilateral) of the positive lymph nodes can provide information on the spread of the disease and potential treatment strategies.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "4"
+                ],
+                "parents_state_amount": [
+                    10
+                ],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 527,
+            "y": -119,
+            "color": "#F6FF00"
+        },
+        {
+            "id": "8",
+            "name": "MRI (Magnetic Resonance Imaging)",
+            "node_type": "Diagnostics",
+            "description": "A non-invasive imaging technology that uses magnetic fields and radio waves to create detailed images of the organs and tissues within the body. Often used to diagnose injuries, diseases, and other conditions.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "5"
+                ],
+                "parents_state_amount": [
+                    5
+                ],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 260,
+            "y": -122,
+            "color": "#F6FF00"
+        },
+        {
+            "id": "9",
+            "name": "CT Scan (Computed Tomography)",
+            "node_type": "Diagnostics",
+            "description": "A diagnostic imaging method that uses X-rays to create cross-sectional images of the body. Provides detailed views of internal organs and tissues, helping to identify a variety of medical conditions.",
+            "cpd": {
+                "state_labels": [
+                    "No Lymph Node Involvement",
+                    "Unilateral Lymph Node Involvement",
+                    "Bilateral Lymph Node Involvement",
+                    "N1 Lymph Node Involvement",
+                    "N2 Lymph Node Involvement",
+                    "N3 Lymph Node Involvement",
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "5"
+                ],
+                "parents_state_amount": [
+                    5
+                ],
+                "probabilities_values": [
+                    [
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125
+                    ],
+                    [
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125
+                    ],
+                    [
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125
+                    ],
+                    [
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125
+                    ],
+                    [
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125,
+                        0.125
+                    ]
+                ],
+                "state_labels_description": [
+                    "No enlarged lymph nodes detected on CT scan, indicating no regional metastasis as per TNM 2017 German classification",
+                    "Enlarged lymph nodes detected on one side (unilateral) on CT scan, indicating regional metastasis on that side as per TNM 2017 German classification",
+                    "Enlarged lymph nodes detected on both sides (bilateral) on CT scan, indicating regional metastasis on both sides as per TNM 2017 German classification",
+                    "Metastasis in a single ipsilateral (same side as primary tumor) lymph node, 3 cm or less in greatest dimension as per TNM 2017 German classification",
+                    "Metastasis in a single ipsilateral lymph node, more than 3 cm but not more than 6 cm in greatest dimension or in multiple ipsilateral lymph nodes, none more than 6 cm in greatest dimension or in bilateral or contralateral (opposite side of primary tumor) lymph nodes, none more than 6 cm in greatest dimension as per TNM 2017 German classification",
+                    "Metastasis in a lymph node, more than 6 cm in greatest dimension or in bilateral or contralateral lymph nodes, any of which is more than 6 cm in greatest dimension as per TNM 2017 German classification",
+                    "present",
+                    "absent"
+                ]
+            },
+            "x": 430,
+            "y": -80,
+            "color": "#F6FF00"
+        }
+    ],
+    "edges": [
+        [
+            "1",
+            "2"
+        ],
+        [
+            "1",
+            "3"
+        ],
+        [
+            "1",
+            "4"
+        ],
+        [
+            "1",
+            "5"
+        ],
+        [
+            "5",
+            "6"
+        ],
+        [
+            "4",
+            "7"
+        ],
+        [
+            "5",
+            "8"
+        ],
+        [
+            "5",
+            "9"
+        ]
+    ]
+}

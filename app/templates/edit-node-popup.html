@@ -1,0 +1,103 @@
+
+<div id="edit-node-popup" class="popup draggable">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h3>Edit Node</h3>
+            <span id="edit-node-close-popup" class="close" onclick="closeEditNodePopup()">&times;</span>
+        </div>
+        <div class="container">
+            <label for="edit-node-id">Node ID:</label>
+            <input type="text" id="edit-node-id" name="edit-node-id" disabled>
+
+            <label for="edit-node-name">Node Name:</label>
+            <input type="text" id="edit-node-name" name="edit-node-name" oninput="validateEditNodeForm()">
+
+            <label for="edit-node-type">Node Type:</label>
+            <select id="edit-node-type" name="edit-node-type">  
+            </select>
+
+            <label for="edit-node-description">Description:</label>
+            <textarea id="edit-node-description" name="edit-node-description" oninput="validateEditNodeForm()"></textarea>
+
+            <label for="edit-node-state-labels">Node State Label (comma separated):</label>
+            <input type="text" id="edit-node-state-labels" name="edit-node-state-labels" disabled>
+
+            <label for="edit-node-parents">Evidence / Parent (Will be automatically filled when converting to genie):</label>
+            <input type="text" id="edit-node-parents" name="edit-node-parents" disabled>
+
+            <label for="edit-node-parents-state-amount">Evidence Card / Parent State (Will be automatically filled when converting to genie):</label>
+            <input type="text" id="edit-node-parents-state-amount" name="edit-node-parents-state-amount" disabled>
+
+            <label for="edit-node-probabilities-values">Probability Values (Will be automatically filled when converting to genie):</label>
+            <input type="text" id="edit-node-probabilities-values" name="edit-node-probabilities-values" disabled>
+
+            <label for="edit-node-position-x">Position X (adjust it by dragging the nodes in the canvas):</label>
+            <input type="number" id="edit-node-position-x" name="edit-node-position-x" step="any" disabled>
+
+            <label for="edit-node-position-y">Position Y (adjust it by dragging the nodes in the canvas):</label>
+            <input type="number" id="edit-node-position-y" name="edit-node-position-y" step="any" disabled>
+
+            <div class="button-container">
+                <button onclick="saveNode()" id="save-edit-node-button">Save</button>
+                <button onclick="closeEditNodePopup()">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Function to close the Edit Node popup
+function closeEditNodePopup() {
+    document.getElementById('edit-node-popup').style.display = 'none';
+}
+
+function saveNode() {
+    // Collect the updated node data from the form
+    const nodeId = document.getElementById('edit-node-id').value;
+    const nodeName = document.getElementById('edit-node-name').value;
+    const nodeType = document.getElementById('edit-node-type').value;
+    const nodeDescription = document.getElementById('edit-node-description').value;
+    const shortLabels = document.getElementById('edit-node-state-labels').value.split(',').map(label => label.trim());
+    const evidence = document.getElementById('edit-node-parents').value.split(',').map(item => item.trim());
+    const evidenceCard = document.getElementById('edit-node-parents-state-amount').value.split(',').map(item => item.trim());
+    const values = document.getElementById('edit-node-probabilities-values').value.split(',').map(item => item.trim());
+    const positionX = parseFloat(document.getElementById('edit-node-position-x').value);
+    const positionY = parseFloat(document.getElementById('edit-node-position-y').value);
+
+    // Construct the updated node object
+    const updatedNode = {
+        id: nodeId,
+        name: nodeName,
+        node_type: nodeType,
+        description: nodeDescription,
+        cpd: {
+            state_labels: shortLabels,
+            parents: evidence,
+            parents_state_amount: evidenceCard,
+            probabilities_values: values,
+        },
+        x: positionX,
+        y: positionY
+    };
+
+    // Send the updated node data to the API using PUT
+    fetch(`/nodes/${nodeId}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(updatedNode)
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert(data.message);  // Display success message
+        closeEditNodePopup();  // Close the edit node popup
+        window.location.reload();
+        return response.json();
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error updating node: ' + error.message);
+    });
+}
+</script>

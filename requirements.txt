@@ -1,0 +1,104 @@
+# Semi-Automated Graph Modelling - Requirements
+# This file contains all dependencies for the main project, model comparison lab, and backend
+
+# Core Python and ML libraries
+numpy==2.2.6
+torch==2.7.0
+torchvision
+torchaudio
+
+# Transformers and NLP
+transformers==4.47.1
+sentence-transformers==4.1.0
+accelerate>=0.26.0
+peft==0.14.0
+datasets>=2.14.0
+sentencepiece==0.2.0
+huggingface-hub==0.32.4
+tiktoken==0.9.0
+unidecode>=1.3.0
+
+# LangChain ecosystem
+langchain==0.3.25
+langchain-community==0.3.24
+langchain-core==0.3.63
+langchain-google-genai==2.1.1
+langchain-text-splitters==0.3.8
+langchain-groq
+langsmith==0.3.18
+
+# Vector database
+chromadb==1.0.12
+
+# Web framework
+flask==3.0.3
+flask-cors
+Werkzeug>=2.3.0
+fastapi==0.115.9
+starlette==0.45.3
+uvicorn==0.34.3
+
+# AI/ML APIs
+openai==1.84.0
+groq
+
+# Document processing
+PyPDF2>=3.0.0
+python-docx>=0.8.11
+pymupdf==1.26.0
+pymupdf4llm==0.0.24
+lxml==5.2.1
+
+# Data science and visualization
+pandas>=1.3.0
+scikit-learn==1.6.1
+matplotlib>=3.5.0
+seaborn>=0.11.0
+plotly>=5.0.0
+umap-learn>=0.5.0
+scipy==1.15.3
+
+# Network visualization and probabilistic models
+pyvis
+pgmpy
+
+# Web scraping and data processing
+requests==2.32.3
+beautifulsoup4>=4.9.0
+json-repair==0.46.2
+
+# Utilities
+python-dateutil>=2.8.0
+tqdm==4.67.1
+python-dotenv==1.1.0
+click==8.2.1
+pydantic==2.10.6
+pydantic-core==2.27.2
+pydantic-settings==2.9.1
+langdetect>=1.0.7
+
+# Async and HTTP
+aiohttp==3.12.8
+httpx==0.28.1
+httpcore==1.0.7
+
+# Jupyter and development
+ipython==9.3.0
+jupyter_core==5.8.1
+
+# Spacy for NLP
+spacy==3.8.7
+en-core-web-sm==3.8.0
+
+# Cryptography and security
+cryptography==42.0.5
+
+# Other utilities
+packaging==24.1
+setuptools==72.1.0
+wheel==0.43.0
+pillow==11.2.1
+certifi==2025.4.26
+charset-normalizer==3.3.2
+idna==3.7
+urllib3==2.2.2

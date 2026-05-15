@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<smile version="1.0" id="Diabetes" numsamples="10000" discsamples="10000">
+  <nodes>
+    <cpt id="Obesity_2">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Polycystic_Ovary_Syndrome_PCOS_3">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Sleep_Disorders_4">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Unhealthy_Diet_5">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Age_6">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Diabetes_1">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Obesity_2 Polycystic_Ovary_Syndrome_PCOS_3 Sleep_Disorders_4 Unhealthy_Diet_5 Age_6</parents>
+      <probabilities>0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+  </nodes>
+  <extensions>
+    <genie version="1.0" app="GeNIe" name="Diabetes">
+      <node id="Obesity_2">
+        <name>Obesity</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-116 -110 -31 25</position>
+      </node>
+      <node id="Polycystic_Ovary_Syndrome_PCOS_3">
+        <name>Polycystic_Ovary_Syndrome_PCOS</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>137 -109 337 141</position>
+      </node>
+      <node id="Sleep_Disorders_4">
+        <name>Sleep_Disorders</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-56 -106 69 69</position>
+      </node>
+      <node id="Unhealthy_Diet_5">
+        <name>Unhealthy_Diet</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>62 -119 182 51</position>
+      </node>
+      <node id="Age_6">
+        <name>Age</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>1 -113 66 2</position>
+      </node>
+      <node id="Diabetes_1">
+        <name>Diabetes</name>
+        <interior color="FFFFFF"/>
+        <outline color="FFFFFF"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>0 79 90 219</position>
+      </node>
+    </genie>
+  </extensions>
+</smile>

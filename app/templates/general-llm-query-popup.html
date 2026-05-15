@@ -1,0 +1,160 @@
+<div id="general-llm-query-popup" class="popup">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h3>General LLM Query and Expansion</h3>
+            <span>This menu help in testing out query, then you can add it to your new prompt.</span>
+            <span id="close-general-llm-close-popup" class="close" onclick="closeGeneralLLMQueryPopup()">&times;</span>
+        </div>
+        <div id="node-info" class="node-info">
+            <h4 class="node-title"></h4>
+            <p class="node-description"></p>
+        </div>
+        <div class="popup-body">
+            <div class="column-left">
+                <label for="general-llm-query-prompt-details">Prompt Details:</label>
+                <span style="font-size: 10px;">(Tips: You can manually refine the output by changing the prompt or incorporating previous llm answer)</span>
+                <textarea id="general-llm-query-prompt-details" placeholder="Prompt details..."></textarea>
+
+                <label for="general-llm-query-raw-llm-output">Raw LLM Output:</label>
+                <textarea id="general-llm-query-raw-llm-output" placeholder="Raw LLM output..."></textarea>
+                
+                <label for="general-llm-query-extracted-llm-output">Extracted LLM Output:</label>
+                <textarea id="general-llm-query-extracted-llm-output" placeholder="Extracted LLM output..."></textarea>
+            </div>
+            <div class="column-right">
+                <label for="general-llm-query-prompt-select">Choose a prompt:</label>
+                <select id="general-llm-query-prompt-select" onchange="generalLLmQueryGenerateParameterInputs();">
+                    <option value="">--Select a prompt--</option>
+                    <!-- Options will be populated dynamically -->
+                </select>
+        
+                <label for="general-llm-query-relation-type">Relation Type:</label>
+                <select id="general-llm-query-relation-type" onchange="generalLLmQueryGenerateParameterInputs();">
+                    <option value="child" selected>Child</option>
+                    <option value="parent">Parent</option>
+                </select>
+        
+                <label for="general-llm-query-related-node-type">Related Node Type:</label>
+                <select id="general-llm-query-related-node-type" onchange="generalLLmQueryGenerateParameterInputs()">
+                </select>
+
+                <div id="general-llm-query-parameter-inputs"></div>
+
+                <button class="big-button" onclick="generalLLMQueryUpdateLLMQuery()">Format Query</button>
+                <button class="big-button" onclick="generalLLMQueryQueryLLM()">Query LLM</button>
+                <!-- <button class="big-button" onclick="generalLLMQueryConfirmOutput()">Confirm Output</button> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+// Close the Expand Node popup
+function closeGeneralLLMQueryPopup() {
+    document.getElementById("general-llm-query-popup").style.display = "none";
+}
+
+
+
+// Function to dynamically generate input fields for required parameters
+function generalLLmQueryGenerateParameterInputs(selectedPromptData) {
+    var select = document.getElementById('general-llm-query-prompt-select');
+    var selectedPromptData = JSON.parse(select.value);
+    document.getElementById('general-llm-query-prompt-details').value = selectedPromptData.prompt;
+
+    var parameterInputsDiv = document.getElementById('general-llm-query-parameter-inputs');
+    parameterInputsDiv.innerHTML = ''; // Clear previous inputs
+
+    var requiredParameters = selectedPromptData.required_parameters;
+
+    requiredParameters.forEach(param => {
+        var label = document.createElement('label');
+        label.textContent = param + ':';
+        var input = document.createElement('input');
+        input.type = 'text';
+        input.id = 'param-' + param;
+        input.name = param;
+        input.placeholder = 'Enter ' + param;
+
+        parameterInputsDiv.appendChild(label);
+        parameterInputsDiv.appendChild(input);
+        parameterInputsDiv.appendChild(document.createElement('br'));
+    });
+}
+
+// Function to update the LLM query with the values from the input fields
+function generalLLMQueryUpdateLLMQuery() {
+    var select = document.getElementById("general-llm-query-prompt-select");
+    var selectedPromptData = JSON.parse(select.value);
+    var promptDetails = selectedPromptData.prompt;
+
+    selectedPromptData.required_parameters.forEach(param => {
+        var value = document.getElementById('param-' + param).value;
+        var placeholder = '{' + param + '}';
+        promptDetails = promptDetails.replace(new RegExp(placeholder, 'g'), value);
+    });
+
+    document.getElementById("general-llm-query-prompt-details").value = promptDetails;
+}
+
+
+function generalLLMQueryQueryLLM() {
+    var select = document.getElementById("general-llm-query-prompt-select");
+    var selectedPromptData = JSON.parse(select.value);
+    var promptDetails = document.getElementById("general-llm-query-prompt-details").value;
+
+    // Assuming generalLLMQueryQueryLLM interacts with the backend and fetches the LLM output
+    fetch('/llm_query', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        
+        body: JSON.stringify({
+            prompt_id: selectedPromptData.id,
+            prompt_text: promptDetails
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data)
+        // Populate the raw LLM output textarea with the response from LLM
+        document.getElementById("general-llm-query-raw-llm-output").value = JSON.stringify(data['raw_output'], null, 2);
+
+        // Optionally, also populate the extracted output if applicable
+        document.getElementById("general-llm-query-extracted-llm-output").value = JSON.stringify(data['extracted_json'], null, 2);
+    })
+    .catch(error => console.error('Error querying LLM:', error));
+}
+
+
+function generalLLMQueryConfirmOutput() {
+    var extractedOutput = document.getElementById("general-llm-query-extracted-llm-output").value;
+    var clickedNodeId = selectedNodeId; // Assume this is set when a node is clicked
+    var relationType = document.getElementById("general-llm-query-relation-type").value;
+    var relatedNodeType = document.getElementById("general-llm-query-related-node-type").value;
+
+    // Send the data to the backend
+    fetch('/confirm_llm_output', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            output: extractedOutput,
+            clicked_node_id: clickedNodeId,
+            relation_type: relationType,
+            related_node_type: relatedNodeType
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert('Output confirmed successfully!');
+        closegeneralLLMQueryPopup();
+        location.reload();
+    })
+    .catch(error => console.error('Error confirming output:', error));
+}
+</script>

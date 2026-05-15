@@ -1,0 +1,192 @@
+<style>
+    .model-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between; /* Distribute space between model name and buttons */
+        padding: 10px;
+        margin-bottom: 5px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-family: "Montserrat" !important;
+    }
+
+    .model-name {
+        flex-grow: 1; /* Make the name take up the remaining space */
+        margin-right: 10px; /* Add some space between the name and buttons */
+        font-size: 16px;
+    }
+
+    .delete-button {
+        background-color: #f44336;
+    }
+
+    .edit-button:hover, .delete-button:hover {
+        opacity: 0.8;
+    }
+
+    /* To ensure buttons are on the right side */
+    .button-container {
+        display: flex;
+        gap: 10px; /* Add some space between the buttons */
+    }
+
+    #model-list span{
+        flex-grow: 5;
+    }
+
+    .model-item .load-model-button, .model-item  .edit-button, .model-item  .delete-button {
+        padding: 5px 10px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+        font-size: 12px !important;
+        max-width: 100px !important;  /* Set a fixed width to ensure both buttons are the same size */
+    }
+</style>
+
+<div id="model-list-popup" class="popup draggable" style="display:none;">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h3 style="flex-grow: 2;">Available Network Models</h3>
+            <button onclick="openAddModelPopup()">Add New Model</button>
+            <span id="model-list-close-popup" class="close" onclick="closeModelListPopup()">&times;</span>
+        </div>
+        <div id="model-list">
+            <!-- List of available models will be populated here -->
+        </div>
+    </div>
+</div>
+
+<div id="add-model-popup" class="popup draggable" style="display:none;">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h3>Add New Model</h3>
+            <span class="close" onclick="closeAddModelPopup()">&times;</span>
+        </div>
+        <label for="new-model-name">Model Name:</label>
+        <input type="text" id="new-model-name"><br><br>
+        <div class="button-container">
+            <button onclick="saveNewModel()">Save</button>
+            <button onclick="closeAddModelPopup()" class="">Cancel</button>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    
+// Function to close the model list popup
+function closeModelListPopup() {
+    document.getElementById('model-list-popup').style.display = 'none';
+}
+
+// Function to open the add new model popup
+function openAddModelPopup() {
+    document.getElementById('add-model-popup').style.display = 'block';
+}
+
+// Function to close the add new model popup
+function closeAddModelPopup() {
+    document.getElementById('add-model-popup').style.display = 'none';
+}
+
+// Function to save a new model
+function saveNewModel() {
+    const modelName = document.getElementById('new-model-name').value;
+
+    if (!modelName) {
+        alert('Please enter a model name.');
+        return;
+    }
+
+    fetch('/add_new_model', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ model_name: modelName })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Model created successfully!');
+            closeAddModelPopup();
+            openModelListPopup(); // Refresh the model list
+        } else {
+            alert('Error creating model: ' + data.error);
+        }
+    })
+    .catch(error => console.error('Error saving new model:', error));
+}
+
+
+
+// Function to load a selected model
+function loadModel(modelName) {
+    fetch('/load_model', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ model_name: modelName })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Model loaded successfully!');
+            closeModelListPopup();
+            location.reload();
+            // You can trigger your visualization logic here
+        } else {
+            alert('Error loading model: ' + data.error);
+        }
+    })
+    .catch(error => console.error('Error loading model:', error));
+}
+
+function deleteModel(modelName) {
+    if (confirm(`Are you sure you want to delete the model "${modelName}"?`)) {
+        fetch('/delete_model', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ model_name: modelName })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("Model deleted successfully");
+                location.reload();  // Reload the page to reflect the changes
+            } else {
+                alert("Error deleting model: " + data.error);
+            }
+        });
+    }
+}
+
+function openEditModelPopup(oldModelName) {
+    const newModelName = prompt("Enter a new name for the model:", oldModelName);
+    if (newModelName && newModelName !== oldModelName) {
+        fetch('/edit_model', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ old_model_name: oldModelName, new_model_name: newModelName })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("Model renamed successfully");
+                location.reload();  // Reload the page to reflect the changes
+            } else {
+                alert("Error renaming model: " + data.error);
+            }
+        });
+    }
+}
+
+</script>

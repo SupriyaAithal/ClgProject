@@ -1,0 +1,217 @@
+{   
+    "node_types": [
+        {
+            "name": "Root Node",
+            "description": "Disease of interest to diagnose and determine the right clinical decision treatment.",
+            "color":"#FFFFFF"
+        },
+        {
+            "name": "Disease Classification",
+            "description": "Classification of disease based on pathological, anatomical, and other biological characteristics.",
+            "color":"#FFFFFF"
+        },
+        {
+            "name": "Quality of Life",
+            "description": "General Quality of Life that might influence the risk factor, treatment decision, patient preferences, and prognosis.",
+            "color":"#146e00"
+        },
+        {
+            "name": "Risk Factor",
+            "description": "Characteristics or exposures that increase the probability of developing a disease or health condition. Examples include genetic predispositions, lifestyle choices, and environmental exposures.",
+            "color":"#26ff00"
+        },
+        {
+            "name": "Signs",
+            "description": "Objective clinical findings that can be observed or measured during a physical examination or through diagnostic tests. Examples include fever, rash, elevated blood pressure, or abnormal heart sounds.",
+            "color":"#debc23"
+        },
+        {
+            "name": "Symptoms",
+            "description": "Subjective experiences reported by the patient that indicate the presence of a disease or condition. These are not directly observable by others. Examples include pain, fatigue, dizziness, or nausea.",
+            "color":"#ffd000"
+        },
+        {
+            "name": "Etiology",
+            "description": "The cause or set of causes responsible for the onset of a disease or medical condition. This can include pathogens, genetic mutations, environmental factors, or lifestyle choices. Example: Streptococcus bacteria as the cause of strep throat.",
+            "color":"#debc23"
+        },
+        {
+            "name": "Pathogenesis",
+            "description": "The biological and molecular mechanisms leading to the development and progression of a disease. It details the sequence of events from the initial trigger to the manifestation of symptoms.",
+            "color":"#7d3e00"
+        },
+        {
+            "name": "Pathophysiology",
+            "description": "The study of the functional changes in the body that result from a disease or pathological condition. This includes the physiological processes that are altered or disrupted due to the disease. Example: Insulin resistance in the pathophysiology of type 2 diabetes.",
+            "color":"#debc23"
+        },
+        {
+            "name": "Comorbidities",
+            "description": "The presence of one or more additional conditions or diseases co-occurring with a primary disease in the same individual, which may complicate treatment and prognosis. Example: A patient with chronic obstructive pulmonary disease (COPD) and heart failure.",
+            "color":"#bf5513"
+        },
+        {
+            "name": "Complications",
+            "description": "Unintended and often harmful outcomes or conditions that arise as a direct consequence of a disease, its progression, or its treatment. Example: Kidney failure as a complication of uncontrolled hypertension.",
+            "color":"#bf4413"
+        },
+        {
+            "name": "Prevention",
+            "description": "Strategies and interventions designed to reduce the risk of developing a disease or to mitigate its impact. This can include primary prevention (vaccinations), secondary prevention (screening tests), and tertiary prevention (rehabilitation).",
+            "color":"#debc23"
+        },
+        {
+            "name": "Diagnostics",
+            "description": "The processes and tests used to determine the presence, absence, or extent of a disease. These include laboratory tests, imaging studies, biopsies, and clinical assessments. Example: MRI for diagnosing brain tumors.",
+            "color":"#F6FF00"
+        },
+        {
+            "name": "Staging",
+            "description": "The classification of a disease based on its severity, extent, and progression, commonly used in cancer to describe tumor size, lymph node involvement, and metastasis. Example: Stage III breast cancer indicates larger tumor size and regional lymph node involvement.",
+            "color":"#bf2d13"
+        },
+        {
+            "name": "Treatment",
+            "description": "The various interventions and therapies aimed at managing, curing, or alleviating the symptoms of a disease. This includes pharmacological treatments, surgical procedures, lifestyle modifications, and rehabilitative therapies. Example: Chemotherapy for cancer treatment.",
+            "color":"#f578ae"
+        },
+        {
+            "name": "Prognosis",
+            "description": "The predicted outcome and likely course of a disease, including chances of recovery, recurrence, and survival, based on individual factors such as disease stage, comorbidities, and response to treatment.",
+            "color":"#808080"
+        },
+        {
+            "name": "Patient Preferences",
+            "description": "Consideration of the patient’s values, desires, and priorities in the decision-making process for treatment options. This includes preferences for certain treatments, quality of life considerations, and end-of-life care choices.",
+            "color":"#FFB6C1"
+        },
+        {
+            "name": "Follow-up/Monitoring",
+            "description": "Ongoing evaluation and management of a patient's health after initial treatment, aimed at detecting changes, managing complications, and preventing recurrence. This includes routine check-ups, repeat testing, and patient self-monitoring.",
+            "color":"#debc23"
+        },
+        {
+            "name": "Health Outcomes",
+            "description": "The end results of healthcare interventions, encompassing the impact on a patient’s health status, quality of life, functional ability, and overall survival. Outcomes can be measured through clinical indicators, patient-reported outcomes, and life expectancy.",
+            "color":"#debc23"
+        },
+        {
+            "name": "Epidemiology",
+            "description": "The study of the distribution, patterns, and determinants of health and disease conditions in defined populations. It informs public health decisions and strategies for disease prevention and control.",
+            "color":"#debc23"
+        }
+    ],
+    
+    "relationships": [
+        {
+            "from": "Risk Factor",
+            "to": "Signs",
+            "reasoning": "Risk factors increase the likelihood of developing diseases, which manifest as observable signs."
+        },
+        {
+            "from": "Risk Factor",
+            "to": "Symptoms",
+            "reasoning": "Risk factors increase the likelihood of diseases, which are often accompanied by subjective symptoms."
+        },
+        {
+            "from": "Etiology",
+            "to": "Pathogenesis",
+            "reasoning": "The etiology, or cause, of a disease drives the biological mechanisms that lead to its development, known as pathogenesis."
+        },
+        {
+            "from": "Pathogenesis",
+            "to": "Pathophysiology",
+            "reasoning": "The sequence of events in pathogenesis results in functional changes within the body, described as pathophysiology."
+        },
+        {
+            "from": "Pathophysiology",
+            "to": "Signs",
+            "reasoning": "The functional changes caused by pathophysiology manifest as observable clinical signs."
+        },
+        {
+            "from": "Pathophysiology",
+            "to": "Symptoms",
+            "reasoning": "The functional changes in the body due to pathophysiology lead to the symptoms experienced by the patient."
+        },
+        {
+            "from": "Signs",
+            "to": "Diagnostics",
+            "reasoning": "The presence of clinical signs prompts the need for diagnostic tests to confirm or rule out specific diseases."
+        },
+        {
+            "from": "Symptoms",
+            "to": "Diagnostics",
+            "reasoning": "Symptoms reported by the patient guide the choice of diagnostic tests to identify the underlying disease."
+        },
+        {
+            "from": "Diagnostics",
+            "to": "Staging",
+            "reasoning": "Diagnostic tests provide information that is essential for determining the stage of a disease, particularly in cancer."
+        },
+        {
+            "from": "Staging",
+            "to": "Prognosis",
+            "reasoning": "The stage of a disease is a critical factor in predicting its likely course and outcome."
+        },
+        {
+            "from": "Staging",
+            "to": "Treatment",
+            "reasoning": "The severity and extent of a disease, as determined by staging, directly influence treatment decisions."
+        },
+        {
+            "from": "Risk Factor",
+            "to": "Prognosis",
+            "reasoning": "The presence of risk factors can worsen the prognosis by increasing the likelihood of disease progression or complications."
+        },
+        {
+            "from": "Comorbidities",
+            "to": "Prognosis",
+            "reasoning": "Comorbid conditions complicate the clinical picture and often result in a poorer prognosis."
+        },
+        {
+            "from": "Comorbidities",
+            "to": "Treatment",
+            "reasoning": "The presence of comorbidities may necessitate adjustments in treatment to address the complexities of managing multiple conditions."
+        },
+        {
+            "from": "Complications",
+            "to": "Prognosis",
+            "reasoning": "Complications arising from the disease or its treatment can negatively impact the overall prognosis."
+        },
+        {
+            "from": "Treatment",
+            "to": "Prognosis",
+            "reasoning": "Effective treatment improves prognosis by managing or curing the disease, while ineffective treatment can lead to deterioration."
+        },
+        {
+            "from": "Patient Preferences",
+            "to": "Treatment",
+            "reasoning": "Treatment decisions are often influenced by patient preferences, especially in cases where multiple therapeutic options are available."
+        },
+        {
+            "from": "Treatment",
+            "to": "Health Outcomes",
+            "reasoning": "The type and effectiveness of treatment directly impact the patient's health outcomes, including quality of life and survival."
+        },
+        {
+            "from": "Follow-up/Monitoring",
+            "to": "Health Outcomes",
+            "reasoning": "Regular follow-up and monitoring help detect early signs of recurrence or complications, thereby improving overall health outcomes."
+        },
+        {
+            "from": "Epidemiology",
+            "to": "Risk Factor",
+            "reasoning": "Epidemiological studies identify risk factors by analyzing the distribution and determinants of diseases in populations."
+        },
+        {
+            "from": "Prevention",
+            "to": "Risk Factor",
+            "reasoning": "Prevention strategies aim to reduce or eliminate risk factors, thereby lowering the incidence of disease."
+        },
+        {
+            "from": "Risk Factor",
+            "to": "Prevention",
+            "reasoning": "Understanding risk factors helps in developing targeted prevention strategies to mitigate the risk of disease."
+        }
+    ]
+}

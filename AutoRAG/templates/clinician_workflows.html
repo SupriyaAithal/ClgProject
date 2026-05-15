@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Clinician Workflows - AutoRAG</title>
+    <link href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #48c78e 0%, #3ec786 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .workflow-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            border-left: 5px solid #48c78e;
+        }
+
+        .workflow-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .workflow-id {
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 0.5rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .detail-item {
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid #48c78e;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-success">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="/clinician-interface">
+                    <span class="icon"><i class="fas fa-user-md"></i></span>
+                    <span class="ml-2">Clinician Interface</span>
+                </a>
+                <a role="button" class="navbar-burger" data-target="navbarMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </a>
+            </div>
+            <div id="navbarMenu" class="navbar-menu">
+                <div class="navbar-end">
+                    <a class="navbar-item" href="/">
+                        <span class="icon"><i class="fas fa-home"></i></span>
+                        <span>Change Role</span>
+                    </a>
+                    <a class="navbar-item is-active" href="/clinician-workflows">
+                        <span class="icon"><i class="fas fa-list"></i></span>
+                        <span>My Workflows</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container has-text-centered">
+            <h1 class="title is-2 has-text-white">
+                <span class="icon"><i class="fas fa-tasks"></i></span>
+                <span>My Clinician Workflows</span>
+            </h1>
+            <p class="subtitle is-5 has-text-white">View and manage your document processing workflows</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Back Button -->
+        <div class="mb-3">
+            <a href="/clinician-interface" class="button is-light">
+                <span class="icon"><i class="fas fa-arrow-left"></i></span>
+                <span>Back to Clinician Interface</span>
+            </a>
+        </div>
+
+        <!-- Filters -->
+        <div class="box">
+            <h5 class="title is-5">
+                <span class="icon"><i class="fas fa-filter"></i></span>
+                <span>Filter Workflows</span>
+            </h5>
+            <div class="columns">
+                <div class="column">
+                    <div class="field">
+                        <label class="label" for="statusFilter">Status</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="statusFilter">
+                                    <option value="">All Statuses</option>
+                                    <option value="running">Running</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="error">Error</option>
+                                    <option value="queued">Queued</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="field">
+                        <label class="label" for="dateFilter">Date Range</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="dateFilter">
+                                    <option value="">All Time</option>
+                                    <option value="today">Today</option>
+                                    <option value="week">This Week</option>
+                                    <option value="month">This Month</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="field">
+                        <label class="label">&nbsp;</label>
+                        <div class="control">
+                            <button class="button is-light is-fullwidth" onclick="clearFilters()">
+                                <span class="icon"><i class="fas fa-times"></i></span>
+                                <span>Clear Filters</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workflows List -->
+        {% if workflows %}
+        <div id="workflowsList">
+            {% for workflow in workflows %}
+            <div class="workflow-card" data-status="{{ workflow.status }}" data-created="{{ workflow.created_at }}">
+                <div class="level mb-3">
+                    <div class="level-left">
+                        <div class="level-item">
+                            <div>
+                                <h5 class="title is-5 mb-1">
+                                    <span class="icon"><i class="fas fa-file-medical"></i></span>
+                                    <span>Workflow {{ loop.index }}</span>
+                                </h5>
+                                <div class="workflow-id">ID: {{ workflow.workflow_id[:8] }}...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="level-right">
+                        <div class="level-item">
+                            <span class="tag is-{{ 'success' if workflow.status == 'completed' else 'warning' if workflow.status == 'running' else 'danger' if workflow.status == 'error' else 'light' }} status-badge">
+                                <span class="icon"><i class="fas fa-{% if workflow.status == 'running' %}cogs{% elif workflow.status == 'completed' %}check-circle{% elif workflow.status == 'error' %}exclamation-triangle{% else %}clock{% endif %}"></i></span>
+                                <span>{{ workflow.status.title() }}</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="columns is-multiline">
+                    <div class="column is-6">
+                        <div class="detail-item">
+                            <div class="is-size-7 has-text-weight-semibold has-text-grey-dark"><span class="icon is-small"><i class="fas fa-calendar"></i></span> Created</div>
+                            <div class="is-size-7 has-text-grey">{{ workflow.created_at|default('Unknown') }}</div>
+                        </div>
+                    </div>
+                    <div class="column is-6">
+                        <div class="detail-item">
+                            <div class="is-size-7 has-text-weight-semibold has-text-grey-dark"><span class="icon is-small"><i class="fas fa-file-upload"></i></span> Documents</div>
+                            <div class="is-size-7 has-text-grey">{{ workflow.uploaded_files|length if workflow.uploaded_files else 0 }} files</div>
+                        </div>
+                    </div>
+                    <div class="column is-6">
+                        <div class="detail-item">
+                            <div class="is-size-7 has-text-weight-semibold has-text-grey-dark"><span class="icon is-small"><i class="fas fa-search"></i></span> PubMed Docs</div>
+                            <div class="is-size-7 has-text-grey">{{ workflow.pubmed_documents|length if workflow.pubmed_documents else 0 }} documents</div>
+                        </div>
+                    </div>
+                    <div class="column is-6">
+                        <div class="detail-item">
+                            <div class="is-size-7 has-text-weight-semibold has-text-grey-dark"><span class="icon is-small"><i class="fas fa-cogs"></i></span> Settings</div>
+                            <div class="is-size-7 has-text-grey">Recursive + GTE-Large</div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if workflow.status == 'running' and workflow.progress_percent is defined %}
+                <progress class="progress is-success mt-3" value="{{ workflow.progress_percent }}" max="100">{{ workflow.progress_percent }}%</progress>
+                {% endif %}
+
+                <div class="buttons mt-3">
+                    <a href="/clinician-workflow-status/{{ workflow.workflow_id }}" class="button is-info">
+                        <span class="icon"><i class="fas fa-eye"></i></span>
+                        <span>View Details</span>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Empty State -->
+        <div class="box has-text-centered py-6">
+            <span class="icon is-large has-text-grey-light">
+                <i class="fas fa-inbox fa-4x"></i>
+            </span>
+            <h4 class="title is-4 mt-3 has-text-grey">No Workflows Yet</h4>
+            <p class="has-text-grey mb-4">You haven't created any workflows yet. Start by uploading documents in the clinician interface.</p>
+            <a href="/clinician-interface" class="button is-success is-large">
+                <span class="icon"><i class="fas fa-plus"></i></span>
+                <span>Create Your First Workflow</span>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Burger menu
+        document.addEventListener('DOMContentLoaded', () => {
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+            $navbarBurgers.forEach( el => {
+                el.addEventListener('click', () => {
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+                });
+            });
+        });
+
+        // Filter functionality
+        document.getElementById('statusFilter').addEventListener('change', filterWorkflows);
+        document.getElementById('dateFilter').addEventListener('change', filterWorkflows);
+
+        function filterWorkflows() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const dateFilter = document.getElementById('dateFilter').value;
+            const workflowCards = document.querySelectorAll('.workflow-card');
+
+            workflowCards.forEach(card => {
+                let showCard = true;
+
+                if (statusFilter && card.dataset.status !== statusFilter) {
+                    showCard = false;
+                }
+
+                if (dateFilter && showCard) {
+                    const createdDate = new Date(card.dataset.created);
+                    const now = new Date();
+
+                    switch (dateFilter) {
+                        case 'today':
+                            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                            showCard = createdDate >= today;
+                            break;
+                        case 'week':
+                            const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+                            showCard = createdDate >= weekAgo;
+                            break;
+                        case 'month':
+                            const monthAgo = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
+                            showCard = createdDate >= monthAgo;
+                            break;
+                    }
+                }
+
+                card.style.display = showCard ? 'block' : 'none';
+            });
+        }
+
+        function clearFilters() {
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('dateFilter').value = '';
+            filterWorkflows();
+        }
+
+        // Auto-refresh running workflows
+        const runningWorkflows = document.querySelectorAll('.workflow-card[data-status="running"]');
+        if (runningWorkflows.length > 0) {
+            setInterval(() => {}, 10000);
+        }
+    </script>
+</body>
+</html>

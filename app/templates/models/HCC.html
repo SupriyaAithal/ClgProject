@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 1000px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"all_labels": "present, absent", "color": "#FFFFFF", "description": "Hepatocellular Carcinoma (HCC)", "font": {"color": "white"}, "id": "1", "label": "1 - HCC", "name": "HCC", "shape": "dot", "type": "Root Node", "x": 456, "y": -300}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Exposure to aflatoxin, a mycotoxin produced by certain molds, is a risk factor for HCC, particularly in regions with high levels of exposure and poor food storage practices.", "font": {"color": "white"}, "id": "2", "label": "2 - Aflatoxin Exposure", "name": "Aflatoxin Exposure", "shape": "dot", "type": "Risk Factor", "x": 274, "y": -399}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Advanced age is a well-known risk factor for HCC, with the majority of cases occurring in individuals over 60 years old.", "font": {"color": "white"}, "id": "3", "label": "3 - Age", "name": "Age", "shape": "dot", "type": "Risk Factor", "x": 298, "y": -146}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Excessive alcohol consumption is a risk factor for HCC, particularly in the context of chronic liver disease and cirrhosis.", "font": {"color": "white"}, "id": "4", "label": "4 - Alcohol Consumption", "name": "Alcohol Consumption", "shape": "dot", "type": "Risk Factor", "x": 296, "y": -90}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Chronic HBV infection is a major risk factor for HCC, accounting for up to 50% of cases worldwide.", "font": {"color": "white"}, "id": "5", "label": "5 - Chronic Hepatitis B Virus Infection", "name": "Chronic Hepatitis B Virus Infection", "shape": "dot", "type": "Risk Factor", "x": 703, "y": -296}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Chronic HCV infection is a significant risk factor for HCC, with a higher risk observed in patients with cirrhosis.", "font": {"color": "white"}, "id": "6", "label": "6 - Chronic Hepatitis C Virus Infection", "name": "Chronic Hepatitis C Virus Infection", "shape": "dot", "type": "Risk Factor", "x": 691, "y": -367}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Male gender is associated with an increased risk of HCC, with a male-to-female ratio of up to 4:1 in some populations.", "font": {"color": "white"}, "id": "7", "label": "7 - Gender", "name": "Gender", "shape": "dot", "type": "Risk Factor", "x": 708, "y": -436}, {"all_labels": "present, absent", "color": "#26ff00", "description": "NAFLD is an emerging risk factor for HCC, particularly in the context of obesity, diabetes, and metabolic syndrome.", "font": {"color": "white"}, "id": "8", "label": "8 - Non-alcoholic Fatty Liver Disease (NAFLD)", "name": "Non-alcoholic Fatty Liver Disease (NAFLD)", "shape": "dot", "type": "Risk Factor", "x": 570, "y": -450}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Diabetes mellitus is a risk factor for HCC, particularly in the context of chronic liver disease and cirrhosis.", "font": {"color": "white"}, "id": "9", "label": "9 - Diabetes Mellitus", "name": "Diabetes Mellitus", "shape": "dot", "type": "Risk Factor", "x": 460, "y": -444}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Obesity is a risk factor for HCC, with a higher risk observed in individuals with a body mass index (BMI) of 30 or greater.", "font": {"color": "white"}, "id": "10", "label": "10 - Obesity", "name": "Obesity", "shape": "dot", "type": "Risk Factor", "x": 349, "y": -439}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Tobacco use is associated with an increased risk of HCC, particularly in combination with other risk factors such as HBV or HCV infection.", "font": {"color": "white"}, "id": "11", "label": "11 - Tobacco Use", "name": "Tobacco Use", "shape": "dot", "type": "Risk Factor", "x": 303, "y": -314}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Exposure to aflatoxin, a mycotoxin produced by certain molds, is a risk factor for HCC, particularly in regions with high levels of exposure and poor food storage practices.", "font": {"color": "white"}, "id": "12", "label": "12 - Aflatoxin Exposure", "name": "Aflatoxin Exposure", "shape": "dot", "type": "Risk Factor", "x": 370, "y": -69}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Advanced age is a well-known risk factor for HCC, with the majority of cases occurring in individuals over 60 years old.", "font": {"color": "white"}, "id": "13", "label": "13 - Age", "name": "Age", "shape": "dot", "type": "Risk Factor", "x": 575, "y": -61}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Excessive alcohol consumption is a risk factor for HCC, particularly in the context of chronic liver disease and cirrhosis.", "font": {"color": "white"}, "id": "14", "label": "14 - Alcohol Consumption", "name": "Alcohol Consumption", "shape": "dot", "type": "Risk Factor", "x": 630, "y": -103}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Chronic HBV infection is a major risk factor for HCC, accounting for up to 50% of cases worldwide.", "font": {"color": "white"}, "id": "15", "label": "15 - Chronic Hepatitis B Virus Infection", "name": "Chronic Hepatitis B Virus Infection", "shape": "dot", "type": "Risk Factor", "x": 662, "y": -171}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Chronic HCV infection is a significant risk factor for HCC, with a higher risk observed in patients with cirrhosis.", "font": {"color": "white"}, "id": "16", "label": "16 - Chronic Hepatitis C Virus Infection", "name": "Chronic Hepatitis C Virus Infection", "shape": "dot", "type": "Risk Factor", "x": 422, "y": -54}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Male gender is associated with an increased risk of HCC, with a male-to-female ratio of up to 4:1 in some populations.", "font": {"color": "white"}, "id": "17", "label": "17 - Gender", "name": "Gender", "shape": "dot", "type": "Risk Factor", "x": 401, "y": -211}, {"all_labels": "present, absent", "color": "#26ff00", "description": "NAFLD is an emerging risk factor for HCC, particularly in the context of obesity, diabetes, and metabolic syndrome.", "font": {"color": "white"}, "id": "18", "label": "18 - Non-alcoholic Fatty Liver Disease (NAFLD)", "name": "Non-alcoholic Fatty Liver Disease (NAFLD)", "shape": "dot", "type": "Risk Factor", "x": 364, "y": -107}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Diabetes mellitus is a risk factor for HCC, particularly in the context of chronic liver disease and cirrhosis.", "font": {"color": "white"}, "id": "19", "label": "19 - Diabetes Mellitus", "name": "Diabetes Mellitus", "shape": "dot", "type": "Risk Factor", "x": 315, "y": -206}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Obesity is a risk factor for HCC, with a higher risk observed in individuals with a body mass index (BMI) of 30 or greater.", "font": {"color": "white"}, "id": "20", "label": "20 - Obesity", "name": "Obesity", "shape": "dot", "type": "Risk Factor", "x": 320, "y": -278}, {"all_labels": "present, absent", "color": "#26ff00", "description": "Tobacco use is associated with an increased risk of HCC, particularly in combination with other risk factors such as HBV or HCV infection.", "font": {"color": "white"}, "id": "21", "label": "21 - Tobacco Use", "name": "Tobacco Use", "shape": "dot", "type": "Risk Factor", "x": 568, "y": -282}, {"all_labels": "present, absent", "color": "#7d3e00", "description": "Angiogenesis, or the formation of new blood vessels, is a key process in HCC development, allowing the tumor to receive the nutrients and oxygen it needs to grow.", "font": {"color": "white"}, "id": "22", "label": "22 - Angiogenesis", "name": "Angiogenesis", "shape": "dot", "type": "Pathogenesis", "x": 194, "y": -18}, {"all_labels": "present, absent", "color": "#7d3e00", "description": "Apoptosis resistance, or the ability of cancer cells to evade programmed cell death, is a hallmark of HCC and contributes to its progression.", "font": {"color": "white"}, "id": "23", "label": "23 - Apoptosis Resistance", "name": "Apoptosis Resistance", "shape": "dot", "type": "Pathogenesis", "x": 729, "y": 74}, {"all_labels": "present, absent", "color": "#7d3e00", "description": "Cell cycle dysregulation, caused by alterations in the expression of cell cycle regulators, can lead to uncontrolled cell growth and HCC development.", "font": {"color": "white"}, "id": "24", "label": "24 - Cell Cycle Dysregulation", "name": "Cell Cycle Dysregulation", "shape": "dot", "type": "Pathogenesis", "x": 238, "y": 41}, {"all_labels": "present, absent", "color": "#7d3e00", "description": "Chronic inflammation, often caused by hepatitis B or C virus infection, can lead to the production of reactive oxygen species and cytokines, promoting cellular damage and HCC development.", "font": {"color": "white"}, "id": "25", "label": "25 - Chronic Inflammation", "name": "Chronic Inflammation", "shape": "dot", "type": "Pathogenesis", "x": 313, "y": 69}, {"all_labels": "present, absent", "color": "#7d3e00", "description": "Epigenetic alterations, including DNA methylation and histone modification, can result in the silencing of tumor suppressor genes and the activation of oncogenes in HCC.", "font": {"color": "white"}, "id": "26", "label": "26 - Epigenetic Changes", "name": "Epigenetic Changes", "shape": "dot", "type": "Pathogenesis", "x": 390, "y": 100}, {"all_labels": "present, absent", "color": "#7d3e00", "description": "Mutations in genes such as TP53, CTNNB1, and AXIN1 are common in HCC, leading to uncontrolled cell growth and cancer development.", "font": {"color": "white"}, "id": "27", "label": "27 - Genetic Mutations", "name": "Genetic Mutations", "shape": "dot", "type": "Pathogenesis", "x": 477, "y": 104}, {"all_labels": "present, absent", "color": "#7d3e00", "description": "Immune evasion, through mechanisms such as the expression of immune checkpoint proteins, allows HCC cells to evade the immune system and continue to grow.", "font": {"color": "white"}, "id": "28", "label": "28 - Immune Evasion", "name": "Immune Evasion", "shape": "dot", "type": "Pathogenesis", "x": 654, "y": 94}, {"all_labels": "present, absent", "color": "#7d3e00", "description": "Oxidative stress, caused by an imbalance between the production of reactive oxygen species and the body\u0027s ability to detoxify them, can cause DNA damage and contribute to HCC development.", "font": {"color": "white"}, "id": "29", "label": "29 - Oxidative Stress", "name": "Oxidative Stress", "shape": "dot", "type": "Pathogenesis", "x": 576, "y": 92}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "The involvement of regional lymph nodes in HCC is indicative of a higher stage, as it suggests the cancer has spread beyond the liver.", "font": {"color": "white"}, "id": "30", "label": "30 - Lymph Node Involvement", "name": "Lymph Node Involvement", "shape": "dot", "type": "Staging", "x": 843, "y": 98}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "The number of tumors present in the liver is an important variable in HCC staging, as multiple tumors may indicate a more advanced stage.", "font": {"color": "white"}, "id": "31", "label": "31 - Number of Tumors", "name": "Number of Tumors", "shape": "dot", "type": "Staging", "x": 869, "y": 50}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "The patient\u0027s liver function, as measured by the Child-Pugh score or Model for End-Stage Liver Disease (MELD) score, is an essential variable in HCC staging, as it reflects the patient\u0027s overall health and ability to tolerate treatments.", "font": {"color": "white"}, "id": "32", "label": "32 - Patient\u0027s Liver Function", "name": "Patient\u0027s Liver Function", "shape": "dot", "type": "Staging", "x": 885, "y": -13}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "The presence of distant metastasis outside the liver is a strong indicator of advanced-stage HCC.", "font": {"color": "white"}, "id": "33", "label": "33 - Presence of Extrahepatic Metastasis", "name": "Presence of Extrahepatic Metastasis", "shape": "dot", "type": "Staging", "x": 911, "y": -76}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "The invasion of blood vessels by HCC tumor cells is a significant prognostic factor, often associated with more aggressive cancer behavior and higher stages.", "font": {"color": "white"}, "id": "34", "label": "34 - Presence of Vascular Invasion", "name": "Presence of Vascular Invasion", "shape": "dot", "type": "Staging", "x": 919, "y": -126}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "The spread of HCC to adjacent organs such as the stomach, intestines, or diaphragm is a clear indication of advanced-stage cancer.", "font": {"color": "white"}, "id": "35", "label": "35 - Spread to Adjacent Organs", "name": "Spread to Adjacent Organs", "shape": "dot", "type": "Staging", "x": 906, "y": -180}, {"all_labels": "present, absent", "color": "#bf2d13", "description": "The size of the tumor is a crucial factor in determining the stage of HCC as it helps to assess the extent of cancer growth.", "font": {"color": "white"}, "id": "36", "label": "36 - Tumor Size", "name": "Tumor Size", "shape": "dot", "type": "Staging", "x": 827, "y": -227}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "2", "to": "1"}, {"arrows": "to", "from": "3", "to": "1"}, {"arrows": "to", "from": "4", "to": "1"}, {"arrows": "to", "from": "5", "to": "1"}, {"arrows": "to", "from": "6", "to": "1"}, {"arrows": "to", "from": "7", "to": "1"}, {"arrows": "to", "from": "8", "to": "1"}, {"arrows": "to", "from": "9", "to": "1"}, {"arrows": "to", "from": "10", "to": "1"}, {"arrows": "to", "from": "11", "to": "1"}, {"arrows": "to", "from": "12", "to": "1"}, {"arrows": "to", "from": "13", "to": "1"}, {"arrows": "to", "from": "14", "to": "1"}, {"arrows": "to", "from": "15", "to": "1"}, {"arrows": "to", "from": "16", "to": "1"}, {"arrows": "to", "from": "17", "to": "1"}, {"arrows": "to", "from": "18", "to": "1"}, {"arrows": "to", "from": "19", "to": "1"}, {"arrows": "to", "from": "20", "to": "1"}, {"arrows": "to", "from": "21", "to": "1"}, {"arrows": "to", "from": "22", "to": "1"}, {"arrows": "to", "from": "23", "to": "1"}, {"arrows": "to", "from": "24", "to": "1"}, {"arrows": "to", "from": "25", "to": "1"}, {"arrows": "to", "from": "26", "to": "1"}, {"arrows": "to", "from": "27", "to": "1"}, {"arrows": "to", "from": "28", "to": "1"}, {"arrows": "to", "from": "29", "to": "1"}, {"arrows": "to", "from": "1", "to": "30"}, {"arrows": "to", "from": "1", "to": "31"}, {"arrows": "to", "from": "1", "to": "32"}, {"arrows": "to", "from": "1", "to": "33"}, {"arrows": "to", "from": "1", "to": "34"}, {"arrows": "to", "from": "1", "to": "35"}, {"arrows": "to", "from": "1", "to": "36"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": false, "solver": "barnesHut", "stabilization": {"enabled": true, "fit": true}}, "interaction": {"multiselect": true, "selectable": true, "dragNodes": true, "dragView": true, "zoomView": true, "navigationButtons": true}, "edges": {"color": {"inherit": true}, "smooth": {"type": "continuous"}}, "nodes": {"fixed": {"x": false, "y": false}, "shape": "dot", "size": 10, "borderWidth": 0, "font": {"size": 6, "align": "middle"}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

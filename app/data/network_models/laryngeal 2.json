@@ -1,0 +1,632 @@
+{
+    "name": "laryngeal 2",
+    "nodes": [
+        {
+            "id": "1",
+            "name": "Laryngeal Cancer",
+            "description": "a disease in which malignant (cancer) cells form in the tissues of the larynx.",
+            "node_type": "Root Node",
+            "states": [],
+            "x": 0,
+            "y": 79
+        },
+        {
+            "id": "2",
+            "name": "Cervical Lymphadenopathy",
+            "description": "Enlarged lymph nodes in the neck, which can be palpable or visible",
+            "node_type": "Signs",
+            "states": [],
+            "x": -116,
+            "y": -110
+        },
+        {
+            "id": "3",
+            "name": "Coughing Up Blood",
+            "description": "Hemoptysis, which can be a late symptom of laryngeal cancer",
+            "node_type": "Signs",
+            "states": [],
+            "x": 137,
+            "y": -109
+        },
+        {
+            "id": "4",
+            "name": "Dysphagia",
+            "description": "Difficulty swallowing, including pain or discomfort while eating",
+            "node_type": "Signs",
+            "states": [],
+            "x": -56,
+            "y": -106
+        },
+        {
+            "id": "5",
+            "name": "Dyspnea",
+            "description": "Shortness of breath or difficulty breathing, especially when lying down",
+            "node_type": "Signs",
+            "states": [],
+            "x": 62,
+            "y": -119
+        },
+        {
+            "id": "6",
+            "name": "Ear Pain",
+            "description": "Referred pain in the ear, often radiating from the throat or larynx",
+            "node_type": "Signs",
+            "states": [],
+            "x": -3,
+            "y": -103
+        },
+        {
+            "id": "7",
+            "name": "Fatigue",
+            "description": "Unusual tiredness or weakness, which can be a non-specific symptom of cancer",
+            "node_type": "Signs",
+            "states": [],
+            "x": 362,
+            "y": 325
+        },
+        {
+            "id": "8",
+            "name": "Hoarseness",
+            "description": "Abnormal voice changes, including raspy, strained, or weak voice",
+            "node_type": "Signs",
+            "states": [],
+            "x": 396,
+            "y": 283
+        },
+        {
+            "id": "9",
+            "name": "Odynophagia",
+            "description": "Painful swallowing, often accompanied by difficulty eating",
+            "node_type": "Signs",
+            "states": [],
+            "x": 423,
+            "y": 182
+        },
+        {
+            "id": "10",
+            "name": "Weight Loss",
+            "description": "Unintentional weight loss, often accompanied by loss of appetite",
+            "node_type": "Signs",
+            "states": [],
+            "x": 417,
+            "y": 236
+        },
+        {
+            "id": "11",
+            "name": "Alcohol Consumption",
+            "description": "Excessive alcohol consumption increases the risk of laryngeal cancer, particularly when combined with smoking.",
+            "node_type": "Risk Factor",
+            "states": [],
+            "x": -223,
+            "y": -232
+        },
+        {
+            "id": "12",
+            "name": "Chronic Inflammation",
+            "description": "Chronic inflammation in the laryngeal region, often caused by conditions like laryngitis or sinusitis, may increase the risk of laryngeal cancer.",
+            "node_type": "Risk Factor",
+            "states": [],
+            "x": -164,
+            "y": -229
+        },
+        {
+            "id": "13",
+            "name": "Family History of Laryngeal Cancer",
+            "description": "Having a first-degree relative with laryngeal cancer increases an individual\"s risk of developing the disease.",
+            "node_type": "Risk Factor",
+            "states": [],
+            "x": -96,
+            "y": -236
+        },
+        {
+            "id": "14",
+            "name": "Gastroesophageal Reflux Disease (GERD)",
+            "description": "GERD has been linked to an increased risk of laryngeal cancer, possibly due to chronic inflammation and acid reflux.",
+            "node_type": "Risk Factor",
+            "states": [],
+            "x": -23,
+            "y": -232
+        },
+        {
+            "id": "15",
+            "name": "Human Papillomavirus (HPV) Infection",
+            "description": "HPV infection, particularly HPV-16, is a risk factor for laryngeal cancer, especially in younger patients.",
+            "node_type": "Risk Factor",
+            "states": [],
+            "x": 49,
+            "y": -236
+        },
+        {
+            "id": "16",
+            "name": "Occupational Exposure to Carcinogens",
+            "description": "Prolonged exposure to carcinogenic substances such as asbestos, nickel, and chromium in the workplace increases the risk of laryngeal cancer.",
+            "node_type": "Risk Factor",
+            "states": [],
+            "x": 226,
+            "y": -188
+        },
+        {
+            "id": "17",
+            "name": "Poor Diet and Nutrition",
+            "description": "A diet low in fruits, vegetables, and antioxidants may increase the risk of laryngeal cancer, while a diet rich in these nutrients may have a protective effect.",
+            "node_type": "Risk Factor",
+            "states": [],
+            "x": 212,
+            "y": -222
+        },
+        {
+            "id": "18",
+            "name": "Radiation Exposure",
+            "description": "Previous radiation therapy to the head and neck region increases the risk of laryngeal cancer, particularly in patients with a history of Hodgkin lymphoma.",
+            "node_type": "Risk Factor",
+            "states": [],
+            "x": 160,
+            "y": -243
+        },
+        {
+            "id": "19",
+            "name": "Smoking",
+            "description": "Tobacco smoking is a significant risk factor for laryngeal cancer, with a strong dose-response relationship.",
+            "node_type": "Risk Factor",
+            "states": [],
+            "x": 111,
+            "y": -249
+        },
+        {
+            "id": "20",
+            "name": "Acoustic Analysis",
+            "description": "A test that uses sound waves to measure the vibration of the vocal cords and detect any abnormalities.",
+            "node_type": "Diagnostics",
+            "states": [],
+            "x": 58,
+            "y": 496
+        },
+        {
+            "id": "21",
+            "name": "Biopsy",
+            "description": "A procedure in which a sample of tissue is removed from the larynx and examined under a microscope to check for cancer cells.",
+            "node_type": "Diagnostics",
+            "states": [],
+            "x": 19,
+            "y": 510
+        },
+        {
+            "id": "22",
+            "name": "Blood Tests",
+            "description": "Includes tests such as complete blood count (CBC) and blood chemistry tests to detect any abnormalities in the blood.",
+            "node_type": "Diagnostics",
+            "states": [],
+            "x": -23,
+            "y": 512
+        },
+        {
+            "id": "23",
+            "name": "Endoscopy",
+            "description": "A procedure that uses a flexible tube with a light and a camera to examine the inside of the larynx and surrounding tissues.",
+            "node_type": "Diagnostics",
+            "states": [],
+            "x": -286,
+            "y": 520
+        },
+        {
+            "id": "24",
+            "name": "Imaging Tests",
+            "description": "Includes X-rays, CT scans, MRI scans, and PET scans to produce images of the larynx and surrounding tissues to detect tumors.",
+            "node_type": "Diagnostics",
+            "states": [],
+            "x": -244,
+            "y": 528
+        },
+        {
+            "id": "25",
+            "name": "Laryngeal Electromyography (LEMG)",
+            "description": "A test that measures the electrical activity of the muscles in the larynx to detect any abnormalities.",
+            "node_type": "Diagnostics",
+            "states": [],
+            "x": -191,
+            "y": 559
+        },
+        {
+            "id": "26",
+            "name": "Laryngoscopy",
+            "description": "A procedure that uses a laryngoscope (a thin, flexible tube with a light and a camera) to examine the larynx and vocal cords.",
+            "node_type": "Diagnostics",
+            "states": [],
+            "x": -133,
+            "y": 543
+        },
+        {
+            "id": "27",
+            "name": "Stroboscopy",
+            "description": "A test that uses a specialized camera to examine the vibration of the vocal cords and detect any abnormalities.",
+            "node_type": "Diagnostics",
+            "states": [],
+            "x": -94,
+            "y": 555
+        },
+        {
+            "id": "28",
+            "name": "Tumor Markers",
+            "description": "Tests that measure the levels of certain substances in the blood or urine that may indicate the presence of cancer.",
+            "node_type": "Diagnostics",
+            "states": [],
+            "x": -48,
+            "y": 552
+        },
+        {
+            "id": "29",
+            "name": "Anxiety Disorders",
+            "description": "Anxiety disorders are a comorbidity in laryngeal cancer patients, particularly those with advanced disease, and may impact treatment outcomes and quality of life.",
+            "node_type": "Comorbidities",
+            "states": [],
+            "x": 426,
+            "y": -68
+        },
+        {
+            "id": "30",
+            "name": "Asthma",
+            "description": "Asthma is a comorbidity in laryngeal cancer patients, particularly those with a history of smoking, and may impact respiratory function and treatment outcomes.",
+            "node_type": "Comorbidities",
+            "states": [],
+            "x": 360,
+            "y": -129
+        },
+        {
+            "id": "31",
+            "name": "Chronic Kidney Disease",
+            "description": "Chronic kidney disease is a significant comorbidity in laryngeal cancer patients, particularly those with advanced disease, and may impact treatment options and outcomes.",
+            "node_type": "Comorbidities",
+            "states": [],
+            "x": 359,
+            "y": -82
+        },
+        {
+            "id": "32",
+            "name": "Chronic Obstructive Pulmonary Disease (COPD)",
+            "description": "COPD is a common comorbidity in laryngeal cancer patients, as both are linked to smoking and share similar risk factors.",
+            "node_type": "Comorbidities",
+            "states": [],
+            "x": 260,
+            "y": -140
+        },
+        {
+            "id": "33",
+            "name": "Depression",
+            "description": "Depression is a common comorbidity in laryngeal cancer patients, particularly those with advanced disease, and may impact treatment outcomes and quality of life.",
+            "node_type": "Comorbidities",
+            "states": [],
+            "x": 265,
+            "y": -107
+        },
+        {
+            "id": "34",
+            "name": "Diabetes Mellitus",
+            "description": "Diabetes is a common comorbidity in laryngeal cancer patients, and may impact treatment outcomes and increase the risk of complications.",
+            "node_type": "Comorbidities",
+            "states": [],
+            "x": 435,
+            "y": 61
+        },
+        {
+            "id": "35",
+            "name": "Gastroesophageal Reflux Disease (GERD)",
+            "description": "GERD is a comorbidity in laryngeal cancer patients, particularly those with a history of smoking and alcohol consumption, and may impact swallowing function and treatment outcomes.",
+            "node_type": "Comorbidities",
+            "states": [],
+            "x": 408,
+            "y": 18
+        },
+        {
+            "id": "36",
+            "name": "Heart Disease",
+            "description": "Heart disease is a common comorbidity in laryngeal cancer patients, and may increase the risk of cardiovascular complications during cancer treatment.",
+            "node_type": "Comorbidities",
+            "states": [],
+            "x": 375,
+            "y": -21
+        },
+        {
+            "id": "37",
+            "name": "Hypertension",
+            "description": "Hypertension is a prevalent comorbidity in laryngeal cancer patients, and may increase the risk of cardiovascular complications during cancer treatment.",
+            "node_type": "Comorbidities",
+            "states": [],
+            "x": 321,
+            "y": -43
+        },
+        {
+            "id": "38",
+            "name": "Osteoporosis",
+            "description": "Osteoporosis is a comorbidity in laryngeal cancer patients, particularly those with a history of smoking and advanced age, and may impact treatment outcomes and increase the risk of fractures.",
+            "node_type": "Comorbidities",
+            "states": [],
+            "x": 283,
+            "y": -73
+        },
+        {
+            "id": "39",
+            "name": "Chemotherapy",
+            "description": "Use of drugs to kill cancer cells, often in combination with radiation therapy",
+            "node_type": "Treatment",
+            "states": [],
+            "x": -417,
+            "y": -128
+        },
+        {
+            "id": "40",
+            "name": "Endoscopic Surgery",
+            "description": "Minimally invasive procedure using an endoscope to remove tumors and affected tissue",
+            "node_type": "Treatment",
+            "states": [],
+            "x": -421,
+            "y": -93
+        },
+        {
+            "id": "41",
+            "name": "Laser Surgery",
+            "description": "Use of laser to remove tumors and precancerous lesions, often for early-stage laryngeal cancer",
+            "node_type": "Treatment",
+            "states": [],
+            "x": -430,
+            "y": -53
+        },
+        {
+            "id": "42",
+            "name": "Organ Preservation",
+            "description": "Treatment approach that aims to preserve the larynx and its function, often using chemotherapy and radiation therapy",
+            "node_type": "Treatment",
+            "states": [],
+            "x": -420,
+            "y": -17
+        },
+        {
+            "id": "43",
+            "name": "Pain Management",
+            "description": "Medications and interventions to manage pain and discomfort associated with laryngeal cancer and its treatment",
+            "node_type": "Treatment",
+            "states": [],
+            "x": -401,
+            "y": 19
+        },
+        {
+            "id": "44",
+            "name": "Radiation Therapy",
+            "description": "Use of high-energy radiation to kill cancer cells, including external beam radiation and brachytherapy",
+            "node_type": "Treatment",
+            "states": [],
+            "x": -383,
+            "y": 44
+        },
+        {
+            "id": "45",
+            "name": "Speech Therapy",
+            "description": "Rehabilitation to improve communication and swallowing function after treatment",
+            "node_type": "Treatment",
+            "states": [],
+            "x": -364,
+            "y": 80
+        },
+        {
+            "id": "46",
+            "name": "Surgery",
+            "description": "Removal of tumor and affected tissue, including partial or total laryngectomy",
+            "node_type": "Treatment",
+            "states": [],
+            "x": -351,
+            "y": 116
+        },
+        {
+            "id": "47",
+            "name": "Targeted Therapy",
+            "description": "Drugs that target specific molecules involved in cancer growth and progression, such as cetuximab",
+            "node_type": "Treatment",
+            "states": [],
+            "x": -340,
+            "y": 153
+        },
+        {
+            "id": "0",
+            "name": "tumer",
+            "description": "",
+            "node_type": "Symptoms",
+            "states": [],
+            "x": 250.4241975447919,
+            "y": 211.04815760198113
+        },
+        {
+            "id": "47-copy",
+            "name": "Targeted Therapy (copy)",
+            "description": "Drugs that target specific molecules involved in cancer growth and progression, such as cetuximab",
+            "node_type": "Treatment",
+            "states": [],
+            "x": -290,
+            "y": 203
+        }
+    ],
+    "edges": [
+        [
+            "1",
+            "2"
+        ],
+        [
+            "1",
+            "3"
+        ],
+        [
+            "1",
+            "4"
+        ],
+        [
+            "1",
+            "5"
+        ],
+        [
+            "1",
+            "6"
+        ],
+        [
+            "1",
+            "7"
+        ],
+        [
+            "1",
+            "8"
+        ],
+        [
+            "1",
+            "9"
+        ],
+        [
+            "1",
+            "10"
+        ],
+        [
+            "11",
+            "1"
+        ],
+        [
+            "12",
+            "1"
+        ],
+        [
+            "13",
+            "1"
+        ],
+        [
+            "14",
+            "1"
+        ],
+        [
+            "15",
+            "1"
+        ],
+        [
+            "16",
+            "1"
+        ],
+        [
+            "17",
+            "1"
+        ],
+        [
+            "18",
+            "1"
+        ],
+        [
+            "19",
+            "1"
+        ],
+        [
+            "1",
+            "20"
+        ],
+        [
+            "1",
+            "21"
+        ],
+        [
+            "1",
+            "22"
+        ],
+        [
+            "1",
+            "23"
+        ],
+        [
+            "1",
+            "24"
+        ],
+        [
+            "1",
+            "25"
+        ],
+        [
+            "1",
+            "26"
+        ],
+        [
+            "1",
+            "27"
+        ],
+        [
+            "1",
+            "28"
+        ],
+        [
+            "29",
+            "1"
+        ],
+        [
+            "30",
+            "1"
+        ],
+        [
+            "31",
+            "1"
+        ],
+        [
+            "32",
+            "1"
+        ],
+        [
+            "33",
+            "1"
+        ],
+        [
+            "34",
+            "1"
+        ],
+        [
+            "35",
+            "1"
+        ],
+        [
+            "36",
+            "1"
+        ],
+        [
+            "37",
+            "1"
+        ],
+        [
+            "38",
+            "1"
+        ],
+        [
+            "1",
+            "39"
+        ],
+        [
+            "1",
+            "40"
+        ],
+        [
+            "1",
+            "41"
+        ],
+        [
+            "1",
+            "42"
+        ],
+        [
+            "1",
+            "43"
+        ],
+        [
+            "1",
+            "44"
+        ],
+        [
+            "1",
+            "45"
+        ],
+        [
+            "1",
+            "46"
+        ],
+        [
+            "1",
+            "47"
+        ]
+    ]
+}

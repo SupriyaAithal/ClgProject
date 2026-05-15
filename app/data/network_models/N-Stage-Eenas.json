@@ -1,0 +1,677 @@
+{
+    "nodes": [
+        {
+            "id": "1",
+            "name": "N-State",
+            "node_type": "Staging",
+            "description": "staging",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "state_labels_description": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 128,
+            "y": -32,
+            "color": "#bf2d13"
+        },
+        {
+            "id": "3",
+            "name": "Location of Lymph Nodes",
+            "node_type": "Condition",
+            "description": "The location of the lymph nodes with metastasis can provide valuable information for clinical decision making. For example, metastasis in sentinel lymph nodes may have different implications than metastasis in non-sentinel lymph nodes.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "1",
+                    "7",
+                    "8",
+                    "9",
+                    "10",
+                    "11"
+                ],
+                "parents_state_amount": [
+                    2,
+                    2,
+                    2,
+                    2,
+                    2,
+                    2
+                ],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 185,
+            "y": 18,
+            "color": "#FFFFFF"
+        },
+        {
+            "id": "4",
+            "name": "Histological Grade of Tumor",
+            "node_type": "Condition",
+            "description": "The histological grade of the tumor can be related to the likelihood of metastasis. Higher grade tumors may have a higher risk of metastasis.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "1",
+                    "14"
+                ],
+                "parents_state_amount": [
+                    2,
+                    2
+                ],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 66,
+            "y": 36,
+            "color": "#FFFFFF"
+        },
+        {
+            "id": "5",
+            "name": "Number of Lymph Nodes",
+            "node_type": "Condition",
+            "description": "The number of lymph nodes with metastasis can also be a significant variable. A higher number of affected lymph nodes may indicate a more advanced stage of cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "1",
+                    "12"
+                ],
+                "parents_state_amount": [
+                    2,
+                    2
+                ],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 130,
+            "y": 48,
+            "color": "#FFFFFF"
+        },
+        {
+            "id": "6",
+            "name": "Size of Lymph Nodes",
+            "node_type": "Condition",
+            "description": "The size of the lymph nodes can be an indicator of metastasis. Larger lymph nodes may have a higher likelihood of metastasis.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "1",
+                    "13"
+                ],
+                "parents_state_amount": [
+                    2,
+                    2
+                ],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 34,
+            "y": -17,
+            "color": "#FFFFFF"
+        },
+        {
+            "id": "7",
+            "name": "Sonographie",
+            "node_type": "Diagnostics",
+            "description": "",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 307,
+            "y": 58,
+            "color": "#F6FF00"
+        },
+        {
+            "id": "8",
+            "name": "CT",
+            "node_type": "Diagnostics",
+            "description": "",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 211,
+            "y": 106,
+            "color": "#F6FF00"
+        },
+        {
+            "id": "9",
+            "name": "MRT",
+            "node_type": "Diagnostics",
+            "description": "",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 262,
+            "y": 91,
+            "color": "#F6FF00"
+        },
+        {
+            "id": "10",
+            "name": "PET",
+            "node_type": "Diagnostics",
+            "description": "",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 316,
+            "y": -28,
+            "color": "#F6FF00"
+        },
+        {
+            "id": "11",
+            "name": "Examination",
+            "node_type": "Diagnostics",
+            "description": "",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 330,
+            "y": 17,
+            "color": "#F6FF00"
+        },
+        {
+            "id": "12",
+            "name": "Pathologie",
+            "node_type": "Diagnostics",
+            "description": "",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 104,
+            "y": 126,
+            "color": "#F6FF00"
+        },
+        {
+            "id": "13",
+            "name": "Imaging Results",
+            "node_type": "Diagnostics",
+            "description": "Imaging results, such as CT or MRI scans, can provide additional information about the size and location of the lymph nodes.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": -27,
+            "y": 31,
+            "color": "#F6FF00"
+        },
+        {
+            "id": "14",
+            "name": "Biopsie",
+            "node_type": "Condition",
+            "description": "",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 25,
+            "y": 107,
+            "color": "#FFFFFF"
+        }
+    ],
+    "edges": [
+        [
+            "1",
+            "3"
+        ],
+        [
+            "1",
+            "4"
+        ],
+        [
+            "1",
+            "5"
+        ],
+        [
+            "1",
+            "6"
+        ],
+        [
+            "7",
+            "3"
+        ],
+        [
+            "8",
+            "3"
+        ],
+        [
+            "9",
+            "3"
+        ],
+        [
+            "10",
+            "3"
+        ],
+        [
+            "11",
+            "3"
+        ],
+        [
+            "12",
+            "5"
+        ],
+        [
+            "13",
+            "6"
+        ],
+        [
+            "14",
+            "4"
+        ]
+    ]
+}

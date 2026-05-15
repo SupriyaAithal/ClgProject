@@ -1,0 +1,382 @@
+{% extends "base.html" %}
+
+{% block title %}Synthetic Dataset - {{ workflow_id }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <!-- Header -->
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <div>
+                        <h1 class="title">
+                            <span class="icon has-text-info">
+                                <i class="fas fa-question-circle"></i>
+                            </span>
+                            Synthetic Dataset Viewer
+                        </h1>
+                        <p class="subtitle">
+                            Workflow: <code>{{ workflow_id }}</code>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="level-right">
+                <div class="level-item">
+                    <a href="{{ url_for('workflow_results', workflow_id=workflow_id) }}" class="button is-light">
+                        <span class="icon">
+                            <i class="fas fa-arrow-left"></i>
+                        </span>
+                        <span>Back to Results</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="columns is-multiline mb-5">
+            <div class="column is-one-quarter">
+                <div class="card has-background-primary-light">
+                    <div class="card-content has-text-centered">
+                        <p class="title is-3 has-text-primary">{{ statistics.total_questions }}</p>
+                        <p class="subtitle is-6">Total Questions</p>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-one-quarter">
+                <div class="card has-background-success-light">
+                    <div class="card-content has-text-centered">
+                        <p class="title is-3 has-text-success">{{ statistics.evaluation_count }}</p>
+                        <p class="subtitle is-6">Evaluation Set</p>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-one-quarter">
+                <div class="card has-background-info-light">
+                    <div class="card-content has-text-centered">
+                        <p class="title is-3 has-text-info">{{ statistics.training_count }}</p>
+                        <p class="subtitle is-6">Training Set</p>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-one-quarter">
+                <div class="card has-background-warning-light">
+                    <div class="card-content has-text-centered">
+                        <p class="title is-3 has-text-warning">3</p>
+                        <p class="subtitle is-6">Difficulty Levels</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Distribution by Difficulty -->
+        <div class="box mb-5">
+            <h2 class="title is-4">
+                <span class="icon has-text-info">
+                    <i class="fas fa-chart-pie"></i>
+                </span>
+                Distribution by Difficulty
+            </h2>
+            <div class="columns is-vcentered">
+                <div class="column is-half">
+                    <div class="field is-grouped is-grouped-multiline">
+                        <div class="control">
+                            <div class="tags has-addons">
+                                <span class="tag is-success is-medium">Einfach (Easy)</span>
+                                <span class="tag is-dark is-medium">{{ statistics.easy_questions }}</span>
+                            </div>
+                        </div>
+                        <div class="control">
+                            <div class="tags has-addons">
+                                <span class="tag is-warning is-medium">Mittel (Moderate)</span>
+                                <span class="tag is-dark is-medium">{{ statistics.moderate_questions }}</span>
+                            </div>
+                        </div>
+                        <div class="control">
+                            <div class="tags has-addons">
+                                <span class="tag is-danger is-medium">Schwierig (Difficult)</span>
+                                <span class="tag is-dark is-medium">{{ statistics.difficult_questions }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-half">
+                    <progress class="progress is-success" value="{{ statistics.distribution.easy_percentage }}" max="100">{{ statistics.distribution.easy_percentage }}%</progress>
+                    <progress class="progress is-warning" value="{{ statistics.distribution.moderate_percentage }}" max="100">{{ statistics.distribution.moderate_percentage }}%</progress>
+                    <progress class="progress is-danger" value="{{ statistics.distribution.difficult_percentage }}" max="100">{{ statistics.distribution.difficult_percentage }}%</progress>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="box mb-5">
+            <h2 class="title is-5">Actions</h2>
+            <div class="buttons">
+                <button class="button is-primary" onclick="downloadDataset('all')">
+                    <span class="icon">
+                        <i class="fas fa-download"></i>
+                    </span>
+                    <span>Download All Questions</span>
+                </button>
+                <button class="button is-success" onclick="downloadDataset('evaluation')">
+                    <span class="icon">
+                        <i class="fas fa-download"></i>
+                    </span>
+                    <span>Download Evaluation Set</span>
+                </button>
+                <button class="button is-info" onclick="downloadDataset('training')">
+                    <span class="icon">
+                        <i class="fas fa-download"></i>
+                    </span>
+                    <span>Download Training Set</span>
+                </button>
+                <button class="button is-warning" onclick="showRegenerateModal()">
+                    <span class="icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </span>
+                    <span>Regenerate Dataset</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="box">
+            <div class="columns">
+                <div class="column">
+                    <div class="field">
+                        <label class="label">Filter by Difficulty</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="difficultyFilter" onchange="filterQuestions()">
+                                    <option value="all">All Difficulties</option>
+                                    <option value="easy">Einfach (Easy)</option>
+                                    <option value="moderate">Mittel (Moderate)</option>
+                                    <option value="difficult">Schwierig (Difficult)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="field">
+                        <label class="label">Search Questions</label>
+                        <div class="control has-icons-left">
+                            <input class="input" type="text" id="searchInput" placeholder="Search in questions..." oninput="filterQuestions()">
+                            <span class="icon is-left">
+                                <i class="fas fa-search"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Questions List -->
+        <div class="box">
+            <h2 class="title is-4 mb-4">
+                <span class="icon has-text-info">
+                    <i class="fas fa-list"></i>
+                </span>
+                Questions (<span id="questionCount">{{ dataset|length }}</span> shown)
+            </h2>
+
+            <div id="questionsList">
+                {% for question in dataset[:50] %}
+                <div class="question-item card mb-3"
+                     data-difficulty="{{ question.type|lower }}"
+                     data-question-text="{{ question.question|lower }}">
+                    <header class="card-header" onclick="toggleQuestion({{ question.id }})">
+                        <p class="card-header-title">
+                            <span class="icon mr-2">
+                                <i class="fas fa-question"></i>
+                            </span>
+                            <span class="mr-3">
+                                <strong>Question {{ question.id + 1 }}</strong>
+                            </span>
+                            {% if question.type in ['easy', 'einfach'] %}
+                            <span class="tag is-success">{{ question.type|title }}</span>
+                            {% elif question.type in ['moderate', 'mittel'] %}
+                            <span class="tag is-warning">{{ question.type|title }}</span>
+                            {% else %}
+                            <span class="tag is-danger">{{ question.type|title }}</span>
+                            {% endif %}
+                        </p>
+                        <button class="card-header-icon" type="button">
+                            <span class="icon">
+                                <i class="fas fa-angle-down" id="toggle-icon-{{ question.id }}"></i>
+                            </span>
+                        </button>
+                    </header>
+                    <div class="card-content is-hidden" id="question-content-{{ question.id }}">
+                        <div class="content">
+                            <div class="mb-4">
+                                <p class="has-text-weight-semibold mb-2">Frage (Question):</p>
+                                <p class="box has-background-light">{{ question.question }}</p>
+                            </div>
+                            <div class="mb-4">
+                                <p class="has-text-weight-semibold mb-2">Antwort (Answer):</p>
+                                <p class="box has-background-success-light">{{ question.answer }}</p>
+                            </div>
+                            {% if question.context %}
+                            <div>
+                                <p class="has-text-weight-semibold mb-2">Context References:</p>
+                                <div class="tags">
+                                    {% for ctx in question.context %}
+                                    <span class="tag is-info is-light">{{ ctx }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                {% if dataset|length > 50 %}
+                <div class="notification is-info is-light">
+                    <p>Showing first 50 questions. Use filters to find specific questions or download the full dataset.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Regenerate Modal -->
+<div class="modal" id="regenerateModal">
+    <div class="modal-background" onclick="closeRegenerateModal()"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">Regenerate Synthetic Dataset</p>
+            <button class="delete" aria-label="close" onclick="closeRegenerateModal()"></button>
+        </header>
+        <section class="modal-card-body">
+            <div class="field">
+                <label class="label">Target Number of Questions</label>
+                <div class="control">
+                    <input class="input" type="number" id="targetQuestions" value="60" min="20" max="200">
+                </div>
+                <p class="help">Specify how many questions you want to generate (default: 60)</p>
+            </div>
+            <div class="notification is-warning is-light">
+                <p><strong>Note:</strong> Regeneration will replace the existing dataset. This process may take several minutes.</p>
+            </div>
+        </section>
+        <footer class="modal-card-foot">
+            <button class="button is-warning" onclick="regenerateDataset()">
+                <span class="icon">
+                    <i class="fas fa-sync-alt"></i>
+                </span>
+                <span>Regenerate</span>
+            </button>
+            <button class="button" onclick="closeRegenerateModal()">Cancel</button>
+        </footer>
+    </div>
+</div>
+
+<script>
+const workflowId = '{{ workflow_id }}';
+
+// Toggle question details
+function toggleQuestion(questionId) {
+    const content = document.getElementById(`question-content-${questionId}`);
+    const icon = document.getElementById(`toggle-icon-${questionId}`);
+
+    if (content.classList.contains('is-hidden')) {
+        content.classList.remove('is-hidden');
+        icon.classList.remove('fa-angle-down');
+        icon.classList.add('fa-angle-up');
+    } else {
+        content.classList.add('is-hidden');
+        icon.classList.remove('fa-angle-up');
+        icon.classList.add('fa-angle-down');
+    }
+}
+
+// Filter questions
+function filterQuestions() {
+    const difficultyFilter = document.getElementById('difficultyFilter').value.toLowerCase();
+    const searchText = document.getElementById('searchInput').value.toLowerCase();
+    const questions = document.querySelectorAll('.question-item');
+    let visibleCount = 0;
+
+    questions.forEach(question => {
+        const difficulty = question.getAttribute('data-difficulty');
+        const questionText = question.getAttribute('data-question-text');
+
+        const matchesDifficulty = difficultyFilter === 'all' ||
+                                  difficulty === difficultyFilter ||
+                                  (difficultyFilter === 'easy' && difficulty === 'einfach') ||
+                                  (difficultyFilter === 'moderate' && difficulty === 'mittel') ||
+                                  (difficultyFilter === 'difficult' && (difficulty === 'schwer' || difficulty === 'schwierig'));
+
+        const matchesSearch = searchText === '' || questionText.includes(searchText);
+
+        if (matchesDifficulty && matchesSearch) {
+            question.style.display = '';
+            visibleCount++;
+        } else {
+            question.style.display = 'none';
+        }
+    });
+
+    document.getElementById('questionCount').textContent = visibleCount;
+}
+
+// Download dataset
+function downloadDataset(setType) {
+    const url = `/api/synthetic-dataset/${workflowId}/download?set_type=${setType}`;
+    window.location.href = url;
+}
+
+// Show regenerate modal
+function showRegenerateModal() {
+    document.getElementById('regenerateModal').classList.add('is-active');
+}
+
+// Close regenerate modal
+function closeRegenerateModal() {
+    document.getElementById('regenerateModal').classList.remove('is-active');
+}
+
+// Regenerate dataset
+async function regenerateDataset() {
+    const targetQuestions = parseInt(document.getElementById('targetQuestions').value);
+
+    if (targetQuestions < 20 || targetQuestions > 200) {
+        alert('Please enter a number between 20 and 200');
+        return;
+    }
+
+    // Show loading state
+    const button = event.target.closest('button');
+    button.classList.add('is-loading');
+
+    try {
+        const response = await fetch(`/api/synthetic-dataset/${workflowId}/regenerate`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ target_questions: targetQuestions })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            alert('Dataset regenerated successfully! Reloading page...');
+            window.location.reload();
+        } else {
+            alert(`Error: ${result.error}`);
+        }
+    } catch (error) {
+        console.error('Error regenerating dataset:', error);
+        alert(`Error: ${error.message}`);
+    } finally {
+        button.classList.remove('is-loading');
+        closeRegenerateModal();
+    }
+}
+</script>
+{% endblock %}

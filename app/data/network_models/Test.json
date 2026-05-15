@@ -1,0 +1,345 @@
+{
+    "nodes": [
+        {
+            "id": "1",
+            "name": "Laryngeal Cancer",
+            "node_type": "Root Node",
+            "description": "Laryngeal Cancer",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -54,
+            "y": 8,
+            "color": "#FFFFFF"
+        },
+        {
+            "id": "2",
+            "name": "Age",
+            "node_type": "Risk Factor",
+            "description": "The risk of laryngeal cancer increases with age, with most cases occurring in people over the age of 55.",
+            "cpd": {
+                "state_labels": [
+                    "Young Age (<45 years)",
+                    "Middle Age (45-64 years)",
+                    "Old Age (>=65 years)"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [],
+                "state_labels_description": [
+                    "Generally considered a low-risk group for laryngeal cancer, although risk may be increasing in recent years due to lifestyle factors.",
+                    "Moderate risk group for laryngeal cancer, with incidence rates starting to increase.",
+                    "High-risk group for laryngeal cancer, with incidence rates significantly higher than in younger age groups."
+                ]
+            },
+            "x": -163,
+            "y": -245
+        },
+        {
+            "id": "3",
+            "name": "Alcohol Consumption",
+            "node_type": "Risk Factor",
+            "description": "Excessive alcohol consumption is a significant risk factor for laryngeal cancer, and the risk increases when combined with tobacco use.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -88,
+            "y": -242
+        },
+        {
+            "id": "4",
+            "name": "Gastroesophageal Reflux Disease (GERD)",
+            "node_type": "Risk Factor",
+            "description": "GERD, or chronic acid reflux, may increase the risk of laryngeal cancer due to the constant exposure of the larynx to stomach acids.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -36,
+            "y": -247
+        },
+        {
+            "id": "5",
+            "name": "Gender",
+            "node_type": "Risk Factor",
+            "description": "Men are at a higher risk of developing laryngeal cancer than women, likely due to higher rates of tobacco and alcohol use among men.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 8,
+            "y": -244
+        },
+        {
+            "id": "6",
+            "name": "Occupational Exposure",
+            "node_type": "Risk Factor",
+            "description": "Occupational exposure to certain chemicals, such as asbestos, coal dust, and diesel fumes, can increase the risk of laryngeal cancer.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 61,
+            "y": -233
+        },
+        {
+            "id": "7",
+            "name": "Direct Laryngoscopy",
+            "node_type": "Diagnostics",
+            "description": "Direct laryngoscopy is used to visually examine the larynx and obtain biopsy samples of suspicious lesions, helping to confirm the presence and histological type of laryngeal cancer. [1614]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 463,
+            "y": 65
+        },
+        {
+            "id": "8",
+            "name": "Esophagogastroduodenoscopy (EGD) and Barium Swallow",
+            "node_type": "Diagnostics",
+            "description": "Esophagogastroduodenoscopy (EGD) and barium swallow may be used to identify the precise aerodigestive tissue of cancer origin when there is suspected invasion into the hypopharynx or cervical esophagus. [1614]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 424,
+            "y": -104
+        },
+        {
+            "id": "9",
+            "name": "Fiberoptic Laryngoscopy",
+            "node_type": "Diagnostics",
+            "description": "Fiberoptic laryngoscopy is used for visual examination of the larynx, contributing to the clinical assessment of the primary tumor. [1879]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 425,
+            "y": -68
+        },
+        {
+            "id": "10",
+            "name": "Fine-Needle Aspiration Cytology",
+            "node_type": "Diagnostics",
+            "description": "Fine-needle aspiration cytology can be used for obtaining tissue from suspected nodal disease. [1614]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 396,
+            "y": -18
+        },
+        {
+            "id": "11",
+            "name": "Imaging Tests (CT, MRI)",
+            "node_type": "Diagnostics",
+            "description": "Contrast-enhanced computed tomography (CT) and magnetic resonance imaging (MRI) are used to assess the extent of the tumor, involvement of surrounding structures, and presence of nodal or distant metastases. [1614, 1879]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 473,
+            "y": 12
+        },
+        {
+            "id": "12",
+            "name": "Panendoscopy under Anesthesia",
+            "node_type": "Diagnostics",
+            "description": "Panendoscopy under anesthesia ensures a thorough clinical examination to determine the clinical extent of local disease. [1879]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 388,
+            "y": 26
+        },
+        {
+            "id": "13",
+            "name": "Chemotherapy",
+            "node_type": "Treatment",
+            "description": "Adjuvant chemotherapy, typically in combination with radiation therapy, is used in advanced-stage laryngeal cancer with specific poor prognostic features observed on histology, including positive surgical margins, perineural invasion, lymphovascular invasion, and extracapsular spread or matted nodal disease. [1646]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 62,
+            "y": 302
+        },
+        {
+            "id": "14",
+            "name": "Immunotherapy",
+            "node_type": "Treatment",
+            "description": "There are ongoing phase 2 and phase 3 studies for systemic therapy, including the use of cetuximab and antibodies against PD1 or PD-L1. However, there are no specific studies on laryngeal carcinoma. [1216]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 10,
+            "y": 291
+        },
+        {
+            "id": "15",
+            "name": "Radiation Therapy",
+            "node_type": "Treatment",
+            "description": "Radiation therapy may be used as a primary treatment for early-stage cancers or as an adjuvant therapy after surgery. Intensity-Modulated Radiation Therapy (IMRT) is recommended for laryngeal carcinoma, as it leads to significantly lower rates of acute and chronic xerostomia and fewer instances of subcutaneous fibrosis, while maintaining similar rates of locoregional tumor control and overall survival. [851, 1641]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -23,
+            "y": 355
+        },
+        {
+            "id": "16",
+            "name": "Surgery",
+            "node_type": "Treatment",
+            "description": "Early-stage laryngeal cancer can often be treated with surgery alone, such as a partial laryngectomy or cordectomy, to remove the tumor while preserving vocal function. For more advanced cancers, a total laryngectomy may be necessary to remove the entire larynx. [1641]",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -72,
+            "y": 340
+        }
+    ],
+    "edges": [
+        [
+            "2",
+            "1"
+        ],
+        [
+            "3",
+            "1"
+        ],
+        [
+            "4",
+            "1"
+        ],
+        [
+            "5",
+            "1"
+        ],
+        [
+            "6",
+            "1"
+        ],
+        [
+            "1",
+            "7"
+        ],
+        [
+            "1",
+            "8"
+        ],
+        [
+            "1",
+            "9"
+        ],
+        [
+            "1",
+            "10"
+        ],
+        [
+            "1",
+            "11"
+        ],
+        [
+            "1",
+            "12"
+        ],
+        [
+            "1",
+            "13"
+        ],
+        [
+            "1",
+            "14"
+        ],
+        [
+            "1",
+            "15"
+        ],
+        [
+            "1",
+            "16"
+        ]
+    ]
+}

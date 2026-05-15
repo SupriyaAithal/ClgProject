@@ -1,0 +1,1468 @@
+{
+    "nodes": [
+        {
+            "id": "0",
+            "name": "Laryngeal Cancer",
+            "node_type": "Conditions",
+            "description": "Laryngeal Cancer",
+            "cpd": {
+                "state_amount": "2",
+                "state_labels": [
+                    "yes",
+                    "no"
+                ],
+                "state_labels_description": [
+
+                ],
+                "parents": [
+                    "21", "14", "17"
+                ],
+                "parents_state_amount": [
+                    "2",
+                    "3",
+                    "2"
+                ],
+                "probabilities_values": [
+                    [
+                        "0.1",
+                        "0.2",
+                        "0.1",
+                        "0.05",
+                        "0.3",
+                        "0.8",
+                        "0.1"
+                    ],
+                    [
+                        "0.9",
+                        "0.5",
+                        "0.3",
+                        "0.2",
+                        "0.9",
+                        "0.5",
+                        "0.3",
+                        "0.2"
+                    ]
+                ]
+            },
+            "x": 582,
+            "y": -393
+        },
+        {
+            "id": "1",
+            "name": "Cervical Lymphadenopathy",
+            "node_type": "Signs",
+            "description": "Enlarged lymph nodes in the neck, often painless",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [
+
+                ],
+                "state_labels_description": [
+
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 679,
+            "y": -159
+        },
+        {
+            "id": "2",
+            "name": "Coughing Up Blood",
+            "node_type": "Signs",
+            "description": "Hemoptysis, or coughing up blood or rust-colored mucus",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 633,
+            "y": -185
+        },
+        {
+            "id": "3",
+            "name": "Dysphagia",
+            "node_type": "Signs",
+            "description": "Difficulty swallowing, including pain or discomfort while eating",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 636,
+            "y": -252
+        },
+        {
+            "id": "4",
+            "name": "Dyspnea",
+            "node_type": "Signs",
+            "description": "Shortness of breath or difficulty breathing",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 609,
+            "y": -218
+        },
+        {
+            "id": "5",
+            "name": "Ear Pain",
+            "node_type": "Signs",
+            "description": "Referred pain in the ear, often radiating from the throat",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 771,
+            "y": -259
+        },
+        {
+            "id": "6",
+            "name": "Fatigue",
+            "node_type": "Signs",
+            "description": "Persistent tiredness or lack of energy",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 787,
+            "y": -223
+        },
+        {
+            "id": "8",
+            "name": "Neck Mass",
+            "node_type": "Signs",
+            "description": "A palpable mass or lump in the neck",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 667,
+            "y": -229
+        },
+        {
+            "id": "9",
+            "name": "Odynophagia",
+            "node_type": "Signs",
+            "description": "Painful swallowing, often accompanied by difficulty eating",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 740,
+            "y": -179
+        },
+        {
+            "id": "10",
+            "name": "Stridor",
+            "node_type": "Signs",
+            "description": "High-pitched wheezing sound while breathing in",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 701,
+            "y": -200
+        },
+        {
+            "id": "11",
+            "name": "Weight Loss",
+            "node_type": "Signs",
+            "description": "Unintentional weight loss, often accompanied by fatigue",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 769,
+            "y": -201
+        },
+        {
+            "id": "12",
+            "name": "Difficulty Swallowing",
+            "node_type": "Symptoms",
+            "description": "Trouble swallowing food, liquids, or saliva",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 898,
+            "y": -336
+        },
+        {
+            "id": "13",
+            "name": "Hoarseness",
+            "node_type": "Symptoms",
+            "description": "Abnormal change in voice quality, pitch, or volume",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 885,
+            "y": -299
+        },
+        {
+            "id": "14",
+            "name": "Alcohol Consumption",
+            "node_type": "Risk Factor",
+            "description": "Excessive alcohol consumption increases the risk of laryngeal cancer, particularly when combined with smoking.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 853,
+            "y": -480
+        },
+        {
+            "id": "15",
+            "name": "Family History",
+            "node_type": "Risk Factor",
+            "description": "A family history of laryngeal cancer or other head and neck cancers may increase an individual\"s risk of developing the disease.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 494,
+            "y": -513
+        },
+        {
+            "id": "16",
+            "name": "Gastroesophageal Reflux Disease (GERD)",
+            "node_type": "Risk Factor",
+            "description": "GERD has been linked to an increased risk of laryngeal cancer, possibly due to chronic inflammation and acid reflux.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 743,
+            "y": -499
+        },
+        {
+            "id": "17",
+            "name": "Human Papillomavirus (HPV) Infection",
+            "node_type": "Risk Factor",
+            "description": "HPV infection, particularly HPV-16, has been implicated in the development of laryngeal cancer, especially in younger patients.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 682,
+            "y": -508
+        },
+        {
+            "id": "18",
+            "name": "Occupational Exposure",
+            "node_type": "Risk Factor",
+            "description": "Exposure to certain occupational hazards, such as asbestos, wood dust, or heavy metals, may increase the risk of laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 889,
+            "y": -477
+        },
+        {
+            "id": "19",
+            "name": "Poor Nutrition",
+            "node_type": "Risk Factor",
+            "description": "A diet lacking essential nutrients, such as fruits and vegetables, may increase the risk of laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 610,
+            "y": -516
+        },
+        {
+            "id": "20",
+            "name": "Radiation Exposure",
+            "node_type": "Risk Factor",
+            "description": "Previous radiation therapy to the head and neck region may increase the risk of laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 941,
+            "y": -479
+        },
+        {
+            "id": "21",
+            "name": "Smoking",
+            "node_type": "Risk Factor",
+            "description": "Tobacco smoking is a significant risk factor for laryngeal cancer, with a strong dose-response relationship.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 795,
+            "y": -490
+        },
+        {
+            "id": "22",
+            "name": "Vocal Strain",
+            "node_type": "Risk Factor",
+            "description": "Chronic vocal strain, such as that experienced by singers or public speakers, may increase the risk of laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 572,
+            "y": -519
+        },
+        {
+            "id": "23",
+            "name": "Chronic Obstructive Pulmonary Disease (COPD)",
+            "node_type": "Comorbidities",
+            "description": "COPD is a common comorbidity in laryngeal cancer patients, as both diseases share similar risk factors such as smoking.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 53,
+            "y": -522
+        },
+        {
+            "id": "24",
+            "name": "Hypertension",
+            "node_type": "Comorbidities",
+            "description": "Hypertension is often comorbid with laryngeal cancer, as high blood pressure can increase the risk of cardiovascular complications during cancer treatment.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 128,
+            "y": -566
+        },
+        {
+            "id": "25",
+            "name": "Glottic Cancer",
+            "node_type": "Diseases Classification",
+            "description": "Cancer that occurs in the vocal cords, which are located in the middle of the larynx.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 211,
+            "y": -234
+        },
+        {
+            "id": "26",
+            "name": "Subglottic Cancer",
+            "node_type": "Diseases Classification",
+            "description": "Cancer that occurs in the lower part of the larynx, below the vocal cords.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 195,
+            "y": -277
+        },
+        {
+            "id": "27",
+            "name": "Supraglottic Cancer",
+            "node_type": "Diseases Classification",
+            "description": "Cancer that occurs in the upper part of the larynx, above the vocal cords.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 233,
+            "y": -192
+        },
+        {
+            "id": "28",
+            "name": "Cultural",
+            "node_type": "Quality of Life",
+            "description": "Cultural beliefs and probabilities_values can influence health-seeking behaviors, dietary habits, and lifestyle choices that impact laryngeal cancer risk and treatment outcomes.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 367,
+            "y": -516
+        },
+        {
+            "id": "29",
+            "name": "Dietary Habits",
+            "node_type": "Quality of Life",
+            "description": "A diet rich in fruits, vegetables, and antioxidants may reduce the risk of laryngeal cancer, while a diet high in processed meat and sugar may increase the risk.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 403,
+            "y": -627
+        },
+        {
+            "id": "30",
+            "name": "Education",
+            "node_type": "Quality of Life",
+            "description": "Higher education levels are associated with better health literacy, increased awareness of cancer risk factors, and improved adherence to treatment plans.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 375,
+            "y": -600
+        },
+        {
+            "id": "31",
+            "name": "Health Infrastructure Access",
+            "node_type": "Quality of Life",
+            "description": "Proximity to specialized cancer care centers, availability of diagnostic tools, and quality of healthcare providers affect timely diagnosis and effective treatment of laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 375,
+            "y": -484
+        },
+        {
+            "id": "32",
+            "name": "Regulations",
+            "node_type": "Quality of Life",
+            "description": "Government policies and regulations on tobacco control, occupational health, and environmental pollution can reduce laryngeal cancer risk factors.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 385,
+            "y": -550
+        },
+        {
+            "id": "33",
+            "name": "Socioeconomic Status",
+            "node_type": "Quality of Life",
+            "description": "Influences access to healthcare, healthy food, and clean living conditions, which can impact laryngeal cancer risk and treatment outcomes.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 433,
+            "y": -563
+        },
+        {
+            "id": "34",
+            "name": "Chemotherapy",
+            "node_type": "Treatment",
+            "description": "Use of drugs to kill cancer cells, often used in combination with radiation therapy",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 393,
+            "y": 94
+        },
+        {
+            "id": "35",
+            "name": "Endoscopic Surgery",
+            "node_type": "Treatment",
+            "description": "Minimally invasive procedure using an endoscope to remove tumors and precancerous lesions from the larynx",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 317,
+            "y": 104
+        },
+        {
+            "id": "36",
+            "name": "Laser Surgery",
+            "node_type": "Treatment",
+            "description": "Use of laser to remove tumors and precancerous lesions from the larynx",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 544,
+            "y": 95
+        },
+        {
+            "id": "37",
+            "name": "Pain Management",
+            "node_type": "Treatment",
+            "description": "Medications and other interventions to manage pain and discomfort associated with laryngeal cancer",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 468,
+            "y": 116
+        },
+        {
+            "id": "38",
+            "name": "Radiation Therapy",
+            "node_type": "Treatment",
+            "description": "Use of high-energy radiation to kill cancer cells, including external beam radiation and brachytherapy",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 585,
+            "y": 97
+        },
+        {
+            "id": "39",
+            "name": "Smoking Cessation",
+            "node_type": "Treatment",
+            "description": "Interventions to help patients quit smoking, which can improve treatment outcomes and reduce recurrence risk",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 356,
+            "y": 103
+        },
+        {
+            "id": "40",
+            "name": "Speech Therapy",
+            "node_type": "Treatment",
+            "description": "Rehabilitation to improve communication and swallowing function after treatment",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 506,
+            "y": 99
+        },
+        {
+            "id": "41",
+            "name": "Surgery",
+            "node_type": "Treatment",
+            "description": "Removal of the tumor and surrounding tissue, including partial or total laryngectomy",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 435,
+            "y": 94
+        },
+        {
+            "id": "42",
+            "name": "Targeted Therapy",
+            "node_type": "Treatment",
+            "description": "Drugs that target specific molecules involved in cancer growth and progression, such as cetuximab",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 403,
+            "y": 158
+        },
+        {
+            "id": "43",
+            "name": "Aging",
+            "node_type": "Risk Factor",
+            "description": "Advancing age increases the risk of developing COPD and laryngeal cancer, with most cases diagnosed in people over 65.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -173,
+            "y": -437
+        },
+        {
+            "id": "44",
+            "name": "Air Pollution",
+            "node_type": "Risk Factor",
+            "description": "Exposure to air pollutants, such as particulate matter, can increase the risk of COPD and laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -127,
+            "y": -363
+        },
+        {
+            "id": "45",
+            "name": "Chronic Infections",
+            "node_type": "Risk Factor",
+            "description": "Recurring respiratory infections, such as bronchitis or pneumonia, can increase the risk of COPD and laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -170,
+            "y": -288
+        },
+        {
+            "id": "46",
+            "name": "Family History",
+            "node_type": "Risk Factor",
+            "description": "Having a family history of COPD or laryngeal cancer can increase an individual\"s risk of developing these conditions.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -216,
+            "y": -327
+        },
+        {
+            "id": "47",
+            "name": "Low Socioeconomic Status",
+            "node_type": "Risk Factor",
+            "description": "Individuals from low socioeconomic backgrounds may be more likely to develop COPD and laryngeal cancer due to limited access to healthcare and healthy living conditions.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -114,
+            "y": -283
+        },
+        {
+            "id": "48",
+            "name": "Lung Function Impairment",
+            "node_type": "Risk Factor",
+            "description": "Pre-existing lung function impairment, such as chronic bronchitis or emphysema, can increase the risk of COPD and laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -119,
+            "y": -226
+        },
+        {
+            "id": "49",
+            "name": "Malnutrition",
+            "node_type": "Risk Factor",
+            "description": "Poor nutrition, particularly a diet low in fruits and vegetables, can increase the risk of COPD and laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -115,
+            "y": -319
+        },
+        {
+            "id": "50",
+            "name": "Occupational Exposure",
+            "node_type": "Risk Factor",
+            "description": "Prolonged exposure to dust, chemicals, and other hazardous substances in the workplace can contribute to the development of COPD and laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -122,
+            "y": -395
+        },
+        {
+            "id": "51",
+            "name": "Radiation Therapy",
+            "node_type": "Risk Factor",
+            "description": "Previous radiation therapy to the head and neck region can increase the risk of developing laryngeal cancer and COPD.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -165,
+            "y": -473
+        },
+        {
+            "id": "52",
+            "name": "Smoking",
+            "node_type": "Risk Factor",
+            "description": "Long-term smoking is a significant risk factor for both COPD and laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -114,
+            "y": -447
+        },
+        {
+            "id": "54",
+            "name": "Alcohol Consumption",
+            "node_type": "Conditions",
+            "description": "Excessive alcohol consumption is a risk factor for laryngeal cancer and can also contribute to hypertension.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 49,
+            "y": -744
+        },
+        {
+            "id": "55",
+            "name": "Diabetes",
+            "node_type": "Conditions",
+            "description": "Diabetes is a risk factor for hypertension and may also increase the risk of laryngeal cancer due to shared risk factors and underlying biological mechanisms.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -149,
+            "y": -654
+        },
+        {
+            "id": "56",
+            "name": "Family History",
+            "node_type": "Conditions",
+            "description": "A family history of hypertension or laryngeal cancer can increase an individual\"s risk of developing these conditions.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -103,
+            "y": -676
+        },
+        {
+            "id": "57",
+            "name": "High Cholesterol",
+            "node_type": "Conditions",
+            "description": "High cholesterol is a risk factor for hypertension and may also contribute to the development of laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -64,
+            "y": -705
+        },
+        {
+            "id": "58",
+            "name": "Obesity",
+            "node_type": "Conditions",
+            "description": "Obesity is a risk factor for both hypertension and laryngeal cancer, as it can lead to insulin resistance and metabolic syndrome.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -37,
+            "y": -735
+        },
+        {
+            "id": "59",
+            "name": "Physical Inactivity",
+            "node_type": "Conditions",
+            "description": "A sedentary lifestyle is a risk factor for hypertension and may also contribute to the development of laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 3,
+            "y": -742
+        },
+        {
+            "id": "60",
+            "name": "Poor Diet",
+            "node_type": "Conditions",
+            "description": "A diet high in processed foods, sugar, and saturated fats can contribute to the development of hypertension and may also increase the risk of laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -101,
+            "y": -730
+        },
+        {
+            "id": "61",
+            "name": "Sleep Apnea",
+            "node_type": "Conditions",
+            "description": "Sleep apnea is a risk factor for hypertension and may also increase the risk of laryngeal cancer due to chronic inflammation and oxidative stress.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -71,
+            "y": -756
+        },
+        {
+            "id": "62",
+            "name": "Smoking",
+            "node_type": "Conditions",
+            "description": "Smoking is a well-established risk factor for laryngeal cancer and also contributes to the development of hypertension.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": -122,
+            "y": -707
+        },
+        {
+            "id": "63",
+            "name": "Stress",
+            "node_type": "Conditions",
+            "description": "Chronic stress can contribute to the development of hypertension and may also increase the risk of laryngeal cancer due to its impact on the immune system and hormone regulation.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 73,
+            "y": -779
+        },
+        {
+            "id": "67",
+            "name": "Age",
+            "node_type": "Quality of Life",
+            "description": "Laryngeal cancer risk increases with age, with most cases diagnosed in people over 55 years old.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 618,
+            "y": -614
+        },
+        {
+            "id": "68",
+            "name": "Alcohol Consumption",
+            "node_type": "Quality of Life",
+            "description": "Excessive alcohol consumption is a known risk factor for laryngeal cancer, and reducing or avoiding alcohol can lower the risk of developing the disease.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 742,
+            "y": -687
+        },
+        {
+            "id": "69",
+            "name": "Comorbidities",
+            "node_type": "Quality of Life",
+            "description": "Presence of comorbidities such as gastroesophageal reflux disease (GERD), human papillomavirus (HPV) infection, and other health conditions can increase the risk of developing laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 856,
+            "y": -618
+        },
+        {
+            "id": "70",
+            "name": "Cultural",
+            "node_type": "Quality of Life",
+            "description": "Cultural beliefs and probabilities_values can influence health-seeking behaviors, dietary habits, and lifestyle choices that impact laryngeal cancer risk and treatment outcomes.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 776,
+            "y": -660
+        },
+        {
+            "id": "71",
+            "name": "Dietary Habits",
+            "node_type": "Quality of Life",
+            "description": "A diet rich in fruits, vegetables, and antioxidants may reduce the risk of laryngeal cancer, while a diet high in processed meat and sugar may increase the risk.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 727,
+            "y": -585
+        },
+        {
+            "id": "72",
+            "name": "Education",
+            "node_type": "Quality of Life",
+            "description": "Higher education levels are associated with better health literacy, increased awareness of cancer risk factors, and improved adherence to treatment plans.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 609,
+            "y": -675
+        },
+        {
+            "id": "73",
+            "name": "Environmental",
+            "node_type": "Quality of Life",
+            "description": "Exposure to air pollution, pesticides, and other environmental toxins can increase the risk of developing laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 698,
+            "y": -609
+        },
+        {
+            "id": "74",
+            "name": "Family History",
+            "node_type": "Quality of Life",
+            "description": "Having a family history of laryngeal cancer or other head and neck cancers may increase an individual\"s risk of developing the disease.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 682,
+            "y": -684
+        },
+        {
+            "id": "75",
+            "name": "Health Infrastructure Access",
+            "node_type": "Quality of Life",
+            "description": "Proximity to specialized cancer care centers, availability of diagnostic tools, and quality of healthcare providers affect timely diagnosis and effective treatment of laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 576,
+            "y": -641
+        },
+        {
+            "id": "76",
+            "name": "Occupational Exposure",
+            "node_type": "Quality of Life",
+            "description": "Exposure to certain chemicals, dust, and other hazardous substances in the workplace can increase the risk of developing laryngeal cancer.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 659,
+            "y": -618
+        },
+        {
+            "id": "77",
+            "name": "Regulations",
+            "node_type": "Quality of Life",
+            "description": "Government policies and regulations on tobacco control, occupational health, and environmental pollution can reduce laryngeal cancer risk factors.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 648,
+            "y": -707
+        },
+        {
+            "id": "78",
+            "name": "Smoking Status",
+            "node_type": "Quality of Life",
+            "description": "Tobacco smoking is a significant risk factor for laryngeal cancer, and quitting smoking can reduce the risk of developing the disease.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 759,
+            "y": -569
+        },
+        {
+            "id": "79",
+            "name": "Socioeconomic Status",
+            "node_type": "Quality of Life",
+            "description": "Influences access to healthcare, healthy food, and clean living conditions, which can impact laryngeal cancer risk and treatment outcomes.",
+            "cpd": {
+                "state_amount": 2,
+                "state_labels": [],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": []
+            },
+            "x": 540,
+            "y": -613
+        }
+    ],
+    "edges": [
+        [
+            "0",
+            "1"
+        ],
+        [
+            "0",
+            "2"
+        ],
+        [
+            "0",
+            "3"
+        ],
+        [
+            "0",
+            "4"
+        ],
+        [
+            "0",
+            "5"
+        ],
+        [
+            "0",
+            "6"
+        ],
+        [
+            "0",
+            "8"
+        ],
+        [
+            "0",
+            "9"
+        ],
+        [
+            "0",
+            "10"
+        ],
+        [
+            "0",
+            "11"
+        ],
+        [
+            "0",
+            "12"
+        ],
+        [
+            "0",
+            "13"
+        ],
+        [
+            "14",
+            "0"
+        ],
+        [
+            "15",
+            "0"
+        ],
+        [
+            "16",
+            "0"
+        ],
+        [
+            "17",
+            "0"
+        ],
+        [
+            "18",
+            "0"
+        ],
+        [
+            "19",
+            "0"
+        ],
+        [
+            "20",
+            "0"
+        ],
+        [
+            "21",
+            "0"
+        ],
+        [
+            "22",
+            "0"
+        ],
+        [
+            "23",
+            "0"
+        ],
+        [
+            "24",
+            "0"
+        ],
+        [
+            "0",
+            "25"
+        ],
+        [
+            "0",
+            "26"
+        ],
+        [
+            "0",
+            "27"
+        ],
+        [
+            "28",
+            "15"
+        ],
+        [
+            "29",
+            "15"
+        ],
+        [
+            "30",
+            "15"
+        ],
+        [
+            "31",
+            "15"
+        ],
+        [
+            "32",
+            "15"
+        ],
+        [
+            "33",
+            "15"
+        ],
+        [
+            "0",
+            "34"
+        ],
+        [
+            "0",
+            "35"
+        ],
+        [
+            "0",
+            "36"
+        ],
+        [
+            "0",
+            "37"
+        ],
+        [
+            "0",
+            "38"
+        ],
+        [
+            "0",
+            "39"
+        ],
+        [
+            "0",
+            "40"
+        ],
+        [
+            "0",
+            "41"
+        ],
+        [
+            "0",
+            "42"
+        ],
+        [
+            "27",
+            "34"
+        ],
+        [
+            "43",
+            "23"
+        ],
+        [
+            "44",
+            "23"
+        ],
+        [
+            "45",
+            "23"
+        ],
+        [
+            "46",
+            "23"
+        ],
+        [
+            "47",
+            "23"
+        ],
+        [
+            "48",
+            "23"
+        ],
+        [
+            "49",
+            "23"
+        ],
+        [
+            "50",
+            "23"
+        ],
+        [
+            "51",
+            "23"
+        ],
+        [
+            "52",
+            "23"
+        ],
+        [
+            "54",
+            "24"
+        ],
+        [
+            "55",
+            "24"
+        ],
+        [
+            "56",
+            "24"
+        ],
+        [
+            "57",
+            "24"
+        ],
+        [
+            "58",
+            "24"
+        ],
+        [
+            "59",
+            "24"
+        ],
+        [
+            "60",
+            "24"
+        ],
+        [
+            "61",
+            "24"
+        ],
+        [
+            "62",
+            "24"
+        ],
+        [
+            "63",
+            "24"
+        ],
+        [
+            "67",
+            "17"
+        ],
+        [
+            "68",
+            "17"
+        ],
+        [
+            "69",
+            "17"
+        ],
+        [
+            "70",
+            "17"
+        ],
+        [
+            "71",
+            "17"
+        ],
+        [
+            "72",
+            "17"
+        ],
+        [
+            "73",
+            "17"
+        ],
+        [
+            "74",
+            "17"
+        ],
+        [
+            "75",
+            "17"
+        ],
+        [
+            "76",
+            "17"
+        ],
+        [
+            "77",
+            "17"
+        ],
+        [
+            "78",
+            "17"
+        ],
+        [
+            "79",
+            "17"
+        ]
+    ]
+}

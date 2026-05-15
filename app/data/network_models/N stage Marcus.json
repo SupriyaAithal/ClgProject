@@ -1,0 +1,492 @@
+{
+    "nodes": [
+        {
+            "id": "1",
+            "name": "N-Staging",
+            "node_type": "Staging",
+            "description": "N-Staging",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "state_labels_description": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6"
+                ],
+                "parents_state_amount": [
+                    2,
+                    2,
+                    2,
+                    2,
+                    2
+                ],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 632,
+            "y": -479,
+            "color": "#bf2d13"
+        },
+        {
+            "id": "2",
+            "name": "Number of Affected Lymph Nodes",
+            "node_type": "Staging",
+            "description": "The number of lymph nodes that are found to be affected by a disease or condition, such as cancer. This variable is important for determining the stage and extent of the disease, as well as guiding treatment decisions.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 506,
+            "y": -301,
+            "color": "#bf2d13"
+        },
+        {
+            "id": "3",
+            "name": "Number of Lymph Nodes Metastasis",
+            "node_type": "Staging",
+            "description": "The total number of lymph nodes found to have cancer metastasis.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 433,
+            "y": -359,
+            "color": "#bf2d13"
+        },
+        {
+            "id": "4",
+            "name": "Largest Diameter of Positive Lymph Node",
+            "node_type": "Staging",
+            "description": "The size of the largest lymph node with cancer metastasis, which can indicate more aggressive disease.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 738,
+            "y": -340,
+            "color": "#bf2d13"
+        },
+        {
+            "id": "5",
+            "name": "Extranodal Extension",
+            "node_type": "Staging",
+            "description": "The presence or absence of cancer cells extending beyond the lymph node capsule, which can worsen prognosis.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 639,
+            "y": -326,
+            "color": "#bf2d13"
+        },
+        {
+            "id": "6",
+            "name": "Lymph Node Ratio",
+            "node_type": "Staging",
+            "description": "The ratio of positive lymph nodes to the total number of lymph nodes removed, which can provide a more accurate prognosis than N-stage alone.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [],
+                "parents_state_amount": [],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 584,
+            "y": -292,
+            "color": "#bf2d13"
+        },
+        {
+            "id": "7",
+            "name": "Histopathological Examination",
+            "node_type": "Diagnostics",
+            "description": "A histopathological examination of the lymph node can confirm the presence or absence of extranodal extension.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "5"
+                ],
+                "parents_state_amount": [
+                    2
+                ],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 768,
+            "y": -241,
+            "color": "#F6FF00"
+        },
+        {
+            "id": "8",
+            "name": "Imaging Test Results",
+            "node_type": "Diagnostics",
+            "description": "Imaging tests such as CT or MRI scans can help identify extranodal extension by showing the presence of cancer cells outside of the lymph node.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "5"
+                ],
+                "parents_state_amount": [
+                    2
+                ],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 637,
+            "y": -236,
+            "color": "#F6FF00"
+        },
+        {
+            "id": "9",
+            "name": "Lymph Node Biopsy Results",
+            "node_type": "Diagnostics",
+            "description": "The results of a lymph node biopsy can provide information about the presence or absence of extranodal extension.",
+            "cpd": {
+                "state_labels": [
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "5"
+                ],
+                "parents_state_amount": [
+                    2
+                ],
+                "probabilities_values": [
+                    [
+                        0.5,
+                        0.5
+                    ],
+                    [
+                        0.5,
+                        0.5
+                    ]
+                ]
+            },
+            "x": 700,
+            "y": -252,
+            "color": "#F6FF00"
+        },
+        {
+            "id": "10",
+            "name": "PET Scan Results",
+            "node_type": "Diagnostics",
+            "description": "Indicate the presence and location of cancerous cells in the body.",
+            "cpd": {
+                "state_labels": [
+                    "Extracapsular Spread of Lymph Nodes",
+                    "Unilateral Lymph Node Involvement",
+                    "Bilateral Lymph Node Involvement",
+                    "Absence of Lymph Node Involvement",
+                    "Enlarged Lymph Node Size",
+                    "present",
+                    "absent"
+                ],
+                "parents": [
+                    "3",
+                    "2"
+                ],
+                "parents_state_amount": [
+                    2,
+                    2
+                ],
+                "probabilities_values": [
+                    [
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285
+                    ],
+                    [
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285
+                    ],
+                    [
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285
+                    ],
+                    [
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285,
+                        0.14285714285714285
+                    ]
+                ],
+                "state_labels_description": [
+                    "Cancer cells extending beyond the lymph node capsule, indicating advanced stage and poor prognosis of laryngeal cancer",
+                    "Involvement of lymph nodes on one side of the neck, potentially indicating regional metastasis from laryngeal cancer",
+                    "Involvement of lymph nodes on both sides of the neck, potentially indicating advanced stage or aggressive laryngeal cancer",
+                    "No evidence of lymph node metastasis or involvement, indicating early stage or less aggressive laryngeal cancer",
+                    "Lymph nodes larger than 1 cm in short axis diameter, potentially indicating metastasis or spread of laryngeal cancer",
+                    "present",
+                    "absent"
+                ]
+            },
+            "x": 423,
+            "y": -178,
+            "color": "#F6FF00"
+        }
+    ],
+    "edges": [
+        [
+            "2",
+            "1"
+        ],
+        [
+            "3",
+            "1"
+        ],
+        [
+            "4",
+            "1"
+        ],
+        [
+            "5",
+            "1"
+        ],
+        [
+            "6",
+            "1"
+        ],
+        [
+            "5",
+            "7"
+        ],
+        [
+            "5",
+            "8"
+        ],
+        [
+            "5",
+            "9"
+        ],
+        [
+            "3",
+            "10"
+        ],
+        [
+            "2",
+            "10"
+        ]
+    ]
+}

@@ -1,0 +1,42 @@
+<div id="search-node-menu" class="draggable" style="display:none;width: 300px;height: auto;background-color: white;padding:20px;position:absolute;">
+    <div id="search-node-menu-header" class="menu-header"></div>
+    <label for="search-node">Search Node:</label>
+    <input type="text" id="search-node" name="search-node" oninput="filterNodes()"><br><br>
+
+    <label for="target-node-id">Node List</label>
+    <select id="target-node-id" name="target-node-id" size="5" style="min-height: 150px !important;" onclick="findNode()">
+    </select>
+</div>
+
+<script>
+    // Function to filter nodes based on search input
+    function filterNodes() {
+        const searchValue = document.getElementById('search-node').value.toLowerCase();
+        const targetNodeSelect = document.getElementById('target-node-id');
+        const options = targetNodeSelect.options;
+
+        for (let i = 0; i < options.length; i++) {
+            const option = options[i];
+            const text = option.textContent.toLowerCase();
+            option.style.display = text.includes(searchValue) ? '' : 'none';
+        }
+    }
+
+    function findNode(){
+        const targetNodeId = document.getElementById('target-node-id').value;
+        console.log(targetNodeId);
+        lastPosition = {"x": nodes[targetNodeId].x, "y":nodes[targetNodeId].y};
+        lastZoom = 3;
+
+        network.body.data.nodes.update({id: targetNodeId, size: 20});  // Increase connected node size
+
+        network.moveTo({
+            position: lastPosition,
+            scale: lastZoom,
+            animation: {
+                duration: 100  // Smooth transition to the last position
+            }
+        });
+        
+    }
+</script>

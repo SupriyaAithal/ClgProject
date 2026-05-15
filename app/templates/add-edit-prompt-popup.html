@@ -1,0 +1,243 @@
+
+<!-- Edit Prompt Popup -->
+<div id="edit-prompt-popup" class="popup draggable">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h3 style="flex:5;">Add / Edit Prompt</h3>
+            <button class="add-button" onclick="openAddPromptForm()">Add New</button>
+            <span id="edit-prompt-close-popup" class="close" onclick="closeEditPromptPopup()">&times;</span>
+        </div>
+
+        <!-- List of Prompts -->
+        <div id="prompt-list">
+            <!-- The prompt list will be populated dynamically -->
+        </div>
+
+        <div id="edit-form-container" style="display:none;">
+            <input type="hidden" id="edit-prompt-id">
+
+            <label for="edit-prompt-name">Name:</label>
+            <input type="text" id="edit-prompt-name">
+            
+            <label for="edit-prompt-type">Type:</label>
+            <select id="edit-prompt-type">
+                <option value="Variable Extraction">Variable / Node Extraction</option>
+                <option value="Relationship Extraction">Relationship Extraction</option>
+                <option value="State Extraction">State Extraction</option>
+            </select>
+
+            <label for="edit-prompt-description">Description: (optional)</label>
+            <textarea id="edit-prompt-description"></textarea>
+
+            <label for="edit-prompt-template">Prompt Template:</label>
+            <textarea id="edit-prompt-template"></textarea>
+
+            <div class="button-container">
+                <button onclick="updatePrompt()">Save</button>
+                <button onclick="goBackToList()">Back</button>
+            </div>
+        </div>
+
+        <div id="add-prompt-container" style="display: none;">
+            <label for="add-prompt-name">Name:</label>
+            <input type="text" id="add-prompt-name">
+            
+            <label for="add-prompt-type">Type:</label>
+            <select id="add-prompt-type">
+                <option value="Variable Extraction">Variable / Node Extraction</option>
+                <option value="Relationship Extraction">Relationship Extraction</option>
+                <option value="State Extraction">State Extraction</option>
+            </select>
+            
+            <label for="add-prompt-description">Description:</label>
+            <textarea id="add-prompt-description"></textarea>
+
+            <label for="add-prompt-template">Prompt Template:</label>
+            <textarea id="add-prompt-template"></textarea>
+            
+            <div class="button-container">
+                <button onclick="savePrompt()">Save</button>
+                <button onclick="goBackToList()">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    
+function savePrompt() {
+    const name = document.getElementById('add-prompt-name').value;
+    const description = document.getElementById('add-prompt-description').value;
+    const type = document.getElementById('add-prompt-type').value;
+    const template = document.getElementById('add-prompt-template').value;
+
+    const data = {
+        name: name,
+        description: description,
+        type: type,
+        prompt: template,
+    };
+
+    fetch('prompts', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            goBackToList();
+            loadPromptList();
+            // Refresh prompts list or update UI
+        } else {
+            alert('Error saving prompt');
+        }
+    });
+}
+
+function updatePrompt() {
+    const id = document.getElementById('edit-prompt-id').value;
+    const name = document.getElementById('edit-prompt-name').value;
+    const type = document.getElementById('edit-prompt-type').value;
+    const description = document.getElementById('edit-prompt-description').value;
+    const template = document.getElementById('edit-prompt-template').value;
+
+    const data = {
+        id: id,
+        name: name,
+        type:type,
+        description: description,
+        prompt: template,
+    };
+
+    fetch(`prompts/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            goBackToList();
+            loadPromptList();
+            // Refresh prompts list or update UI
+        } else {
+            alert('Error updating prompt');
+        }
+    });
+}
+
+ // Function to populate the list of prompts
+ function loadPromptList() {
+    fetch('prompts')
+        .then(response => response.json())
+        .then(data => {
+            const promptList = document.getElementById('prompt-list');
+            promptList.innerHTML = ''; // Clear the list
+
+            data.prompts.forEach(prompt => {
+                const promptItem = document.createElement('div');
+                promptItem.classList.add('prompt-item');
+
+                const promptTextContainer = document.createElement('div');
+                promptTextContainer.classList.add('prompt-text-container');
+
+                const promptName = document.createElement('div');
+                promptName.classList.add('prompt-name');
+                promptName.textContent = prompt.name;
+
+                const promptType = document.createElement('div');
+                promptType.classList.add('prompt-type');
+                promptType.textContent = prompt.type;
+
+                const promptDescription = document.createElement('div');
+                promptDescription.classList.add('prompt-description');
+                promptDescription.textContent = prompt.description;
+
+                promptTextContainer.appendChild(promptName);
+                promptTextContainer.appendChild(promptDescription);
+
+                promptItem.appendChild(promptTextContainer);
+
+                const editButton = document.createElement('button');
+                editButton.textContent = 'Edit';
+                editButton.onclick = () => openDetailedEditPromptPopup(prompt);
+
+                const deleteButton = document.createElement('button');
+                deleteButton.textContent = 'Delete';
+                deleteButton.classList.add('delete-button');
+                deleteButton.onclick = () => deletePrompt(prompt.id);
+
+                promptItem.appendChild(editButton);
+                promptItem.appendChild(deleteButton);
+
+                promptList.appendChild(promptItem);
+            });
+        });
+}
+
+
+function deletePrompt(promptId) {
+    if (confirm('Are you sure you want to delete this prompt?')) {
+        fetch(`prompts/${promptId}`, {
+            method: 'DELETE',
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                loadPromptList(); // Reload the prompt list after deletion
+            } else {
+                alert('Error deleting prompt');
+            }
+        });
+    }
+}
+
+
+function openDetailedEditPromptPopup(prompt) {
+    document.getElementById('edit-prompt-id').value = prompt.id;
+    document.getElementById('edit-prompt-name').value = prompt.name;
+    document.getElementById('edit-prompt-type').value = prompt.type;
+    document.getElementById('edit-prompt-description').value = prompt.description;
+    document.getElementById('edit-prompt-template').value = prompt.prompt;
+
+    document.getElementById('prompt-list').style.display = 'none';
+    document.getElementById('edit-form-container').style.display = 'block';
+}
+
+function goBackToList() {
+    document.getElementById('edit-form-container').style.display = 'none';
+    document.getElementById('add-prompt-container').style.display = 'none';
+    document.getElementById('prompt-list').style.display = 'block';
+}
+
+function closeDetailedEditPromptPopup() {
+    document.getElementById('edit-prompt-popup').style.display = 'none';
+    goBackToList(); // Ensure it resets to the prompt list view
+}
+
+function closeEditPromptPopup() {
+    document.getElementById('edit-prompt-popup').style.display = 'none';
+}
+
+function openAddPromptForm() {
+    document.getElementById('prompt-list').style.display = 'none';
+    document.getElementById('add-prompt-container').style.display = 'block';
+}
+
+function closeAddPromptForm() {
+    document.getElementById('add-prompt-container').style.display = 'none';
+    goBackToList(); // Return to the list view
+}
+
+function closeEditPromptPopup() {
+    document.getElementById('edit-prompt-popup').style.display = 'none';
+    goBackToList(); // Ensure it resets to the prompt list view
+}
+
+
+</script>

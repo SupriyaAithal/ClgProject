@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<smile version="1.0" id="N stage Marcus" numsamples="10000" discsamples="10000">
+  <nodes>
+    <cpt id="Number_of_Affected_Lymph_Nodes_2">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Number_of_Lymph_Nodes_Metastasis_3">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Largest_Diameter_of_Positive_Lymph_Node_4">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Extranodal_Extension_5">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Lymph_Node_Ratio_6">
+      <state id="present"/>
+      <state id="absent"/>
+      <probabilities>0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="PET_Scan_Results_10">
+      <state id="extracapsular_spread_of_lymph_nodes"/>
+      <state id="unilateral_lymph_node_involvement"/>
+      <state id="bilateral_lymph_node_involvement"/>
+      <state id="absence_of_lymph_node_involvement"/>
+      <state id="enlarged_lymph_node_size"/>
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Number_of_Lymph_Nodes_Metastasis_3 Number_of_Affected_Lymph_Nodes_2</parents>
+      <probabilities>0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285 0.14285714285714285</probabilities>
+    </cpt>
+    <cpt id="Histopathological_Examination_7">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Extranodal_Extension_5</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Imaging_Test_Results_8">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Extranodal_Extension_5</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="Lymph_Node_Biopsy_Results_9">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Extranodal_Extension_5</parents>
+      <probabilities>0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+    <cpt id="N_Staging_1">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Number_of_Affected_Lymph_Nodes_2 Number_of_Lymph_Nodes_Metastasis_3 Largest_Diameter_of_Positive_Lymph_Node_4 Extranodal_Extension_5 Lymph_Node_Ratio_6</parents>
+      <probabilities>0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5</probabilities>
+    </cpt>
+  </nodes>
+  <extensions>
+    <genie version="1.0" app="GeNIe" name="N stage Marcus">
+      <node id="Number_of_Affected_Lymph_Nodes_2">
+        <name>Number_of_Affected_Lymph_Nodes</name>
+        <interior color="bf2d13"/>
+        <outline color="bf2d13"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>506 -301 706 -51</position>
+      </node>
+      <node id="Number_of_Lymph_Nodes_Metastasis_3">
+        <name>Number_of_Lymph_Nodes_Metastasis</name>
+        <interior color="bf2d13"/>
+        <outline color="bf2d13"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>433 -359 643 -99</position>
+      </node>
+      <node id="Largest_Diameter_of_Positive_Lymph_Node_4">
+        <name>Largest_Diameter_of_Positive_Lymph_Node</name>
+        <interior color="bf2d13"/>
+        <outline color="bf2d13"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>738 -340 983 -45</position>
+      </node>
+      <node id="Extranodal_Extension_5">
+        <name>Extranodal_Extension</name>
+        <interior color="bf2d13"/>
+        <outline color="bf2d13"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>639 -326 789 -126</position>
+      </node>
+      <node id="Lymph_Node_Ratio_6">
+        <name>Lymph_Node_Ratio</name>
+        <interior color="bf2d13"/>
+        <outline color="bf2d13"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>584 -292 714 -112</position>
+      </node>
+      <node id="PET_Scan_Results_10">
+        <name>PET_Scan_Results</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>423 -178 553 2</position>
+      </node>
+      <node id="Histopathological_Examination_7">
+        <name>Histopathological_Examination</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>768 -241 963 4</position>
+      </node>
+      <node id="Imaging_Test_Results_8">
+        <name>Imaging_Test_Results</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>637 -236 787 -36</position>
+      </node>
+      <node id="Lymph_Node_Biopsy_Results_9">
+        <name>Lymph_Node_Biopsy_Results</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>700 -252 875 -27</position>
+      </node>
+      <node id="N_Staging_1">
+        <name>N_Staging</name>
+        <interior color="bf2d13"/>
+        <outline color="bf2d13"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>632 -479 727 -334</position>
+      </node>
+    </genie>
+  </extensions>
+</smile>

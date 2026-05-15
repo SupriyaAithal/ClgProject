@@ -1,0 +1,274 @@
+<div id="add-edge-popup" class="popup draggable">
+    <div class="popup-header">
+        <h3>Add Edge (Get relationship between selected node to other variables)</h3>
+        <span id="add-edge-close-popup" class="close" onclick="closeAddEdgeMenu()">&times;</span>
+    </div>
+    <div id="node-info" class="node-info">
+        <h4 class="node-title"></h4>
+        <p class="node-description"></p>
+    </div>
+    <div class="popup-body" style="overflow-y: scroll;">
+        <div class="column-left" >
+            <label for="add-edge-search-node">Search Node:</label>
+            <span style="font-size: 10px;">(Tips: Search child by node id, type, or name. Remember, relationship cannot go both ways.)</span>
+            <input type="text" id="add-edge-search-node" name="add-edge-search-node" oninput="addEdgeFilterNodes()"><br><br>
+    
+            <label for="add-edge-target-node-id">Get relationship with node:</label>
+            <select id="add-edge-target-node-id" name="add-edge-target-node-id" size="5" style="min-height: 150px !important;">
+                <!-- Options will be populated dynamically -->
+            </select>
+        </div>
+        <div class="column-right" style="height:100%;padding:25px;">
+            <!-- <label for="add-edge-prompt-select">Choose a prompt:</label>
+            <select id="add-edge-prompt-select" onchange="elicitStateUpdatePromptDetails()">
+                <option value="">--Select a prompt--</option>
+            </select> -->
+            <!-- <button class="big-button" onclick="elicitStateRephraseAndExpandQuery()">Refine The Prompt (Get Alternatives)</button> -->
+            <button class="big-button" onclick="addEdgeQueryLLM();addEdgeQueryLLMRAG();"><i class="fa-solid fa-lightbulb"></i>  Get Relationship</button>
+            <button class="big-button" onclick="addEdge()"><i class="fa-solid fa-check"></i>  Confirm Add Edge</button>
+        </div>
+    </div>
+</div>
+
+<script>
+
+// Function to filter nodes based on search input
+function addEdgeFilterNodes() {
+    const searchValue = document.getElementById('add-edge-search-node').value.toLowerCase();
+    const targetNodeSelect = document.getElementById('add-edge-target-node-id');
+    const options = targetNodeSelect.options;
+
+    for (let i = 0; i < options.length; i++) {
+        const option = options[i];
+        const text = option.textContent.toLowerCase();
+        option.style.display = text.includes(searchValue) ? '' : 'none';
+    }
+}
+
+function addEdgeUpdatePromptDetails() {
+    var select = document.getElementById('add-edge-prompt-select');
+    var promptDetailsTextarea = document.getElementById('add-edge-prompt-details');
+    var selectedOption = select.options[select.selectedIndex].value;
+
+    if (selectedOption) {
+        var selectedPrompt = JSON.parse(selectedOption);  // Parse the selected option's value back to JSON
+        promptDetailsTextarea.value = selectedPrompt.prompt;  // Update the textarea with the prompt text
+    } else {
+        promptDetailsTextarea.value = '';  // Clear the textarea if no prompt is selected
+    }
+}
+
+// Function to update the LLM query with the values from the input fields
+function addEdgeUpdateLLMQuery() {
+    var select = document.getElementById("add-edge-prompt-select");
+    var selectedPromptData = JSON.parse(select.value);
+    var promptDetails = selectedPromptData.prompt;
+    
+    var targetId = document.querySelector('#add-edge-target-node-id').value;
+    fetch('nodes?id=' +targetId)
+        .then(response => response.json())
+        .then(data => {
+            console.log(data.node.description)
+            var childTerm = data.node.name;
+            var childDescription = data.node.description;
+            var parentTerm = nodeName;
+            var parentDescription = document.querySelector('#node-info .node-description').textContent;
+            promptDetails = promptDetails.replace(new RegExp('{parent_term}', 'g'), parentTerm);
+            promptDetails = promptDetails.replace(new RegExp('{parent_description}', 'g'), parentDescription);
+            promptDetails = promptDetails.replace(new RegExp('{child_term}', 'g'), childTerm);
+            promptDetails = promptDetails.replace(new RegExp('{child_description}', 'g'), childDescription);
+            document.getElementById("add-edge-prompt-details").value = promptDetails;
+        });
+
+}
+
+function addEdgeQueryLLM() {
+    showLoadingPopup();
+    var promptDetails = "";
+    var targetId = document.querySelector('#add-edge-target-node-id').value;
+    var childDescription = nodes[targetId].options.description;
+    var childName = nodes[targetId].options.name;
+    promptDetails = "Parent: " + nodeName + "\nParent Description: " + nodeDescription + "\nChild: " + childName + "\nChild Description: " + childDescription;
+    
+    // Assuming expandNodeQueryLLM interacts with the backend and fetches the LLM output
+    fetch('/llm_query_for_relationship_elicitation', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        
+        body: JSON.stringify({
+            prompt_text: promptDetails
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoadingPopup();
+        console.log(data)
+        let columnLeft = document.querySelector('#add-edge-popup .column-left');
+        let columnRight = document.querySelector('#add-edge-popup .column-right');
+        // Check if extracted-container already exists
+        let extractedContainer = document.querySelector('#add-edge-popup .extracted-container');
+
+        let count = 1; // Default count if no extracted-container exists
+        
+        if (extractedContainer) {
+            // Get the number of existing box-containers inside extracted-container
+            count = extractedContainer.querySelectorAll('#add-edge-popup .box-container').length + 1;
+        } else {
+            // If the container doesn't exist, create it
+            extractedContainer = document.createElement("div");
+            extractedContainer.classList.add("extracted-container");
+            extractedContainer.style.marginTop = "20px"; // Optional: add margin for better spacing
+        }
+
+        // Check if the variable is not an array
+        if (!Array.isArray(data.extracted_json)) {
+            // Iterate over the keys of the object (e.g., "Diabetic Retinopathy", "Diabetic Neuropathy")
+            Object.keys(data.extracted_json).forEach((key) => {
+                 // Each item contains one key (e.g., "Tobacco Use") and its associated description
+                let description = data.extracted_json[key];
+                addEdgeCreateBoxContainer(key, description, extractedContainer);
+            })
+        } else{
+            data.extracted_json.forEach((item) => {
+                // Each item contains one key (e.g., "Tobacco Use") and its associated description
+                let key = Object.keys(item)[0];  // Get the key (e.g., "Tobacco Use")
+                let description = item[key];  // Get the description associated with the key
+                addEdgeCreateBoxContainer(key, description, extractedContainer);
+            });
+        }
+
+         // Append the extracted container to the column-left if it's newly created
+         if (!document.querySelector('#add-edge-popup .extracted-container')) {
+            columnLeft.appendChild(extractedContainer);
+        }
+    })
+    .catch(error => console.error('Error querying LLM:', error));
+}
+
+function addEdgeQueryLLMRAG() {
+    if(!usingRAG) return;
+
+    var promptDetails = "";
+    var targetId = document.querySelector('#add-edge-target-node-id').value;
+    var childDescription = nodes[targetId].options.description;
+    var childName = nodes[targetId].options.name;
+    promptDetails = "Parent: " + nodeName + "\nParent Description: " + nodeDescription + "\nChild: " + childName + "\nChild Description: " + childDescription;
+    
+
+    // Assuming expandNodeQueryLLM interacts with the backend and fetches the LLM output
+    fetch('/rag_llm_query_relationship_elicitation', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        
+        body: JSON.stringify({
+            prompt_text: promptDetails
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data)
+        let columnLeft = document.querySelector('#add-edge-popup .column-left');
+        let columnRight = document.querySelector('#add-edge-popup .column-right');
+        // Check if extracted-container already exists
+        let extractedContainer = document.querySelector('#add-edge-popup .extracted-container');
+
+        let count = 1; // Default count if no extracted-container exists
+        
+        if (extractedContainer) {
+            // Get the number of existing box-containers inside extracted-container
+            count = extractedContainer.querySelectorAll('#add-edge-popup .box-container').length + 1;
+        } else {
+            // If the container doesn't exist, create it
+            extractedContainer = document.createElement("div");
+            extractedContainer.classList.add("extracted-container");
+            extractedContainer.style.marginTop = "20px"; // Optional: add margin for better spacing
+        }
+
+        // Check if the variable is not an array
+        if (!Array.isArray(data.extracted_json)) {
+            // Iterate over the keys of the object (e.g., "Diabetic Retinopathy", "Diabetic Neuropathy")
+            Object.keys(data.extracted_json).forEach((key) => {
+                 // Each item contains one key (e.g., "Tobacco Use") and its associated description
+                let description = data.extracted_json[key];
+                addEdgeCreateBoxContainer(key, description, extractedContainer);
+            })
+        } else{
+            data.extracted_json.forEach((item) => {
+                // Each item contains one key (e.g., "Tobacco Use") and its associated description
+                let key = Object.keys(item)[0];  // Get the key (e.g., "Tobacco Use")
+                let description = item[key];  // Get the description associated with the key
+                addEdgeCreateBoxContainer(key, description, extractedContainer);
+            });
+        }
+
+         // Append the extracted container to the column-left if it's newly created
+         if (!document.querySelector('#add-edge-popup .extracted-container')) {
+            columnLeft.appendChild(extractedContainer);
+        }
+    })
+    .catch(error => console.error('Error querying LLM:', error));
+}
+    
+function addEdge() {
+    const targetNodeId = document.getElementById('add-edge-target-node-id').value;
+
+    // Check if the target node ID is valid
+    if (!targetNodeId || targetNodeId === 'none') {
+        alert('Please select a valid target node.');
+        return;
+    }
+
+    // Send the selected source and target nodes to the server
+    fetch('/add_edge', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ 
+            source_node: selectedNodeId, // Assume selectedNodeId is set when a node is clicked
+            target_node: targetNodeId 
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Edge added successfully!');
+            location.reload(); // Optionally reload the page to reflect changes
+        } else {
+            alert('Error adding edge: ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while adding the edge.');
+    });
+}
+
+function addEdgeCreateBoxContainer(key, description, extractedContainer){
+    // Create a box container for each extracted object
+    let boxContainer = document.createElement("div");
+    boxContainer.classList.add("box-container");
+
+    // Create a textarea for the title (so it can be edited later)
+    let titleElement = document.createElement("textarea");
+    titleElement.classList.add("box-title");
+    titleElement.value = key; // Set initial title value
+
+    // Create a textarea for the description
+    let descriptionElement = document.createElement("textarea");
+    descriptionElement.classList.add("box-description");
+    descriptionElement.value = description; // Set initial description value
+
+    // Append the number, title, description, and action buttons to the box container
+    boxContainer.appendChild(titleElement);
+    boxContainer.appendChild(descriptionElement);
+
+    // Append the box container to the extracted container
+    extractedContainer.appendChild(boxContainer);
+}
+
+</script>

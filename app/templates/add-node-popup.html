@@ -1,0 +1,80 @@
+<!-- 
+1. What relation 
+-->
+
+<div id="add-node-popup" class="popup">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h3>Add Node</h3>
+            <span id="add-node-close-popup" class="close" onclick="closeAddNodeMenu()">&times;</span>
+        </div>
+        <div class="container" style="display: flex; flex-direction: column;flex-grow: 1;">
+            <label for="add-node-id">Node ID:</label>
+            <input type="text" id="add-node-id" name="add-node-id" disabled>
+            
+            <label for="add-node-name">Node Name:</label>
+            <input type="text" id="add-node-name" name="add-node-name" oninput="validateAddNodeForm()">
+            
+            <label for="add-node-type">Node Type:</label>
+            <select id="add-node-type" name="add-node-type">
+            </select>
+            
+            <label for="add-node-description">Description:</label>
+            <textarea id="add-node-description" name="add-node-description" oninput="validateAddNodeForm()"></textarea>
+            
+            <div class="button-container">
+                <button onclick="addNode()" id="save-node-button">Save</button>
+                <button onclick="closeAddNodeMenu()">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    
+function closeAddNodeMenu() {
+    var popup = document.getElementById('add-node-popup');
+    popup.style.display = 'none';
+}
+function validateAddNodeForm() {
+    const nodeName = document.getElementById('add-node-name').value.trim();
+    const nodeDescription = document.getElementById('add-node-description').value.trim();
+    const saveButton = document.getElementById('save-node-button');
+
+    if (nodeName !== '' && nodeDescription !== '') {
+        saveButton.disabled = false;
+    } else {
+        saveButton.disabled = true;
+    }
+}
+function addNode() {
+    const nodeId = document.getElementById('add-node-id').value;
+    const nodeName = document.getElementById('add-node-name').value;
+    const nodeType = document.getElementById('add-node-type').value;
+    const description = document.getElementById('add-node-description').value;
+
+    fetch('/add_node', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            node_id: nodeId,
+            node_name: nodeName,
+            node_type: nodeType,
+            description: description,
+            x: lastPosition.x,
+            y: lastPosition.y
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert(data.status);
+        closeAddNodeMenu();
+        location.reload()
+        // Optionally refresh the network visualization
+    })
+    .catch(error => console.error('Error:', error));
+}
+</script>

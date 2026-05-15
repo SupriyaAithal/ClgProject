@@ -1,0 +1,330 @@
+<style>
+    #current-state-container{
+        padding: 20px;
+        background-color: cornsilk;
+        margin-bottom: 20px;
+    }
+
+    #elicit-state-prompt-details{
+        overflow-y: auto; /* Add scrolling if the boxes overflow */
+        min-height: 80px; /* Limit the height */
+        padding-right:350px;
+    }
+</style>
+<div id="elicit-state-node-popup" class="popup draggable">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h3>Elicit Node State</h3>
+            <span id="elicit-state-node-close-popup" class="close" onclick="closeElicitStateNodePopup()">&times;</span>
+        </div>
+        <div id="node-info" class="node-info">
+            <h4 class="node-title"></h4>
+            <p class="node-description"></p>
+        </div>
+        <div class="popup-body">
+            <div class="column-left">
+                <div id="current-state-container"></div>
+                <div id="elicit-state-prompt-details-container" style="display:none;flex-direction: column;padding: 20px;background-color: lightcyan;margin-bottom: 20px;">
+                    <label for="elicit-state-prompt-details">Prompt Details:</label>
+                    <span style="font-size: 12px;margin-bottom: 10px;color:#ff9807;">Tips: Articulate your thoughts using associated key terms from medical, technical, anatomical, pathological perspective, then click refine to get better questioning.</span> 
+                    <div class="textarea-container">
+                        <textarea id="elicit-state-prompt-details" placeholder="Use key terms, variable types, node titles, node description." ></textarea>
+                        <div class="icon-button-container">
+                            <button class="icon-button elicit-state-refine-prompt" onclick="elicitStateRephraseAndExpandQuery(document.getElementById('elicit-state-prompt-details').value)"><i class="fa-solid fa-wand-magic-sparkles"></i>  Refine Prompt</button>
+                            <button class="icon-button elicit-state-extract-state" style="background-color: #45a049;" onclick="elicitStateQueryLLM()"><i class="fa-solid fa-arrow-right"></i>  Extract State</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let confirmedStateList = [];
+    
+function elicitStateRephraseAndExpandQuery(promptDetails){
+    showLoadingPopup();
+    fetch('/rephrase_and_expand_query', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        
+        body: JSON.stringify({
+            query: promptDetails
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoadingPopup();
+        elicitStateCreatePromptContainers(data);
+    })
+    .catch(error => console.error('Error querying LLM:', error));
+}
+
+
+function elicitStateCreatePromptContainers(jsonData) {
+    // Check if the prompt-box-container already exists
+    let container = document.getElementById("elicit-state-prompt-box-container");
+    // If the container doesn't exist, create it
+    if (!container) {
+        container = document.createElement("div");
+        container.id = "elicit-state-prompt-box-container";
+    }else{
+        document.getElementById('confirm-variables-button').remove();
+        container.innerHTML = '';        
+    }
+
+    
+    jsonData.question.forEach((prompt, index) => {
+        const boxContainer = document.createElement("div");
+        boxContainer.classList.add("box-container");
+
+        const promptText = document.createElement("textarea");
+        promptText.style.maxHeight = "50px";
+        promptText.style.marginBottom = "0px";
+        promptText.textContent = prompt;
+
+        promptText.addEventListener('keydown', function(event) {
+            // Check if the Enter key (key code 13) is pressed
+            if (event.key === 'Enter') {
+                event.preventDefault(); // Prevent default behavior
+                document.getElementById("elicit-state-prompt-details").value = promptText.value;
+                elicitStateQueryLLM(promptText.value);
+                elicitStateQueryLLMRAG(promptText.value);
+            }
+        });
+
+         // Create the number element
+        const numberElement = document.createElement("span");
+        numberElement.classList.add("box-number");
+        numberElement.textContent = `${index + 1}.`; // Continue numbering from existing count
+
+        const useButton = document.createElement("button");
+        useButton.classList.add("use-this-button");
+        useButton.classList.add("elicit-state-use-this-button");
+        useButton.textContent = "Use Prompt";
+        useButton.addEventListener("click", function() {
+            document.getElementById("elicit-state-prompt-details").value = promptText.value;
+            elicitStateQueryLLM(promptText.value);
+            // elicitStateQueryLLMRAG(promptText.value);
+        });
+
+        const refineButton = document.createElement("button");
+        refineButton.classList.add("refine-button");
+        refineButton.classList.add("elicit-state-refine-button");
+        refineButton.textContent = "Refine Prompt";
+        refineButton.addEventListener("click", function() {
+            elicitStateRephraseAndExpandQuery(promptText.value);
+        });
+
+        // Append the prompt and button to the box container
+        boxContainer.appendChild(numberElement);
+        boxContainer.appendChild(promptText);
+        boxContainer.appendChild(refineButton);
+        boxContainer.appendChild(useButton);
+
+        // Append the box container to the main container
+        container.appendChild(boxContainer);
+    });
+
+    // Append the entire prompt container below the textarea if it's newly created
+    if (!document.getElementById("elicit-state-prompt-box-container")) {
+        document.querySelector("#elicit-state-popup .popup-body .column-left").appendChild(container);
+        // updateElementsToBeLogged();
+    }
+}
+    
+// Close the Expand Node popup
+function closeElicitStateNodePopup(){
+    document.getElementById("elicit-state-node-popup").style.display = "none";
+}
+
+
+function elicitStateUpdatePromptDetails() {
+    var select = document.getElementById('elicit-state-prompt-select');
+    var promptDetailsTextarea = document.getElementById('elicit-state-prompt-details');
+    var selectedOption = select.options[select.selectedIndex].value;
+
+    if (selectedOption) {
+        var selectedPrompt = JSON.parse(selectedOption);  // Parse the selected option's value back to JSON
+        promptDetailsTextarea.value = selectedPrompt.prompt;  // Update the textarea with the prompt text
+    } else {
+        promptDetailsTextarea.value = '';  // Clear the textarea if no prompt is selected
+    }
+}
+
+function elicitStateQueryLLM() {
+    showLoadingPopup();
+    var promptDetails = document.getElementById("elicit-state-prompt-details").value;
+
+    // Assuming elicitStateQueryLLM interacts with the backend and fetches the LLM output
+    fetch('/llm_query_for_state_elicitation', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        
+        body: JSON.stringify({
+            prompt_text: promptDetails
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('elicit-state-prompt-details-container').style.display = 'flex';
+        hideLoadingPopup();
+        // Check if the prompt-box-container already exists
+        let container = document.getElementById("elicit-state-prompt-box-container");
+        // If the container doesn't exist, create it
+        if (!container) {
+            container = document.createElement("div");
+            container.id = "elicit-state-prompt-box-container";
+        }else{
+            // document.getElementById('new-box-button').remove();
+            // document.getElementById('confirm-variables-button').remove();
+            container.innerHTML = '';        
+        }
+
+        // Check if the variable is not an array
+        if (!Array.isArray(data.extracted_json)) {
+            // Iterate over the keys of the object (e.g., "Diabetic Retinopathy", "Diabetic Neuropathy")
+            Object.keys(data.extracted_json).forEach((key) => {
+                 // Each item contains one key (e.g., "Tobacco Use") and its associated description
+                let description = data.extracted_json[key];
+                elicitStateCreateBoxContainer(key, description, container);
+            })
+        } else{
+            data.extracted_json.forEach((item) => {
+                // Each item contains one key (e.g., "Tobacco Use") and its associated description
+                let key = Object.keys(item)[0];  // Get the key (e.g., "Tobacco Use")
+                let description = item[key];  // Get the description associated with the key
+                elicitStateCreateBoxContainer(key, description, container);
+            });
+        }
+
+        
+        let confirmVariablesButton = document.createElement("button");
+        confirmVariablesButton.id = 'confirm-variables-button';
+        confirmVariablesButton.classList.add('elicit-state-confirm-variables-button');
+        confirmVariablesButton.textContent = "Confirm States";
+        confirmVariablesButton.addEventListener('click', addStateToNode);
+
+        // Append the entire prompt container below the textarea if it's newly created
+        if (!document.getElementById("elicit-state-prompt-box-container")) {
+            document.querySelector("#elicit-state-node-popup .popup-body .column-left").appendChild(container);
+        }
+
+        
+        if (!document.getElementById("confirm-variables-button")) {
+            document.querySelector("#elicit-state-node-popup .popup-body .column-left").appendChild(confirmVariablesButton);
+        }
+    })
+    .catch(error => console.error('Error querying LLM:', error));
+}
+
+function elicitStateCreateBoxContainer(key, description, extractedContainer){
+    // Create a box container for each extracted object
+    let boxContainer = document.createElement("div");
+    boxContainer.classList.add("box-container");
+
+    // Create a textarea for the title (so it can be edited later)
+    let titleElement = document.createElement("textarea");
+    titleElement.classList.add("box-title");
+    titleElement.classList.add("elicit-state-box-title");
+    titleElement.value = key; // Set initial title value
+
+    // Create a textarea for the description
+    let descriptionElement = document.createElement("textarea");
+    descriptionElement.classList.add("box-description");
+    descriptionElement.classList.add("elicit-state-box-description");
+    descriptionElement.value = description; // Set initial description value
+
+    // Create the action buttons: Confirm, Edit, Delete
+    let actionContainer = document.createElement("div");
+    actionContainer.classList.add("action-container");
+
+    let confirmButton = document.createElement("button");
+    confirmButton.textContent = "Add State";
+    confirmButton.classList.add("confirm-button");
+    confirmButton.classList.add("elicit-state-confirm-button");
+    
+    // Track if the box is confirmed
+    let isConfirmed = false;
+    
+    confirmButton.addEventListener("click", function() {
+        if (!isConfirmed) {
+            // Confirm the box: change background and add to confirmedStateList
+            boxContainer.style.backgroundColor = "#c3e6cb"; // Light green
+            confirmButton.textContent = "Cancel";
+            confirmedStateList.push({
+                title: titleElement.value,
+                description: descriptionElement.value
+            });
+            isConfirmed = true; // Mark as confirmed
+            console.log("Confirmed Items:", confirmedStateList); // Debugging
+        } else {
+            // Unconfirm the box: reset background and remove from confirmedStateList
+            boxContainer.style.backgroundColor = ""; // Reset background
+            confirmButton.textContent = "Add State";
+            // Find the index of the current item in the confirmedStateList
+            const index = confirmedStateList.findIndex(
+                item => item.title === titleElement.value && item.description === descriptionElement.value
+            );
+            if (index !== -1) {
+                confirmedStateList.splice(index, 1); // Remove the item from the list
+            }
+            isConfirmed = false; // Mark as not confirmed
+            console.log("Confirmed Items after unconfirm:", confirmedStateList); // Debugging
+        }
+    });
+
+    // Append buttons to the action container
+    actionContainer.appendChild(confirmButton);
+
+    // Append the number, title, description, and action buttons to the box container
+    boxContainer.appendChild(titleElement);
+    boxContainer.appendChild(descriptionElement);
+    boxContainer.appendChild(actionContainer);
+
+    // Append the box container to the extracted container
+    extractedContainer.appendChild(boxContainer);
+}
+
+function addStateToNode(){
+    getCurrentState();
+    if (confirmedStateList.length === 0) {
+        alert('You have not confirm any states to add yet.')
+        return;
+    }
+
+    // Define the API endpoint URL (assuming the API uses PUT for updates)
+    const apiUrl = `/nodes/state/${nodeId}`;
+
+    // Send the data to the API using a PUT request
+    fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(confirmedStateList)
+    })
+    .then(response => response.json())
+    .then(data => {
+        closeElicitStateNodePopup();
+        location.reload();
+    })
+    .catch(error => console.error('Error confirming output:', error));
+}
+
+function getCurrentState(){
+    var items = document.querySelectorAll('#current-state-container .box-container');
+
+    items.forEach((item, index) => {
+        confirmedStateList.push({
+            title: item.children[0].value,
+            description: item.children[1].value
+        })
+    })
+}
+</script>

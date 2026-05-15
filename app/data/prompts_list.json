@@ -1,0 +1,43 @@
+{
+    "prompts": [
+        {
+            "id": "1",
+            "name": "Laryngeal Cancer Extract General Risk Factor",
+            "type": "Variable Extraction",
+            "description": "Common risk factor disease",
+            "prompt": "What are the common risk factors of laryngeal cancer?"
+        },
+        {
+            "id": "2",
+            "name": "State Elicitation Prompt",
+            "type": "State Extraction",
+            "description": "Get possible state for node using node name and description.",
+            "prompt": "Generate meaningful classification of state or condition from the term: ",
+            "required_parameters": [
+                "term",
+                "description"
+            ]
+        },
+        {
+            "id": "5",
+            "name": "Laryngeal Cancer Extract Diagnostics Tools",
+            "type": "Variable Extraction",
+            "description": "Explore the possibility of diagnostic tools given a term.",
+            "prompt": "What are available diagnostic methods, tests, or tools to quantitatively measure Laryngeal Cancer? "
+        },
+        {
+            "id": "9",
+            "name": "Laryngeal Cancer Risk Factor Occupational",
+            "description": "Occupational Exposure",
+            "type": "Variable Extraction",
+            "prompt": "What are the occupational exposures that have been linked to a higher incidence of laryngeal cancer?"
+        },
+        {
+            "id": "5",
+            "name": "Conditions",
+            "description": "Infiltrations",
+            "type": "Variable Extraction",
+            "prompt": "What defines T1b glottic cancer?"
+        }
+    ]
+}

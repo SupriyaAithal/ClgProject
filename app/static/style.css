@@ -1,0 +1,977 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #212529 !important;
+    font-family: 'Montserrat' !important;
+}
+
+#mynetwork {
+    border: none !important;
+    padding: 0;
+    margin: 0;
+}
+.card {
+    border: none !important;
+}
+
+#network-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#floating-header {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000; /* Ensure it stays on top */
+}
+
+#floating-header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+#floating-header button {
+    margin-top: 10px;
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+}
+
+#floating-header button:hover {
+    background-color: #0056b3;
+}
+
+
+.adjustable-box {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 400px;
+    max-width: 100%;
+    max-height: 80%;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    z-index: 3000;
+    resize: both;
+}
+
+.hidden {
+    display: none;
+}
+
+.box-header {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+    border-bottom: 1px solid #0056b3;
+}
+
+.box-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.box-header .toggle-button {
+    background-color: #0056b3;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-left: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.box-header .toggle-button:hover {
+    background-color: #003d80;
+}
+
+.box-content {
+    padding: 15px;
+    background-color: #f9f9f9;
+    overflow-y: auto;
+    flex: 1;
+    font-family: 'Courier New', Courier, monospace; /* Use a monospaced font for log */
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+}
+
+.box-content #log-messages {
+    white-space: pre-wrap;
+}
+
+.resizer {
+    width: 10px;
+    height: 10px;
+    background: #007bff;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    cursor: nwse-resize;
+    border-radius: 0 0 10px 0;
+}
+
+.floating-bar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #333;
+    color: white;
+    padding: 10px;
+    box-shadow: 0px -2px 5px rgba(0,0,0,0.3);
+}
+
+.bar-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.box {
+    padding: 20px;
+    background-color: #444;
+    border-radius: 5px;
+    width: 40%;
+}
+
+.toggle-button {
+    background-color: #444;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 10px 0 0;
+    width: 100%;
+}
+
+.toggle-button:hover {
+    background-color: #555;
+}
+
+/* Minimized state for floating bar */
+.minimized .bar-content {
+    display: none;
+}
+
+.minimized .toggle-button {
+    width: 100px;
+    margin: 0 auto;
+}
+
+/* Minimized state for full-height box */
+.minimized .box-content {
+    display: none;
+}
+
+.minimized .toggle-button {
+    width: 100px;
+    margin: 10px auto;
+}
+ /* Node Menu Styles */
+ #node-menu, #edge-menu {
+    position: absolute;
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 0;
+    width: 450px;
+    z-index: 1000;
+    display: none;
+}
+
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f5f5f5;
+    padding: 10px;
+    cursor: move; /* Cursor shows that the menu is draggable */
+    border-bottom: 1px solid #ddd;
+}
+
+.menu-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.menu-header .close {
+    font-size: 16px;
+    cursor: pointer;
+    color: #666;
+}
+
+.menu-header .close:hover {
+    color: #333;
+}
+
+#node-menu-content {
+    padding: 10px;
+}
+
+#node-menu-content p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+    padding-bottom: 10px;
+}
+
+#node-menu-content hr {
+    border: 0;
+    height: 1px;
+    background-color: #ddd;
+    margin: 10px 0;
+}
+
+.menu-item {
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #007bff;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.menu-item:hover {
+    background-color: #f0f0f0;
+    color: #0056b3;
+}
+
+.menu-item:active {
+    background-color: #e0e0e0;
+}
+
+.menu-item + .menu-item {
+    border-top: 1px solid #eee;
+}
+
+ /* General Popup Styles */
+ /* General Popup Styles */
+ .popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 2000;
+    width: 90%;
+    height: 90%;
+    /* max-width: 1000px; */
+    /* max-height: 800px; */
+    display: none;
+    overflow: hidden;
+    /* display: flex; Ensure the popup is a flex container */
+    flex-direction: column; /* Arrange children in a column */
+}
+
+.node-info {
+    padding: 10px 15px;
+    background-color: #f9f9f9;
+    border-bottom: 1px solid #ddd;
+}
+
+.node-info h4 {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.node-info p {
+    margin: 5px 0 10px;
+    font-size: 14px;
+    color: #666;
+}
+
+.popup-content {
+    flex: 1; /* Allow this content to grow and fill available space */
+    display: flex;
+    flex-direction: column;
+    overflow: scroll;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+}
+
+.popup-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: #333;
+}
+
+.popup-header .close {
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.popup-header .close:hover {
+    color: #333;
+}
+
+.popup-body {
+    display: flex;
+    flex: 1;
+}
+
+.column-left {
+    display: flex;
+    flex-direction: column;
+    flex: 2;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Sticky column-right */
+.column-right {
+    position: sticky;
+    top: 0; /* Stick to the top when scrolling */
+    align-self: flex-start; /* Aligns with the start of the left column */
+    background-color: white;
+    padding: 10px;
+    border-left: 1px solid #ddd; /* Optional: visual separation */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Optional: give some depth */
+    z-index: 10; /* Ensure it stays on top */
+    max-width: 300px;
+}
+
+
+.column-right button, .column-left button{
+    flex-grow: 0 !important;
+}
+
+select, input {
+    background-color: #fff;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    /* color: #333; */
+    box-sizing: border-box;
+    width: 100%;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.big-button {
+    padding: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+.big-button:hover {
+    background-color: #0056b3;
+}
+
+.big-button:active {
+    background-color: #003d80;
+}
+
+textarea {
+    flex: 1;
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #333;
+    resize: none;
+    box-sizing: border-box;
+    resize: none;
+}
+
+textarea[disabled] {
+    background-color: #f0f0f0;
+    color: #666;
+    cursor: not-allowed;
+}
+
+input:disabled {
+    background-color: #e0e0e0;
+    color: #6c757d;
+    cursor: not-allowed;
+    border: 1px solid #ced4da;
+    padding: 0.375rem 0.75rem;
+    border-radius: 4px;
+}
+
+.close {
+    align-self: flex-end; /* Align the close button to the right */
+    cursor: pointer;
+    font-size: 20px;
+}
+
+
+.container {
+    padding: 20px;
+}
+
+
+.popup-content {
+    padding: 20px;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 15px; /* Space between header and form content */
+}
+
+.popup-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: #333;
+}
+
+.popup-header .close {
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.popup-header .close:hover {
+    color: #333;
+}
+
+.popup-content label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.popup-content input[type="text"], .popup-content select, .popup-content textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #333;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.popup-content input[type="text"]:focus, .popup-content select:focus, .popup-content textarea:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.popup-content textarea {
+    resize: none;
+    height: 80px; /* Adjust as needed */
+}
+
+.popup-content .button-container {
+    display: flex;
+    gap: 10px; /* Space between buttons */
+    justify-content: space-between;
+}
+
+
+.popup-content button {
+    flex: 1;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    background-color: #007bff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin: 5px;
+}
+
+.popup-content button:hover {
+    background-color: #0056b3;
+}
+
+/* Dropdown list in popup */
+.popup-content select {
+    height: auto;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 5px;
+}
+
+/* Scrollable Dropdown for Nodes */
+.popup-content select[size] {
+    height: auto;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+/* Optional: Customize scrollbar appearance */
+.popup-content select[size]::-webkit-scrollbar {
+    width: 8px;
+}
+
+.popup-content select[size]::-webkit-scrollbar-thumb {
+    background-color: #007bff;
+    border-radius: 5px;
+}
+
+.popup-content select[size]::-webkit-scrollbar-thumb:hover {
+    background-color: #0056b3;
+}
+
+/* Styles for the prompt list */
+/* Container for the prompt list */
+#prompt-list {
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    margin: 10px 0;
+}
+
+/* Individual prompt items */
+.prompt-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Container for prompt name and description */
+.prompt-text-container {
+    flex: 4;
+    margin-right: 15px;
+}
+
+/* Styling the prompt name */
+.prompt-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Styling the prompt description */
+.prompt-description {
+    font-size: 14px;
+    color: #555;
+    margin-top: 4px; /* Small spacing between name and description */
+}
+
+/* Style for Edit and Delete buttons */
+.prompt-item button {
+    background-color: #007bff;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    margin-left: 8px;
+}
+
+/* Delete button with a distinct color */
+.prompt-item button.delete-button {
+    background-color: #dc3545;
+}
+
+.prompt-item button:hover {
+    background-color: #0056b3;
+}
+
+.prompt-item button.delete-button:hover {
+    background-color: #c82333;
+}
+
+/* Add subtle hover effect for prompt items */
+.prompt-item:hover {
+    background-color: #f1f1f1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Optional: Customize scrollbar appearance */
+#prompt-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+#prompt-list::-webkit-scrollbar-thumb {
+    background-color: #007bff;
+    border-radius: 5px;
+}
+
+#prompt-list::-webkit-scrollbar-thumb:hover {
+    background-color: #0056b3;
+}
+
+.add-button {
+    background-color: #2dca2d;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    margin-left: 10px;
+    float: right;
+}
+
+.add-button:hover {
+    background-color: #54f254;
+}
+
+#target-node-id {
+    flex-grow: 1;
+    max-height: 100%;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+/* Loading popup styles */
+.loading-popup{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loading-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    font-size: 18px;
+}
+
+
+/* New Variables button */
+#new-box-button {
+    background-color: #93871b; /* Soft Red */
+}
+
+#new-box-button:hover {
+    background-color: #beb031; /* Darker Red */
+}
+
+/* New Variables button */
+#confirm-variables-button {
+    background-color: #35931b; /* Soft Red */
+}
+
+#confirm-variables-button:hover {
+    background-color: #7cf859; /* Darker Red */
+}
+
+
+/* Show Alternative Query button */
+.toggle-button {
+    background-color: #c77e31 !important; /* Yellow */
+    color: black !important; /* Darker text for contrast */
+}
+
+.toggle-button:hover {
+    background-color: #fbaf5f !important; /* Darker Yellow */
+}
+
+
+/* Styling for the box container */
+.box-container {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center; /* Aligns number and text vertically */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
+    position: relative;
+    gap:20px;
+}
+
+.box-container:hover {
+    background-color: #f9f9f9;
+}
+
+/* Styling for the number on the left side */
+.box-number {
+    font-size: 16px;
+    font-weight: bold;
+    margin-right: 10px;
+    color: #333;
+    flex-shrink: 0;
+    display: inline-block;
+    width: 30px;
+    text-align: right;
+}
+
+/* Styling for the title in each box */
+.box-container .box-title, .box-container h4 {
+    margin: 0 0 5px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+    flex-grow: 1; /* Ensure title takes up space */
+    height: 80px;
+    max-height: 80px;
+    min-height: 80px;
+    overflow-y: auto;
+}
+
+/* Styling for the description in each box */
+.box-container .box-description {
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+    flex-grow: 2; /* Allow description to grow */
+    height: 80px;
+    max-height: 80px;
+    min-height: 80px;
+    overflow-y: auto;
+}
+
+.box-container p{
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+/* Small button styling with fixed width */
+.use-this-button {
+    background-color: #4CAF50 !important;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 10px !important;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-left: 10px;
+    width: 80px !important; /* Fixed width */
+    text-align: center; /* Ensure text is centered */
+    flex:none !important;
+    align-self: normal;
+}
+
+.refine-button {
+    background-color: #007bff; /* Blue */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 10px !important;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-left: 10px;
+    width: 80px !important; /* Fixed width */
+    text-align: center; /* Ensure text is centered */
+    flex:none !important;
+    align-self: normal;
+}
+
+.use-this-button:hover {
+    background-color: #45a049;
+}
+/* Styling for the action container (vertical layout) */
+.action-container {
+    display: flex;
+    width: 100px; /* Adjust width to make buttons small */
+    align-self: normal;
+    flex-direction: column;
+}
+
+/* Button styling for small size */
+button {
+    padding: 5px;
+    font-size: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.confirm-button {
+    background-color: #4CAF50 !important;
+    color: white;
+    font-size: 10px !important;
+}
+
+.edit-button {
+    background-color: #FFC107 !important;
+    color: white;
+    font-size: 10px !important;
+}
+
+.delete-button {
+    background-color: #F44336 !important;
+    color: white;
+    font-size: 10px !important;
+}
+
+button:hover {
+    opacity: 0.8 !important;
+}
+/* Make textareas read-only initially */
+textarea, textarea[readonly] {
+    background-color: #ffffffe0 !important;
+}
+/* Styling for the title textarea */
+.box-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    border: none;
+    resize: none;
+    padding: 5px;
+    border-radius: 5px;
+    background-color: #f1f1f1;
+    max-height: 50px !important;
+}
+
+.box-title[disabled], .box-description[disabled] {
+    background-color: #d0d0d0  !important;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* Styling for the description textarea */
+.box-description {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    border: none;
+    resize: none;
+    padding: 5px;
+    border-radius: 5px;
+    background-color: #f1f1f1;
+    max-height: 150px !important;
+}
+
+/* Rephrase / Expand Query button */
+#expand-node-rephrase-and-expand {
+    background-color: #007bff; /* Blue */
+}
+
+#expand-node-rephrase-and-expand:hover {
+    background-color: #0069d9; /* Darker Blue */
+}
+
+/* Query LLM button */
+#expand-node-query-llm {
+    background-color: #28a745; /* Green */
+}
+
+#expand-node-query-llm:hover {
+    background-color: #218838; /* Darker Green */
+}
+
+/* Confirm Output button */
+#expand-node-confirm-output {
+    background-color: #17a2b8; /* Cyan */
+}
+
+#expand-node-confirm-output:hover {
+    background-color: #138496; /* Darker Cyan */
+}
+
+
+/* Show Extracted Variables button */
+.toggle-container-button {
+    background-color: #6c757d !important; /* Gray */
+}
+
+.toggle-container-button:hover {
+    background-color: #5a6268 !important; /* Darker Gray */
+}
+
+.extracted-container{
+    overflow: auto;
+}
+
+.model-item {
+    background-color: #f9f9f9;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.model-item:hover {
+    background-color: #e2e6ea;
+}
+
+.model-item:active {
+    background-color: #d0d5da;
+}   

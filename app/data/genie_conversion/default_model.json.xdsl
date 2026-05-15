@@ -1,0 +1,1690 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<smile version="1.0" id="default_model.json" numsamples="10000" discsamples="10000">
+  <nodes>
+    <cpt id="Alcohol_Consumption_14">
+      <state id="heavy_drinker"/>
+      <state id="light_drinker"/>
+      <state id="moderate_drinker"/>
+      <state id="non_drinker"/>
+    </cpt>
+    <cpt id="Family_History_15">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Gastroesophageal_Reflux_Disease_GERD_16">
+      <state id="acid_reflux"/>
+      <state id="chronic_inflammation"/>
+      <state id="esophageal_irritation"/>
+      <state id="laryngeal_irritation"/>
+      <state id="reflux_induced_cellular_damage"/>
+    </cpt>
+    <cpt id="Occupational_Exposure_18">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Poor_Nutrition_19">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Radiation_Exposure_20">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Vocal_Strain_22">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Hypertension_24">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Aging_43">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Air_Pollution_44">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Chronic_Infections_45">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Family_History_46">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Low_Socioeconomic_Status_47">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Lung_Function_Impairment_48">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Malnutrition_49">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Occupational_Exposure_50">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Radiation_Therapy_51">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Smoking_52">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Age_67">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Alcohol_Consumption_68">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Comorbidities_69">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Cultural_70">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Dietary_Habits_71">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Education_72">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Environmental_73">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Family_History_74">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Health_Infrastructure_Access_75">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Occupational_Exposure_76">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Regulations_77">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Smoking_Status_78">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Socioeconomic_Status_79">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Alcohol_Consumption_140">
+      <state id="binge_drinker"/>
+      <state id="heavy_drinker"/>
+      <state id="light_drinker"/>
+      <state id="moderate_drinker"/>
+      <state id="non_drinker"/>
+    </cpt>
+    <cpt id="Smoking_141">
+      <state id="heavy_smoker_20_30_pack_years"/>
+      <state id="light_smoker_&lt;10_pack_years"/>
+      <state id="moderate_smoker_10_20_pack_years"/>
+      <state id="non_smoker"/>
+      <state id="very_heavy_smoker_&gt;30_pack_years"/>
+    </cpt>
+    <cpt id="Alcohol_Consumption_143">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Chronic_Inflammation_144">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Dietary_Factors_145">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Epigenetic_Modifications_146">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Genetic_Mutations_147">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Human_Papillomavirus_HPV_Infection_148">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Occupational_Exposures_149">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Radiation_Exposure_150">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Tobacco_Smoke_Exposure_151">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Viral_Infections_152">
+      <state id="present"/>
+      <state id="absent"/>
+    </cpt>
+    <cpt id="Ambulatory_Blood_Pressure_Monitoring_ABPM_153">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hypertension_24</parents>
+    </cpt>
+    <cpt id="Ankle_Brachial_Index_ABI_Test_154">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hypertension_24</parents>
+    </cpt>
+    <cpt id="Blood_Pressure_Measurement_155">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hypertension_24</parents>
+    </cpt>
+    <cpt id="Creatinine_Test_156">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hypertension_24</parents>
+    </cpt>
+    <cpt id="Echocardiogram_157">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hypertension_24</parents>
+    </cpt>
+    <cpt id="Electrocardiogram_ECG_or_EKG_158">
+      <state id="cardiac_strain"/>
+      <state id="normal_heart_activity"/>
+      <parents>Hypertension_24</parents>
+    </cpt>
+    <cpt id="Glomerular_Filtration_Rate_GFR_Test_159">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hypertension_24</parents>
+    </cpt>
+    <cpt id="Home_Blood_Pressure_Monitoring_HBPM_160">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hypertension_24</parents>
+    </cpt>
+    <cpt id="Imaging_Tests_e.g.,_CT_or_MRI_scans_161">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hypertension_24</parents>
+    </cpt>
+    <cpt id="Urinalysis_162">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hypertension_24</parents>
+    </cpt>
+    <cpt id="Chronic_Obstructive_Pulmonary_Disease_COPD_23">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Aging_43 Air_Pollution_44 Chronic_Infections_45 Family_History_46 Low_Socioeconomic_Status_47 Lung_Function_Impairment_48 Malnutrition_49 Occupational_Exposure_50 Radiation_Therapy_51 Smoking_52</parents>
+    </cpt>
+    <cpt id="Human_Papillomavirus_HPV_Infection_17">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Age_67 Alcohol_Consumption_68 Comorbidities_69 Cultural_70 Dietary_Habits_71 Education_72 Environmental_73 Family_History_74 Health_Infrastructure_Access_75 Occupational_Exposure_76 Regulations_77 Smoking_Status_78 Socioeconomic_Status_79</parents>
+    </cpt>
+    <cpt id="Laryngeal_Cancer_0">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Alcohol_Consumption_14 Gastroesophageal_Reflux_Disease_GERD_16 Human_Papillomavirus_HPV_Infection_17 Occupational_Exposure_18 Poor_Nutrition_19 Radiation_Exposure_20 Vocal_Strain_22 Chronic_Obstructive_Pulmonary_Disease_COPD_23 Hypertension_24 Family_History_15 Alcohol_Consumption_140 Smoking_141 Alcohol_Consumption_143 Chronic_Inflammation_144 Dietary_Factors_145 Epigenetic_Modifications_146 Genetic_Mutations_147 Human_Papillomavirus_HPV_Infection_148 Occupational_Exposures_149 Radiation_Exposure_150 Tobacco_Smoke_Exposure_151 Viral_Infections_152</parents>
+    </cpt>
+    <cpt id="Cervical_Lymphadenopathy_1">
+      <state id="yes"/>
+      <state id="no"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Coughing_Up_Blood_2">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Dysphagia_3">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Dyspnea_4">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Fatigue_6">
+      <state id="chronic_fatigue"/>
+      <state id="fatigue_with_muscle_weakness"/>
+      <state id="fatigue_with_shortness_of_breath"/>
+      <state id="mild_fatigue"/>
+      <state id="moderate_fatigue"/>
+      <state id="severe_fatigue"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Neck_Mass_8">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Odynophagia_9">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Stridor_10">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Weight_Loss_11">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Difficulty_Swallowing_12">
+      <state id="dysphagia_with_coughing"/>
+      <state id="dysphagia_with_regurgitation"/>
+      <state id="mild_dysphagia"/>
+      <state id="moderate_dysphagia"/>
+      <state id="painful_swallowing"/>
+      <state id="severe_dysphagia"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Hoarseness_13">
+      <state id="acute_hoarseness"/>
+      <state id="chronic_hoarseness"/>
+      <state id="mild_hoarseness"/>
+      <state id="moderate_hoarseness"/>
+      <state id="severe_hoarseness"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Glottic_Cancer_25">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Subglottic_Cancers_26">
+      <state id="cervical_lymph_node_metastasis"/>
+      <state id="distant_metastasis"/>
+      <state id="lower_laryngeal_involvement"/>
+      <state id="subglottic_cancer_stage"/>
+      <state id="subglottic_tumor_presence"/>
+      <state id="vocal_cord_involvement"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Supraglottic_Cancer_27">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Chemotherapy_34">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Endoscopic_Surgery_35">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Laser_Surgery_36">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Pain_Management_37">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Radiation_Therapy_38">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Smoking_Cessation_39">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Speech_Therapy_40">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Surgery_41">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Targeted_Therapy_42">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Distant_Metastasis_M_80">
+      <state id="m0"/>
+      <state id="m1"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Nodal_Metastasis_N_81">
+      <state id="n0"/>
+      <state id="n1"/>
+      <state id="n2"/>
+      <state id="n3"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Tumor_Size_T_82">
+      <state id="t0"/>
+      <state id="t1"/>
+      <state id="t2"/>
+      <state id="t3"/>
+      <state id="t4"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Aspiration_Pneumonia_120">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Cervical_Lymphedema_121">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Dysphagia_122">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Hypothyroidism_123">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Laryngeal_Stenosis_124">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Osteoradionecrosis_125">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Psychological_Distress_126">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Radiation_Induced_Fibrosis_127">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Respiratory_Distress_128">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Tracheostomy_Dependence_129">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Vocal_Cord_Paralysis_130">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Acoustic_Analysis_131">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Biopsy_132">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Blood_Tests_133">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Endoscopy_134">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Imaging_Tests_135">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Laryngeal_Electromyography_LEMG_136">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Laryngoscopy_137">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Nasopharyngoscopy_138">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Stroboscopy_139">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Otalgia_142">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Laryngeal_Cancer_0</parents>
+    </cpt>
+    <cpt id="Acoustic_Analysis_83">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Fatigue_6</parents>
+    </cpt>
+    <cpt id="Electroglottography_EGG_84">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Fatigue_6</parents>
+    </cpt>
+    <cpt id="GRBAS_Scale_85">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Fatigue_6</parents>
+    </cpt>
+    <cpt id="Multidimensional_Voice_Program_MDVP_86">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Fatigue_6</parents>
+    </cpt>
+    <cpt id="Stroboscopy_87">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Fatigue_6</parents>
+    </cpt>
+    <cpt id="Vocal_Fatigue_Index_VFI_88">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Fatigue_6</parents>
+    </cpt>
+    <cpt id="Voice_Handicap_Index_VHI_89">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Fatigue_6</parents>
+    </cpt>
+    <cpt id="Acoustic_Analysis_112">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hoarseness_13</parents>
+    </cpt>
+    <cpt id="Electroglottography_EGG_113">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hoarseness_13</parents>
+    </cpt>
+    <cpt id="GRBAS_Scale_114">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hoarseness_13</parents>
+    </cpt>
+    <cpt id="Laryngeal_Stroboscopy_115">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hoarseness_13</parents>
+    </cpt>
+    <cpt id="Multidimensional_Voice_Program_MDVP_116">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hoarseness_13</parents>
+    </cpt>
+    <cpt id="Phonatory_Function_Tests_117">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hoarseness_13</parents>
+    </cpt>
+    <cpt id="Vocal_Fold_Imaging_118">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hoarseness_13</parents>
+    </cpt>
+    <cpt id="Vocal_Profile_Analysis_119">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Hoarseness_13</parents>
+    </cpt>
+    <cpt id="Biopsy_103">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Distant_Metastasis_M_80</parents>
+    </cpt>
+    <cpt id="Bone_Scan_104">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Distant_Metastasis_M_80</parents>
+    </cpt>
+    <cpt id="Circulating_Tumor_Cells_CTCs_105">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Distant_Metastasis_M_80</parents>
+    </cpt>
+    <cpt id="Circulating_Tumor_DNA_ctDNA_106">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Distant_Metastasis_M_80</parents>
+    </cpt>
+    <cpt id="Computed_Tomography_CT_Scan_107">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Distant_Metastasis_M_80</parents>
+    </cpt>
+    <cpt id="Imaging_Studies_108">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Distant_Metastasis_M_80</parents>
+    </cpt>
+    <cpt id="Magnetic_Resonance_Imaging_MRI_Scan_109">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Distant_Metastasis_M_80</parents>
+    </cpt>
+    <cpt id="Positron_Emission_Tomography_PET_Scan_110">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Distant_Metastasis_M_80</parents>
+    </cpt>
+    <cpt id="Tumor_Markers_111">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Distant_Metastasis_M_80</parents>
+    </cpt>
+    <cpt id="Computed_Tomography_CT_Scan_90">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Nodal_Metastasis_N_81</parents>
+    </cpt>
+    <cpt id="Gene_Expression_Profiling_GEP_91">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Nodal_Metastasis_N_81</parents>
+    </cpt>
+    <cpt id="Immunohistochemistry_IHC_92">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Nodal_Metastasis_N_81</parents>
+    </cpt>
+    <cpt id="Lymph_Node_Dissection_LND_93">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Nodal_Metastasis_N_81</parents>
+    </cpt>
+    <cpt id="Magnetic_Resonance_Imaging_MRI_94">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Nodal_Metastasis_N_81</parents>
+    </cpt>
+    <cpt id="Positron_Emission_Tomography_PET_Scan_95">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Nodal_Metastasis_N_81</parents>
+    </cpt>
+    <cpt id="Sentinel_Lymph_Node_Biopsy_SLNB_96">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Nodal_Metastasis_N_81</parents>
+    </cpt>
+    <cpt id="Ultrasound_guided_Fine_Needle_Aspiration_Cytology_FNAC_97">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Nodal_Metastasis_N_81</parents>
+    </cpt>
+    <cpt id="Computed_Tomography_CT_Scan_98">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Tumor_Size_T_82</parents>
+    </cpt>
+    <cpt id="Imaging_Tests_99">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Tumor_Size_T_82</parents>
+    </cpt>
+    <cpt id="Magnetic_Resonance_Imaging_MRI_100">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Tumor_Size_T_82</parents>
+    </cpt>
+    <cpt id="Positron_Emission_Tomography_PET_Scan_101">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Tumor_Size_T_82</parents>
+    </cpt>
+    <cpt id="Ultrasound_102">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Tumor_Size_T_82</parents>
+    </cpt>
+    <cpt id="Ear_Pain_5">
+      <state id="present"/>
+      <state id="absent"/>
+      <parents>Otalgia_142</parents>
+    </cpt>
+  </nodes>
+  <extensions>
+    <genie version="1.0" app="GeNIe" name="default_model.json">
+      <node id="Alcohol_Consumption_14">
+        <name>Alcohol_Consumption</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>825 -505 970 -310</position>
+      </node>
+      <node id="Family_History_15">
+        <name>Family_History</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>510 -524 630 -354</position>
+      </node>
+      <node id="Gastroesophageal_Reflux_Disease_GERD_16">
+        <name>Gastroesophageal_Reflux_Disease_GERD</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>743 -499 973 -219</position>
+      </node>
+      <node id="Occupational_Exposure_18">
+        <name>Occupational_Exposure</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>889 -477 1044 -272</position>
+      </node>
+      <node id="Poor_Nutrition_19">
+        <name>Poor_Nutrition</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>610 -516 730 -346</position>
+      </node>
+      <node id="Radiation_Exposure_20">
+        <name>Radiation_Exposure</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>941 -479 1081 -289</position>
+      </node>
+      <node id="Vocal_Strain_22">
+        <name>Vocal_Strain</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>572 -519 682 -359</position>
+      </node>
+      <node id="Hypertension_24">
+        <name>Hypertension</name>
+        <interior color="bf5513"/>
+        <outline color="bf5513"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>45 -468 155 -308</position>
+      </node>
+      <node id="Aging_43">
+        <name>Aging</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-173 -437 -98 -312</position>
+      </node>
+      <node id="Air_Pollution_44">
+        <name>Air_Pollution</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-127 -363 -12 -198</position>
+      </node>
+      <node id="Chronic_Infections_45">
+        <name>Chronic_Infections</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-170 -288 -30 -98</position>
+      </node>
+      <node id="Family_History_46">
+        <name>Family_History</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-216 -327 -96 -157</position>
+      </node>
+      <node id="Low_Socioeconomic_Status_47">
+        <name>Low_Socioeconomic_Status</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-114 -283 56 -63</position>
+      </node>
+      <node id="Lung_Function_Impairment_48">
+        <name>Lung_Function_Impairment</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-119 -226 51 -6</position>
+      </node>
+      <node id="Malnutrition_49">
+        <name>Malnutrition</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-115 -319 -5 -159</position>
+      </node>
+      <node id="Occupational_Exposure_50">
+        <name>Occupational_Exposure</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-122 -395 33 -190</position>
+      </node>
+      <node id="Radiation_Therapy_51">
+        <name>Radiation_Therapy</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-165 -473 -30 -288</position>
+      </node>
+      <node id="Smoking_52">
+        <name>Smoking</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-114 -447 -29 -312</position>
+      </node>
+      <node id="Age_67">
+        <name>Age</name>
+        <interior color="146e00"/>
+        <outline color="146e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>618 -614 683 -499</position>
+      </node>
+      <node id="Alcohol_Consumption_68">
+        <name>Alcohol_Consumption</name>
+        <interior color="146e00"/>
+        <outline color="146e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>742 -687 887 -492</position>
+      </node>
+      <node id="Comorbidities_69">
+        <name>Comorbidities</name>
+        <interior color="146e00"/>
+        <outline color="146e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>856 -618 971 -453</position>
+      </node>
+      <node id="Cultural_70">
+        <name>Cultural</name>
+        <interior color="146e00"/>
+        <outline color="146e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>776 -660 866 -520</position>
+      </node>
+      <node id="Dietary_Habits_71">
+        <name>Dietary_Habits</name>
+        <interior color="146e00"/>
+        <outline color="146e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>727 -585 847 -415</position>
+      </node>
+      <node id="Education_72">
+        <name>Education</name>
+        <interior color="146e00"/>
+        <outline color="146e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>609 -675 704 -530</position>
+      </node>
+      <node id="Environmental_73">
+        <name>Environmental</name>
+        <interior color="146e00"/>
+        <outline color="146e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>698 -609 813 -444</position>
+      </node>
+      <node id="Family_History_74">
+        <name>Family_History</name>
+        <interior color="146e00"/>
+        <outline color="146e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>682 -684 802 -514</position>
+      </node>
+      <node id="Health_Infrastructure_Access_75">
+        <name>Health_Infrastructure_Access</name>
+        <interior color="146e00"/>
+        <outline color="146e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>576 -641 766 -401</position>
+      </node>
+      <node id="Occupational_Exposure_76">
+        <name>Occupational_Exposure</name>
+        <interior color="146e00"/>
+        <outline color="146e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>659 -618 814 -413</position>
+      </node>
+      <node id="Regulations_77">
+        <name>Regulations</name>
+        <interior color="146e00"/>
+        <outline color="146e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>648 -707 753 -552</position>
+      </node>
+      <node id="Smoking_Status_78">
+        <name>Smoking_Status</name>
+        <interior color="146e00"/>
+        <outline color="146e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>759 -569 879 -399</position>
+      </node>
+      <node id="Socioeconomic_Status_79">
+        <name>Socioeconomic_Status</name>
+        <interior color="146e00"/>
+        <outline color="146e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>540 -613 690 -413</position>
+      </node>
+      <node id="Alcohol_Consumption_140">
+        <name>Alcohol_Consumption</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>463 -778 608 -583</position>
+      </node>
+      <node id="Smoking_141">
+        <name>Smoking</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>900 -558 985 -423</position>
+      </node>
+      <node id="Alcohol_Consumption_143">
+        <name>Alcohol_Consumption</name>
+        <interior color="7d3e00"/>
+        <outline color="7d3e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>231 -585 376 -390</position>
+      </node>
+      <node id="Chronic_Inflammation_144">
+        <name>Chronic_Inflammation</name>
+        <interior color="7d3e00"/>
+        <outline color="7d3e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>193 -553 343 -353</position>
+      </node>
+      <node id="Dietary_Factors_145">
+        <name>Dietary_Factors</name>
+        <interior color="7d3e00"/>
+        <outline color="7d3e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>174 -510 299 -335</position>
+      </node>
+      <node id="Epigenetic_Modifications_146">
+        <name>Epigenetic_Modifications</name>
+        <interior color="7d3e00"/>
+        <outline color="7d3e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>319 -567 489 -347</position>
+      </node>
+      <node id="Genetic_Mutations_147">
+        <name>Genetic_Mutations</name>
+        <interior color="7d3e00"/>
+        <outline color="7d3e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>249 -542 384 -357</position>
+      </node>
+      <node id="Human_Papillomavirus_HPV_Infection_148">
+        <name>Human_Papillomavirus_HPV_Infection</name>
+        <interior color="7d3e00"/>
+        <outline color="7d3e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>255 -491 475 -221</position>
+      </node>
+      <node id="Occupational_Exposures_149">
+        <name>Occupational_Exposures</name>
+        <interior color="7d3e00"/>
+        <outline color="7d3e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>318 -509 478 -299</position>
+      </node>
+      <node id="Radiation_Exposure_150">
+        <name>Radiation_Exposure</name>
+        <interior color="7d3e00"/>
+        <outline color="7d3e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>369 -519 509 -329</position>
+      </node>
+      <node id="Tobacco_Smoke_Exposure_151">
+        <name>Tobacco_Smoke_Exposure</name>
+        <interior color="7d3e00"/>
+        <outline color="7d3e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>333 -470 493 -260</position>
+      </node>
+      <node id="Viral_Infections_152">
+        <name>Viral_Infections</name>
+        <interior color="7d3e00"/>
+        <outline color="7d3e00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>408 -457 538 -277</position>
+      </node>
+      <node id="Ambulatory_Blood_Pressure_Monitoring_ABPM_153">
+        <name>Ambulatory_Blood_Pressure_Monitoring_ABPM</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>8 -594 263 -289</position>
+      </node>
+      <node id="Ankle_Brachial_Index_ABI_Test_154">
+        <name>Ankle_Brachial_Index_ABI_Test</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-23 -614 172 -369</position>
+      </node>
+      <node id="Blood_Pressure_Measurement_155">
+        <name>Blood_Pressure_Measurement</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-69 -669 111 -439</position>
+      </node>
+      <node id="Creatinine_Test_156">
+        <name>Creatinine_Test</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-129 -658 -4 -483</position>
+      </node>
+      <node id="Echocardiogram_157">
+        <name>Echocardiogram</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-176 -636 -56 -466</position>
+      </node>
+      <node id="Electrocardiogram_ECG_or_EKG_158">
+        <name>Electrocardiogram_ECG_or_EKG</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-260 -595 -70 -355</position>
+      </node>
+      <node id="Glomerular_Filtration_Rate_GFR_Test_159">
+        <name>Glomerular_Filtration_Rate_GFR_Test</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-204 -538 21 -263</position>
+      </node>
+      <node id="Home_Blood_Pressure_Monitoring_HBPM_160">
+        <name>Home_Blood_Pressure_Monitoring_HBPM</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-156 -586 69 -311</position>
+      </node>
+      <node id="Imaging_Tests_e.g.,_CT_or_MRI_scans_161">
+        <name>Imaging_Tests_e.g.,_CT_or_MRI_scans</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-109 -606 116 -331</position>
+      </node>
+      <node id="Urinalysis_162">
+        <name>Urinalysis</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-77 -622 23 -472</position>
+      </node>
+      <node id="Chronic_Obstructive_Pulmonary_Disease_COPD_23">
+        <name>Chronic_Obstructive_Pulmonary_Disease_COPD</name>
+        <interior color="bf5513"/>
+        <outline color="bf5513"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>45 -431 305 -121</position>
+      </node>
+      <node id="Human_Papillomavirus_HPV_Infection_17">
+        <name>Human_Papillomavirus_HPV_Infection</name>
+        <interior color="26ff00"/>
+        <outline color="26ff00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>682 -508 902 -238</position>
+      </node>
+      <node id="Laryngeal_Cancer_0">
+        <name>Laryngeal_Cancer</name>
+        <interior color="FFFFFF"/>
+        <outline color="FFFFFF"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>582 -393 712 -213</position>
+      </node>
+      <node id="Cervical_Lymphadenopathy_1">
+        <name>Cervical_Lymphadenopathy</name>
+        <interior color="debc23"/>
+        <outline color="debc23"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>679 -159 849 61</position>
+      </node>
+      <node id="Coughing_Up_Blood_2">
+        <name>Coughing_Up_Blood</name>
+        <interior color="debc23"/>
+        <outline color="debc23"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>633 -185 768 0</position>
+      </node>
+      <node id="Dysphagia_3">
+        <name>Dysphagia</name>
+        <interior color="debc23"/>
+        <outline color="debc23"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>636 -252 731 -107</position>
+      </node>
+      <node id="Dyspnea_4">
+        <name>Dyspnea</name>
+        <interior color="debc23"/>
+        <outline color="debc23"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>609 -218 694 -83</position>
+      </node>
+      <node id="Fatigue_6">
+        <name>Fatigue</name>
+        <interior color="debc23"/>
+        <outline color="debc23"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>787 -223 872 -88</position>
+      </node>
+      <node id="Neck_Mass_8">
+        <name>Neck_Mass</name>
+        <interior color="debc23"/>
+        <outline color="debc23"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>667 -229 762 -84</position>
+      </node>
+      <node id="Odynophagia_9">
+        <name>Odynophagia</name>
+        <interior color="debc23"/>
+        <outline color="debc23"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>740 -179 845 -24</position>
+      </node>
+      <node id="Stridor_10">
+        <name>Stridor</name>
+        <interior color="debc23"/>
+        <outline color="debc23"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>701 -200 786 -65</position>
+      </node>
+      <node id="Weight_Loss_11">
+        <name>Weight_Loss</name>
+        <interior color="debc23"/>
+        <outline color="debc23"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>769 -201 874 -46</position>
+      </node>
+      <node id="Difficulty_Swallowing_12">
+        <name>Difficulty_Swallowing</name>
+        <interior color="ffd000"/>
+        <outline color="ffd000"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>898 -336 1053 -131</position>
+      </node>
+      <node id="Hoarseness_13">
+        <name>Hoarseness</name>
+        <interior color="ffd000"/>
+        <outline color="ffd000"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>885 -299 985 -149</position>
+      </node>
+      <node id="Glottic_Cancer_25">
+        <name>Glottic_Cancer</name>
+        <interior color="FFFFFF"/>
+        <outline color="FFFFFF"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>211 -234 331 -64</position>
+      </node>
+      <node id="Subglottic_Cancers_26">
+        <name>Subglottic_Cancers</name>
+        <interior color="FFFFFF"/>
+        <outline color="FFFFFF"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>195 -277 335 -87</position>
+      </node>
+      <node id="Supraglottic_Cancer_27">
+        <name>Supraglottic_Cancer</name>
+        <interior color="FFFFFF"/>
+        <outline color="FFFFFF"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>233 -192 378 3</position>
+      </node>
+      <node id="Chemotherapy_34">
+        <name>Chemotherapy</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>393 94 503 254</position>
+      </node>
+      <node id="Endoscopic_Surgery_35">
+        <name>Endoscopic_Surgery</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>317 104 457 294</position>
+      </node>
+      <node id="Laser_Surgery_36">
+        <name>Laser_Surgery</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>544 95 659 260</position>
+      </node>
+      <node id="Pain_Management_37">
+        <name>Pain_Management</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>468 116 593 291</position>
+      </node>
+      <node id="Radiation_Therapy_38">
+        <name>Radiation_Therapy</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>585 97 720 282</position>
+      </node>
+      <node id="Smoking_Cessation_39">
+        <name>Smoking_Cessation</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>356 103 491 288</position>
+      </node>
+      <node id="Speech_Therapy_40">
+        <name>Speech_Therapy</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>506 99 626 269</position>
+      </node>
+      <node id="Surgery_41">
+        <name>Surgery</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>435 94 520 229</position>
+      </node>
+      <node id="Targeted_Therapy_42">
+        <name>Targeted_Therapy</name>
+        <interior color="f578ae"/>
+        <outline color="f578ae"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>403 158 533 338</position>
+      </node>
+      <node id="Distant_Metastasis_M_80">
+        <name>Distant_Metastasis_M</name>
+        <interior color="bf2d13"/>
+        <outline color="bf2d13"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-58 95 92 295</position>
+      </node>
+      <node id="Nodal_Metastasis_N_81">
+        <name>Nodal_Metastasis_N</name>
+        <interior color="bf2d13"/>
+        <outline color="bf2d13"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>37 139 177 329</position>
+      </node>
+      <node id="Tumor_Size_T_82">
+        <name>Tumor_Size_T</name>
+        <interior color="bf2d13"/>
+        <outline color="bf2d13"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-120 -18 -10 142</position>
+      </node>
+      <node id="Aspiration_Pneumonia_120">
+        <name>Aspiration_Pneumonia</name>
+        <interior color="bf4413"/>
+        <outline color="bf4413"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>192 -943 342 -743</position>
+      </node>
+      <node id="Cervical_Lymphedema_121">
+        <name>Cervical_Lymphedema</name>
+        <interior color="bf4413"/>
+        <outline color="bf4413"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>136 -930 281 -735</position>
+      </node>
+      <node id="Dysphagia_122">
+        <name>Dysphagia</name>
+        <interior color="bf4413"/>
+        <outline color="bf4413"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>126 -893 221 -748</position>
+      </node>
+      <node id="Hypothyroidism_123">
+        <name>Hypothyroidism</name>
+        <interior color="bf4413"/>
+        <outline color="bf4413"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>88 -873 208 -703</position>
+      </node>
+      <node id="Laryngeal_Stenosis_124">
+        <name>Laryngeal_Stenosis</name>
+        <interior color="bf4413"/>
+        <outline color="bf4413"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>74 -839 214 -649</position>
+      </node>
+      <node id="Osteoradionecrosis_125">
+        <name>Osteoradionecrosis</name>
+        <interior color="bf4413"/>
+        <outline color="bf4413"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>67 -801 207 -611</position>
+      </node>
+      <node id="Psychological_Distress_126">
+        <name>Psychological_Distress</name>
+        <interior color="bf4413"/>
+        <outline color="bf4413"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>64 -770 224 -560</position>
+      </node>
+      <node id="Radiation_Induced_Fibrosis_127">
+        <name>Radiation_Induced_Fibrosis</name>
+        <interior color="bf4413"/>
+        <outline color="bf4413"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>49 -743 229 -513</position>
+      </node>
+      <node id="Respiratory_Distress_128">
+        <name>Respiratory_Distress</name>
+        <interior color="bf4413"/>
+        <outline color="bf4413"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>50 -710 200 -510</position>
+      </node>
+      <node id="Tracheostomy_Dependence_129">
+        <name>Tracheostomy_Dependence</name>
+        <interior color="bf4413"/>
+        <outline color="bf4413"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>56 -678 221 -463</position>
+      </node>
+      <node id="Vocal_Cord_Paralysis_130">
+        <name>Vocal_Cord_Paralysis</name>
+        <interior color="bf4413"/>
+        <outline color="bf4413"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>56 -648 206 -448</position>
+      </node>
+      <node id="Acoustic_Analysis_131">
+        <name>Acoustic_Analysis</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>939 327 1074 512</position>
+      </node>
+      <node id="Biopsy_132">
+        <name>Biopsy</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>903 307 983 437</position>
+      </node>
+      <node id="Blood_Tests_133">
+        <name>Blood_Tests</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>792 332 897 487</position>
+      </node>
+      <node id="Endoscopy_134">
+        <name>Endoscopy</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>835 341 930 486</position>
+      </node>
+      <node id="Imaging_Tests_135">
+        <name>Imaging_Tests</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>869 319 984 484</position>
+      </node>
+      <node id="Laryngeal_Electromyography_LEMG_136">
+        <name>Laryngeal_Electromyography_LEMG</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>805 289 1010 544</position>
+      </node>
+      <node id="Laryngoscopy_137">
+        <name>Laryngoscopy</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>834 256 944 416</position>
+      </node>
+      <node id="Nasopharyngoscopy_138">
+        <name>Nasopharyngoscopy</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>923 241 1058 426</position>
+      </node>
+      <node id="Stroboscopy_139">
+        <name>Stroboscopy</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>874 226 979 381</position>
+      </node>
+      <node id="Otalgia_142">
+        <name>Otalgia</name>
+        <interior color="ffd000"/>
+        <outline color="ffd000"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>739 -298 824 -163</position>
+      </node>
+      <node id="Acoustic_Analysis_83">
+        <name>Acoustic_Analysis</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>1018 -48 1153 137</position>
+      </node>
+      <node id="Electroglottography_EGG_84">
+        <name>Electroglottography_EGG</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>1002 -87 1167 128</position>
+      </node>
+      <node id="GRBAS_Scale_85">
+        <name>GRBAS_Scale</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>904 -13 1009 142</position>
+      </node>
+      <node id="Multidimensional_Voice_Program_MDVP_86">
+        <name>Multidimensional_Voice_Program_MDVP</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>964 -36 1189 239</position>
+      </node>
+      <node id="Stroboscopy_87">
+        <name>Stroboscopy</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>907 -78 1012 77</position>
+      </node>
+      <node id="Vocal_Fatigue_Index_VFI_88">
+        <name>Vocal_Fatigue_Index_VFI</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>993 -116 1158 99</position>
+      </node>
+      <node id="Voice_Handicap_Index_VHI_89">
+        <name>Voice_Handicap_Index_VHI</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>947 -152 1117 68</position>
+      </node>
+      <node id="Acoustic_Analysis_112">
+        <name>Acoustic_Analysis</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>1285 -359 1420 -174</position>
+      </node>
+      <node id="Electroglottography_EGG_113">
+        <name>Electroglottography_EGG</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>1242 -327 1407 -112</position>
+      </node>
+      <node id="GRBAS_Scale_114">
+        <name>GRBAS_Scale</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>1207 -293 1312 -138</position>
+      </node>
+      <node id="Laryngeal_Stroboscopy_115">
+        <name>Laryngeal_Stroboscopy</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>1232 -104 1387 101</position>
+      </node>
+      <node id="Multidimensional_Voice_Program_MDVP_116">
+        <name>Multidimensional_Voice_Program_MDVP</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>1235 -145 1460 130</position>
+      </node>
+      <node id="Phonatory_Function_Tests_117">
+        <name>Phonatory_Function_Tests</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>1224 -187 1394 33</position>
+      </node>
+      <node id="Vocal_Fold_Imaging_118">
+        <name>Vocal_Fold_Imaging</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>1216 -226 1356 -36</position>
+      </node>
+      <node id="Vocal_Profile_Analysis_119">
+        <name>Vocal_Profile_Analysis</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>1175 -265 1335 -55</position>
+      </node>
+      <node id="Biopsy_103">
+        <name>Biopsy</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-234 432 -154 562</position>
+      </node>
+      <node id="Bone_Scan_104">
+        <name>Bone_Scan</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-264 410 -169 555</position>
+      </node>
+      <node id="Circulating_Tumor_Cells_CTCs_105">
+        <name>Circulating_Tumor_Cells_CTCs</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-276 369 -86 609</position>
+      </node>
+      <node id="Circulating_Tumor_DNA_ctDNA_106">
+        <name>Circulating_Tumor_DNA_ctDNA</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-321 167 -136 402</position>
+      </node>
+      <node id="Computed_Tomography_CT_Scan_107">
+        <name>Computed_Tomography_CT_Scan</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-269 325 -84 560</position>
+      </node>
+      <node id="Imaging_Studies_108">
+        <name>Imaging_Studies</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-285 184 -160 359</position>
+      </node>
+      <node id="Magnetic_Resonance_Imaging_MRI_Scan_109">
+        <name>Magnetic_Resonance_Imaging_MRI_Scan</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-261 277 -36 552</position>
+      </node>
+      <node id="Positron_Emission_Tomography_PET_Scan_110">
+        <name>Positron_Emission_Tomography_PET_Scan</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-282 213 -47 498</position>
+      </node>
+      <node id="Tumor_Markers_111">
+        <name>Tumor_Markers</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-306 251 -191 416</position>
+      </node>
+      <node id="Computed_Tomography_CT_Scan_90">
+        <name>Computed_Tomography_CT_Scan</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>16 332 201 567</position>
+      </node>
+      <node id="Gene_Expression_Profiling_GEP_91">
+        <name>Gene_Expression_Profiling_GEP</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>61 326 256 571</position>
+      </node>
+      <node id="Immunohistochemistry_IHC_92">
+        <name>Immunohistochemistry_IHC</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>120 312 290 532</position>
+      </node>
+      <node id="Lymph_Node_Dissection_LND_93">
+        <name>Lymph_Node_Dissection_LND</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>94 305 269 530</position>
+      </node>
+      <node id="Magnetic_Resonance_Imaging_MRI_94">
+        <name>Magnetic_Resonance_Imaging_MRI</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>47 290 247 540</position>
+      </node>
+      <node id="Positron_Emission_Tomography_PET_Scan_95">
+        <name>Positron_Emission_Tomography_PET_Scan</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>18 292 253 577</position>
+      </node>
+      <node id="Sentinel_Lymph_Node_Biopsy_SLNB_96">
+        <name>Sentinel_Lymph_Node_Biopsy_SLNB</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-18 295 187 550</position>
+      </node>
+      <node id="Ultrasound_guided_Fine_Needle_Aspiration_Cytology_FNAC_97">
+        <name>Ultrasound_guided_Fine_Needle_Aspiration_Cytology_FNAC</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-48 301 272 671</position>
+      </node>
+      <node id="Computed_Tomography_CT_Scan_98">
+        <name>Computed_Tomography_CT_Scan</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-289 -63 -104 172</position>
+      </node>
+      <node id="Imaging_Tests_99">
+        <name>Imaging_Tests</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-291 -32 -176 133</position>
+      </node>
+      <node id="Magnetic_Resonance_Imaging_MRI_100">
+        <name>Magnetic_Resonance_Imaging_MRI</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-286 -10 -86 240</position>
+      </node>
+      <node id="Positron_Emission_Tomography_PET_Scan_101">
+        <name>Positron_Emission_Tomography_PET_Scan</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-292 25 -57 310</position>
+      </node>
+      <node id="Ultrasound_102">
+        <name>Ultrasound</name>
+        <interior color="F6FF00"/>
+        <outline color="F6FF00"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>-297 54 -197 204</position>
+      </node>
+      <node id="Ear_Pain_5">
+        <name>Ear_Pain</name>
+        <interior color="debc23"/>
+        <outline color="debc23"/>
+        <font color="000080" name="Arial" size="8"/>
+        <position>829 -245 919 -105</position>
+      </node>
+    </genie>
+  </extensions>
+</smile>
